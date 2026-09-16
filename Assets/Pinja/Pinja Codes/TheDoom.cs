@@ -1,20 +1,28 @@
 using UnityEngine;
+using System.Collections;
+using System.Collections.Generic;
 
 public class TheDoom : MonoBehaviour
 {
+    // Doom wall variables
     public Rigidbody doomRb;
+    public float baseSpeed = 10;
+    public float accelaration;
 
-    //private bool isMoving = false;
     
     void Start()
     {
         doomRb = GetComponent<Rigidbody>();
+        accelaration = 0;
     }
 
     
     void FixedUpdate()
     {
-        doomRb.linearVelocity = new Vector3(10, 0, 0);
-        //isMoving = true;
+        doomRb.AddForce(0, 0, baseSpeed * accelaration);
+        accelaration = accelaration + 0.01f;
+
     }
+
+
 }
