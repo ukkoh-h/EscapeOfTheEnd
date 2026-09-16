@@ -1337,6 +1337,63 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 633155181122495277}
   m_Mesh: {fileID: 7457258789055313006, guid: aacadc615453835449db527ad8175a4f, type: 3}
+--- !u!1001 &5284675213223441544
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 6536253251360627245, guid: 322ff8ad42f636944a02aaa06959b6b0, type: 3}
+      propertyPath: m_Name
+      value: CityTile8
+      objectReference: {fileID: 0}
+    - target: {fileID: 7457810577318303143, guid: 322ff8ad42f636944a02aaa06959b6b0, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7457810577318303143, guid: 322ff8ad42f636944a02aaa06959b6b0, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7457810577318303143, guid: 322ff8ad42f636944a02aaa06959b6b0, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7457810577318303143, guid: 322ff8ad42f636944a02aaa06959b6b0, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7457810577318303143, guid: 322ff8ad42f636944a02aaa06959b6b0, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7457810577318303143, guid: 322ff8ad42f636944a02aaa06959b6b0, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7457810577318303143, guid: 322ff8ad42f636944a02aaa06959b6b0, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7457810577318303143, guid: 322ff8ad42f636944a02aaa06959b6b0, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7457810577318303143, guid: 322ff8ad42f636944a02aaa06959b6b0, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7457810577318303143, guid: 322ff8ad42f636944a02aaa06959b6b0, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 322ff8ad42f636944a02aaa06959b6b0, type: 3}
 --- !u!1001 &5672723899935956152
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1774,6 +1831,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SM_CityTileGasStationTest
       objectReference: {fileID: 0}
+    - target: {fileID: 5490174264246749404, guid: 421deb21ddcabbe4db7125185068c8ef, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2008,3 +2069,4 @@ SceneRoots:
   - {fileID: 1554864720}
   - {fileID: 134395685}
   - {fileID: 8281662799307413588}
+  - {fileID: 5284675213223441544}
