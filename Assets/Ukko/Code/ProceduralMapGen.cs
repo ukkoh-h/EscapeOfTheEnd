@@ -6,21 +6,33 @@ using UnityEngine.UI;
 
 public class ProceduralMapGen : MonoBehaviour
 {
-    public GameObject[] tilePrefabs;
+    public GameObject[] cityTilePrefabs;
+    public GameObject[] desertTilePrefabs;
+    public GameObject cityGasStationTilePrefab;
+    public GameObject desertGasStationTilePrefab;
     [SerializeField] private int maxTileCount = 3;
     private int currentTileCount = 0;
+    private int currentGasStationTileCount = 0;
+    private int tilesBeforeGastation = 3;
+    private int gasStationsSpawned = 1;
+    private int biomeCount = 0;
     [SerializeField] private float zPos;
     private float tileLength = 500;
+    private float gasStationTileLength = 200;
     private List<GameObject> placedTiles;
+    private List<GameObject> placedGasStationTiles;
+    private bool city;
 
     public Transform player;
     //public TMP_Text distanceText;
 
     private void Start()
     {
-        zPos -= 500;
+        zPos -= 750;
         placedTiles = new List<GameObject>();
-        PlaceTile();
+        placedGasStationTiles = new List<GameObject>(); 
+        PlaceDesertTile();
+        PlaceDesertGasStationTile();
     }
 
     private void Update()
@@ -33,8 +45,11 @@ public class ProceduralMapGen : MonoBehaviour
     {
         if (Mathf.Abs(zPos - player.transform.position.z) < 750)
         {
+            if(biomeCount >= 20) city =! city;
             DestroyTiles();
-            PlaceTile();
+            if(city)PlaceCityTile();else PlaceDesertTile();
+            if (tilesBeforeGastation <= 0) if(city) PlaceCityGasStationTile(); else PlaceDesertGasStationTile();
+            if (currentGasStationTileCount >= 3) DestroyGasStationTile();
         }
     }
 
@@ -48,15 +63,57 @@ public class ProceduralMapGen : MonoBehaviour
             currentTileCount--;
         }
     }
+    public void DestroyGasStationTile()
+    {
+        if (placedGasStationTiles.Count > 0)
+        {
+            GameObject gasStationTileToRemove = placedGasStationTiles[0];
+            placedGasStationTiles.RemoveAt(0);
+            Destroy(gasStationTileToRemove);
+            currentGasStationTileCount--;
+        }
+    }
 
-    public void PlaceTile()
+    public void PlaceCityTile()
     {
         for(int i = currentTileCount; i < maxTileCount; i++)
         {
-            GameObject tile = Instantiate(tilePrefabs[Random.Range(0,tilePrefabs.Length)], new Vector3(0, 0, zPos), Quaternion.identity);
-            placedTiles.Add(tile);
             zPos += tileLength;
+            GameObject tile = Instantiate(cityTilePrefabs[Random.Range(0,cityTilePrefabs.Length)], new Vector3(0, 0, zPos), Quaternion.identity);
+            placedTiles.Add(tile);
+            tilesBeforeGastation--;
+            biomeCount++;
             currentTileCount++;
         }
+    }
+    public void PlaceDesertTile()
+    {
+        for(int i = currentTileCount; i < maxTileCount; i++)
+        {
+            zPos += tileLength;
+            GameObject tile = Instantiate(desertTilePrefabs[Random.Range(0,desertTilePrefabs.Length)], new Vector3(0, 0, zPos), Quaternion.identity);
+            placedTiles.Add(tile);
+            tilesBeforeGastation--;
+            biomeCount++;
+            currentTileCount++;
+        }
+    }
+    public void PlaceCityGasStationTile()
+    {
+        zPos += gasStationTileLength;
+        GameObject gasStationTile = Instantiate(cityGasStationTilePrefab, new Vector3(0, 0, zPos), Quaternion.identity);
+        placedGasStationTiles.Add(gasStationTile);
+        gasStationsSpawned++;
+        tilesBeforeGastation = gasStationsSpawned;
+        currentGasStationTileCount++;
+    }
+    public void PlaceDesertGasStationTile()
+    {
+        zPos += gasStationTileLength;
+        GameObject gasStationTile = Instantiate(desertGasStationTilePrefab, new Vector3(0, 0, zPos), Quaternion.identity);
+        placedGasStationTiles.Add(gasStationTile);
+        gasStationsSpawned++;
+        tilesBeforeGastation = gasStationsSpawned;
+        currentGasStationTileCount++;
     }
 }
