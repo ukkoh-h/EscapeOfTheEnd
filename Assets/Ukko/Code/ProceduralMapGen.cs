@@ -4,7 +4,7 @@ using UnityEngine;
 using TMPro;
 using UnityEngine.UI;
 
-public class ProcedualMapGen : MonoBehaviour
+public class ProceduralMapGen : MonoBehaviour
 {
     public GameObject[] tilePrefabs;
     [SerializeField] private int maxTileCount = 3;
