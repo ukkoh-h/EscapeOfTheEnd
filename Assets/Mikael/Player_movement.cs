@@ -1,71 +1,51 @@
-using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 
 public class Player_movement : MonoBehaviour
 {
     public Rigidbody rb;
-    public int speed = 0;
-    public int Rotationspeed = 1;
+    public Transform car;
+    public float speed = 17f;
+    public float rotationSpeed = 30f; 
 
-    private Vector3 movment;
-    void Start()
+    void FixedUpdate()
     {
+        bool isMovingForward = Input.GetKey("w");
+        bool isMovingBackward = Input.GetKey("s");
+        bool isMoving = isMovingForward || isMovingBackward;
 
-    }
-
-    void Update()
-    {
-        if (Input.GetKey(KeyCode.W))
+        
+        if (isMovingForward)
         {
-            movment = transform.forward * speed;
-            movment = new Vector3(movment.x, rb.linearVelocity.y, movment.z);
-            rb.linearVelocity = movment;
-
-            if (Input.GetKey(KeyCode.A))
-            {
-                rb.angularVelocity = new Vector3(0, -Rotationspeed, 0);
-            }
-            else if (Input.GetKey(KeyCode.D))
-            {
-                rb.angularVelocity = new Vector3(0, Rotationspeed, 0);
-            }
-
-            else
-            {
-                rb.angularVelocity = new Vector3(0, 0, 0);
-            }
+            transform.Translate(Vector3.forward * speed * Time.deltaTime);
+        }
+        else if (isMovingBackward)
+        {
+            transform.Translate(Vector3.back * speed * Time.deltaTime);
         }
 
-        else if (Input.GetKey(KeyCode.S))
+        //  kääntyminen auto liikkuu ainiostaan jos autto liikkuu
+        if (isMoving)
         {
-            movment = transform.forward * speed;
-            movment = new Vector3(movment.x, rb.linearVelocity.y, movment.z);
-            rb.linearVelocity = -movment;
+            // jos ajetaan taaksepäin käännetään ohjaus ympäri 
+            float directionMultiplier = isMovingBackward ? -1f : 1f;
 
-            if (Input.GetKey(KeyCode.A))
+            if (Input.GetKey("d"))
             {
-                rb.angularVelocity = new Vector3(0, Rotationspeed, 0);
+                Vector3 rotationRight = new Vector3(0, rotationSpeed * directionMultiplier, 0);
+                Quaternion deltaRotationRight = Quaternion.Euler(rotationRight * Time.deltaTime);
+                rb.MoveRotation(rb.rotation * deltaRotationRight);
             }
-            else if (Input.GetKey(KeyCode.D))
+            if (Input.GetKey("a"))
             {
-                rb.angularVelocity = new Vector3(0, -Rotationspeed, 0);
-            }
-
-            else
-            {
-                rb.angularVelocity = new Vector3(0, 0, 0);
+                Vector3 rotationLeft = new Vector3(0, -rotationSpeed * directionMultiplier, 0);
+                Quaternion deltaRotationLeft = Quaternion.Euler(rotationLeft * Time.deltaTime);
+                rb.MoveRotation(rb.rotation * deltaRotationLeft);
             }
         }
-
         else
         {
-            rb.linearVelocity = new Vector3(0, rb.linearVelocity.y, 0);
+            // pysäytetään rotation kokonaan, kun auto ei liiku
+            rb.angularVelocity = Vector3.zero;
         }
-
-    
-    
-    
-    
     }
-   
 }
