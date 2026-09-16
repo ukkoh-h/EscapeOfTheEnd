@@ -275,7 +275,26 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 52ab0b269947b874880f8397bcabf335, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProcedualMapGen
-  tilePrefabs: []
+  cityTilePrefabs:
+  - {fileID: 8305942807082321406, guid: 12b36837a1c975249b31d653a1f1f8dd, type: 3}
+  - {fileID: 8279044641037411345, guid: 3265214341c43e142af394424bc77c17, type: 3}
+  - {fileID: 836667417338053037, guid: 5834130f930847f49a35373eaa9cc7df, type: 3}
+  - {fileID: 8485921010636857632, guid: 3afb80a6b39422c43bf77800f583c663, type: 3}
+  - {fileID: 3938003254901114905, guid: b7b139ad76a20ba49bf0031e2d94bc2f, type: 3}
+  - {fileID: 8358830555887993100, guid: a045d82a25d467b46b5a5b3771f26d78, type: 3}
+  - {fileID: 8001071487931961729, guid: af7a2858379a5e34fa861153d84dda6b, type: 3}
+  - {fileID: 6536253251360627245, guid: 322ff8ad42f636944a02aaa06959b6b0, type: 3}
+  desertTilePrefabs:
+  - {fileID: 8305942807082321406, guid: 12b36837a1c975249b31d653a1f1f8dd, type: 3}
+  - {fileID: 8279044641037411345, guid: 3265214341c43e142af394424bc77c17, type: 3}
+  - {fileID: 836667417338053037, guid: 5834130f930847f49a35373eaa9cc7df, type: 3}
+  - {fileID: 8485921010636857632, guid: 3afb80a6b39422c43bf77800f583c663, type: 3}
+  - {fileID: 3938003254901114905, guid: b7b139ad76a20ba49bf0031e2d94bc2f, type: 3}
+  - {fileID: 8358830555887993100, guid: a045d82a25d467b46b5a5b3771f26d78, type: 3}
+  - {fileID: 8001071487931961729, guid: af7a2858379a5e34fa861153d84dda6b, type: 3}
+  - {fileID: 6536253251360627245, guid: 322ff8ad42f636944a02aaa06959b6b0, type: 3}
+  cityGasStationTilePrefab: {fileID: 495074553265864821, guid: 421deb21ddcabbe4db7125185068c8ef, type: 3}
+  desertGasStationTilePrefab: {fileID: 495074553265864821, guid: 421deb21ddcabbe4db7125185068c8ef, type: 3}
   maxTileCount: 3
   zPos: 0
   player: {fileID: 1483403188}
@@ -287,13 +306,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 766489224}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0.7071068, z: 0, w: 0.7071068}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -0, y: 0, z: -0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1483403185
 GameObject:
   m_ObjectHideFlags: 0
