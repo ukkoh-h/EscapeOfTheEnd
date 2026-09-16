@@ -17,8 +17,9 @@ public class ProceduralMapGen : MonoBehaviour
     private int gasStationsSpawned = 1;
     private int biomeCount = 0;
     [SerializeField] private float zPos;
+    //tweak numbers
     private float tileLength = 500;
-    private float gasStationTileLength = 200;
+    private float gasStationTileLength = 350;
     private List<GameObject> placedTiles;
     private List<GameObject> placedGasStationTiles;
     private bool city;
