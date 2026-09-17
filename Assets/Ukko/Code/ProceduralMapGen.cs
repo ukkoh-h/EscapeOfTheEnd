@@ -1,8 +1,8 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using TMPro;
-using UnityEngine.UI;
+
+//https://github.com/striderzz/Unity-Endless-Runner-Procedural-Generation/blob/main/Assets/PlatformGenerator.cs
 
 public class ProceduralMapGen : MonoBehaviour
 {
