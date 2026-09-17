@@ -1,6 +1,8 @@
-using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
 
 public class TheDoom : MonoBehaviour
 {
@@ -10,7 +12,7 @@ public class TheDoom : MonoBehaviour
     public float baseSpeed = 10;
     public float accelaration;
 
-    
+
     void Start()
     {
         doomRb = GetComponent<Rigidbody>();
@@ -33,7 +35,6 @@ public class TheDoom : MonoBehaviour
         {
             LogicScript.Instance.GameOver();
             Debug.Log("Game Over");
-            Time.timeScale = 1f;
         }
         
     }

@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using Unity.VisualScripting;
 using TMPro;
+using UnityEngine.SceneManagement;
 
 // MANAGES UI MENUS AND CONNECTS TO BUTTONS
 
