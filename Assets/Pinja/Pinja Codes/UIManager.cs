@@ -30,7 +30,7 @@ public class UIManager : MonoBehaviour
         CalculateDoomDistance();
     }
 
-    // The end menu appears -> LogicScript
+    // The end menu appears -> TheDoom
     public void GameOver()
     {
         GameOverMenu.SetActive(true);
@@ -39,13 +39,16 @@ public class UIManager : MonoBehaviour
     // BUTTON
     public void OnClickRestartGame()
     {
-        LogicScript.Instance.RestartGame();
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 
     // BUTTON
     public void OnClickQuitGame()
     {
-        LogicScript.Instance.QuitGame();
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;
+#endif
+        Application.Quit();
     }
 
     public void CalculateDoomDistance()

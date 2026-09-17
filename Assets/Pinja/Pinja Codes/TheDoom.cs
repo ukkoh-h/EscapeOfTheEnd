@@ -1,8 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
-using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 
 public class TheDoom : MonoBehaviour
 {
@@ -11,6 +9,8 @@ public class TheDoom : MonoBehaviour
     public Rigidbody doomRb;
     public float baseSpeed = 10;
     public float accelaration;
+
+    public UIManager UIManager;
 
 
     void Start()
@@ -33,7 +33,7 @@ public class TheDoom : MonoBehaviour
     {
         if (collision.gameObject.name == "Player")
         {
-            LogicScript.Instance.GameOver();
+            UIManager.GameOver();
             Debug.Log("Game Over");
         }
         
