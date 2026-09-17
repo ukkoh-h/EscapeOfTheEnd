@@ -19,7 +19,7 @@ public class ProceduralMapGen : MonoBehaviour
     [SerializeField] private float zPos;
     //tweak numbers
     private float tileLength = 500;
-    private float gasStationTileLength = 350;
+    private float gasStationTileLength = 300;
     private List<GameObject> placedTiles;
     private List<GameObject> placedGasStationTiles;
     private bool city;
@@ -101,18 +101,20 @@ public class ProceduralMapGen : MonoBehaviour
     }
     public void PlaceCityGasStationTile()
     {
-        zPos += gasStationTileLength;
+        zPos += tileLength;
         GameObject gasStationTile = Instantiate(cityGasStationTilePrefab, new Vector3(0, 0, zPos), Quaternion.identity);
         placedGasStationTiles.Add(gasStationTile);
+        zPos -= gasStationTileLength;
         gasStationsSpawned++;
         tilesBeforeGastation = gasStationsSpawned;
         currentGasStationTileCount++;
     }
     public void PlaceDesertGasStationTile()
     {
-        zPos += gasStationTileLength;
+        zPos += tileLength;
         GameObject gasStationTile = Instantiate(desertGasStationTilePrefab, new Vector3(0, 0, zPos), Quaternion.identity);
         placedGasStationTiles.Add(gasStationTile);
+        zPos -= gasStationTileLength;
         gasStationsSpawned++;
         tilesBeforeGastation = gasStationsSpawned;
         currentGasStationTileCount++;
