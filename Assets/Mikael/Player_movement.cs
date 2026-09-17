@@ -3,48 +3,81 @@ using UnityEngine;
 public class Player_movement : MonoBehaviour
 {
     public Rigidbody rb;
-    public Transform car;
-    public float speed = 17f;
-    public float rotationSpeed = 30f; 
+    public Transform player;
+
+
+    public float maxSpeed = 17f;
+    public float maxReverseSpeed = 8f;
+    public float acceleration = 25f;
+    public float deceleration = 10f;
+    public float brakeForce = 45f;
+    public float rotationSpeed = 60f;
+
+    private float currentSpeed = 0f;
 
     void FixedUpdate()
     {
-        bool isMovingForward = Input.GetKey("w");
-        bool isMovingBackward = Input.GetKey("s");
-        bool isMoving = isMovingForward || isMovingBackward;
+        bool isPressingForward = Input.GetKey("w");
+        bool isPressingBackward = Input.GetKey("s");
 
-        
-        if (isMovingForward)
+        float targetSpeed = 0f;
+        float currentRate = deceleration;
+
+        bool isMovingForward = currentSpeed > 0.05f;
+        bool isMovingBackward = currentSpeed < -0.05f;
+
+        if (isPressingForward)
         {
-            transform.Translate(Vector3.forward * speed * Time.deltaTime);
+            if (isMovingBackward)
+            {
+                targetSpeed = 0f;
+                currentRate = brakeForce;
+            }
+            else
+            {
+                targetSpeed = maxSpeed;
+                currentRate = acceleration;
+            }
         }
-        else if (isMovingBackward)
+        else if (isPressingBackward)
         {
-            transform.Translate(Vector3.back * speed * Time.deltaTime);
+            if (isMovingForward)
+            {
+                targetSpeed = 0f;
+                currentRate = brakeForce;
+            }
+            else
+            {
+                targetSpeed = -maxReverseSpeed;
+                currentRate = acceleration;
+            }
         }
 
-        //  kääntyminen auto liikkuu ainiostaan jos autto liikkuu
-        if (isMoving)
+
+        currentSpeed = Mathf.MoveTowards(currentSpeed, targetSpeed, currentRate * Time.fixedDeltaTime);
+
+        transform.Translate(Vector3.forward * currentSpeed * Time.fixedDeltaTime);
+
+
+        if (Mathf.Abs(currentSpeed) > 0.1f)
         {
-            // jos ajetaan taaksepäin käännetään ohjaus ympäri 
-            float directionMultiplier = isMovingBackward ? -1f : 1f;
+            float directionMultiplier = (currentSpeed < 0f) ? -1f : 1f;
 
             if (Input.GetKey("d"))
             {
                 Vector3 rotationRight = new Vector3(0, rotationSpeed * directionMultiplier, 0);
-                Quaternion deltaRotationRight = Quaternion.Euler(rotationRight * Time.deltaTime);
+                Quaternion deltaRotationRight = Quaternion.Euler(rotationRight * Time.fixedDeltaTime);
                 rb.MoveRotation(rb.rotation * deltaRotationRight);
             }
             if (Input.GetKey("a"))
             {
                 Vector3 rotationLeft = new Vector3(0, -rotationSpeed * directionMultiplier, 0);
-                Quaternion deltaRotationLeft = Quaternion.Euler(rotationLeft * Time.deltaTime);
+                Quaternion deltaRotationLeft = Quaternion.Euler(rotationLeft * Time.fixedDeltaTime);
                 rb.MoveRotation(rb.rotation * deltaRotationLeft);
             }
         }
         else
         {
-            // pysäytetään rotation kokonaan, kun auto ei liiku
             rb.angularVelocity = Vector3.zero;
         }
     }
