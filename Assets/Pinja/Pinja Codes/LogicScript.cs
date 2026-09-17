@@ -4,6 +4,8 @@ using System.Collections.Generic;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
 
+// COMMINUCATES BETWEEN CODE SCRIPTS
+
 public class LogicScript : MonoBehaviour
 {
     public static LogicScript Instance;
@@ -32,10 +34,9 @@ public class LogicScript : MonoBehaviour
         UIManager = GameObject.FindGameObjectWithTag("UIManager").GetComponent<UIManager>();
     }
 
-    // Update is called once per frame
     void Update()
     {
-        // If it dissapears then relocate it
+        // If UIManager has dissapeared then relocate it
         if (!UIManager)
         {
             UIManager = GameObject.FindGameObjectWithTag("UIManager").GetComponent<UIManager>();
@@ -48,13 +49,13 @@ public class LogicScript : MonoBehaviour
         UIManager.GetComponent<UIManager>().GameOver();
     }
 
-    // Button for restart
+    // Button for restart -> UI Manager
     public void RestartGame()
     {
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 
-    // Button for quit game 
+    // Button for quit game -> UI Manager
     public void QuitGame()
     {
 #if UNITY_EDITOR
@@ -62,5 +63,7 @@ public class LogicScript : MonoBehaviour
 #endif
         Application.Quit();
     }
+
+ 
 
 }

@@ -1,31 +1,59 @@
 using UnityEngine;
 using UnityEngine.UI;
+using Unity.VisualScripting;
+using TMPro;
+
+// MANAGES UI MENUS AND CONNECTS TO BUTTONS
 
 public class UIManager : MonoBehaviour
 {
+    // Menus
     public GameObject GameOverMenu;
-   // public GameObject SettingsMenu;
-    
+    public GameObject GasStationMenu;
+
+    // Doom HUD stuff
+    public Slider _DoomDistanceSlider;
+    public TMP_Text doomDistance;
+    public GameObject TheDoom;
+    public GameObject player;
+
     void Start()
     {
         GameOverMenu.SetActive(false);
-       // settingsMenu.SetActive(false);
+        GasStationMenu.SetActive(false);
     }
 
     
     void Update()
     {
-        
+        CalculateDoomDistance();
     }
 
-    // On collosion(Game over) the end Menu appears -> LogicScript
+    // The end menu appears -> LogicScript
     public void GameOver()
     {
         GameOverMenu.SetActive(true);
     }
 
-    public void RestartGame()
+    // BUTTON
+    public void OnClickRestartGame()
     {
         LogicScript.Instance.RestartGame();
     }
+
+    // BUTTON
+    public void OnClickQuitGame()
+    {
+        LogicScript.Instance.QuitGame();
+    }
+
+    public void CalculateDoomDistance()
+    {
+        // calculates doom distance to player and displays it
+        float distance = Vector3.Distance(TheDoom.transform.position, player.transform.position);
+        doomDistance.text = distance.ToString(format: "F1");
+        _DoomDistanceSlider.value = distance;
+        
+    }
+
 }
