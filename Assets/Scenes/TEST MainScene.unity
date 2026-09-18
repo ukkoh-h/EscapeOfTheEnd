@@ -409,6 +409,10 @@ PrefabInstance:
       propertyPath: TheDoom
       value: 
       objectReference: {fileID: 1896820729}
+    - target: {fileID: 316916752393278589, guid: 3200523d7539d8545976b09b35d15f26, type: 3}
+      propertyPath: currentScore
+      value: 
+      objectReference: {fileID: 1322468270}
     - target: {fileID: 699196704704647893, guid: 3200523d7539d8545976b09b35d15f26, type: 3}
       propertyPath: m_Name
       value: Canvas (UI Manager)
@@ -636,6 +640,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 5f99e05365f2f7c4582629715cdd2b3d, type: 3}
+--- !u!114 &1322468270 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4273523951893604385, guid: 3200523d7539d8545976b09b35d15f26, type: 3}
+  m_PrefabInstance: {fileID: 469637788}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
 --- !u!1001 &1463817353
 PrefabInstance:
   m_ObjectHideFlags: 0

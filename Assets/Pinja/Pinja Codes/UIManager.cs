@@ -25,10 +25,12 @@ public class UIManager : MonoBehaviour
 
     //Score HUD
     public GameObject PlayerStartingPosition;
-    float distanceDriven;
-    float PlayerScore;
+    float CurrentScore;
+    public Text currentScore;
     public Text DistanceDrivenText;
-    public Text playerScore;
+    float distanceDriven;
+    float HighScore;
+    public Text highScore;
 
 
 
@@ -45,19 +47,26 @@ public class UIManager : MonoBehaviour
         Timer();
         PlayerDistanceDriven();
         ScoreCalculator();
+        highScore.text = "High Score: " + HighScore.ToString(format: "F1");
     }
 
     // Makes the end menu appears -> TheDoom
     public void GameOver()
     {
         GameOverMenu.SetActive(true);
+
+        if (CurrentScore > HighScore)
+        {
+            HighScore = CurrentScore;
+            Debug.Log("New High Score");
+        }
     }
 
     // BUTTON
     public void OnClickRestartGame()
     {
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
-        Time.timeScale = 1f;
+        CurrentScore = 0;
     }
 
     // BUTTON
@@ -93,12 +102,10 @@ public class UIManager : MonoBehaviour
         DistanceDrivenText.text = "Distance driven: " + distanceDriven.ToString(format: "F0");
     }
 
-    // CAlculates player score
     private void ScoreCalculator()
     {
-        PlayerScore = distanceDriven + TimeT;
-        playerScore.text = "Score: " + PlayerScore.ToString(format: "F1");
-
+        CurrentScore = distanceDriven + TimeT;
+        currentScore.text = "Current Score: " + CurrentScore.ToString(format: "F1");
     }
     
 }
