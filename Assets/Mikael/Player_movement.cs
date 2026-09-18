@@ -81,4 +81,12 @@ public class Player_movement : MonoBehaviour
             rb.angularVelocity = Vector3.zero;
         }
     }
+    public void Speed(float multiplier)
+    {
+    maxSpeed += maxSpeed * multiplier;
+    }
+    public void Acceleration(float multiplier) 
+    {
+    acceleration += multiplier;
+    }
 }
