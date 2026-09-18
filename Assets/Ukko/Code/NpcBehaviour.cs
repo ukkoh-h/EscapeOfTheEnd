@@ -2,6 +2,10 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
+//https://hobbyistcoder.com/2020/08/28/a-simple-2d-waypoint-ai-car-driving-system-in-unity/
+//https://github.com/taha7ussein007/AICarRace2D/blob/master/Assets/Scripts/TrackLapTrigger.cs
+//2d driving game unity github
+
 public class Player : MonoBehaviour
 {
     public float acceleration = 0.3f;
@@ -27,19 +31,19 @@ public class Player : MonoBehaviour
         }
 
 		// always accelerate
-		float velocity = GetComponent<Rigidbody2D>().linearVelocity.magnitude;
+		float velocity = GetComponent<Rigidbody>().linearVelocity.magnitude;
 		velocity += acceleration;
 
         // apply car movement
-        GetComponent<Rigidbody2D>().linearVelocity = transform.right * velocity;
-        GetComponent<Rigidbody2D>().angularVelocity = 0.0f;
+        GetComponent<Rigidbody>().linearVelocity = transform.right * velocity;
+        //GetComponent<Rigidbody>().angularVelocity = 0.0f;
         //transform.Translate(Vector3.forward * speed * Time.deltaTime);
     }
     public void WaypointTrigger() {
 
 		// choose a target to drive towards
-		target = Vector3.Lerp(wayPoints[0].transform.position /*- wayPoints[0].transform.right*/, 
-		                      wayPoints[0].transform.position /*+ wayPoints[0].transform.right*/, 
+		target = Vector3.Lerp(wayPoints[0].transform.position - wayPoints[0].transform.right, 
+		                      /*wayPoints[0].*/transform.position + /*wayPoints[0].*/transform.right, 
 		                      Random.value);
 	}
     private void SteerTowardsTarget ()
