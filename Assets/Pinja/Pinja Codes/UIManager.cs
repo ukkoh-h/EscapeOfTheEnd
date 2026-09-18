@@ -3,6 +3,7 @@ using UnityEngine.UI;
 using Unity.VisualScripting;
 using TMPro;
 using UnityEngine.SceneManagement;
+using Unity.IntegerTime;
 
 // MANAGES UI MENUS AND CONNECTS TO BUTTONS
 
@@ -18,6 +19,19 @@ public class UIManager : MonoBehaviour
     public GameObject TheDoom;
     public GameObject player;
 
+    // Timer HUD
+    float TimeT;
+    public Text PlayedTime;
+
+    //Score HUD
+    public GameObject PlayerStartingPosition;
+    float distanceDriven;
+    float PlayerScore;
+    public Text DistanceDrivenText;
+    public Text playerScore;
+
+
+
     void Start()
     {
         GameOverMenu.SetActive(false);
@@ -28,6 +42,9 @@ public class UIManager : MonoBehaviour
     void Update()
     {
         CalculateDoomDistance();
+        Timer();
+        PlayerDistanceDriven();
+        ScoreCalculator();
     }
 
     // Makes the end menu appears -> TheDoom
@@ -40,6 +57,7 @@ public class UIManager : MonoBehaviour
     public void OnClickRestartGame()
     {
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+        Time.timeScale = 1f;
     }
 
     // BUTTON
@@ -61,4 +79,26 @@ public class UIManager : MonoBehaviour
         
     }
 
+    // Times playtime and displays it
+    private void Timer()
+    {
+        TimeT += Time.deltaTime;
+        PlayedTime.text = "Time: " + TimeT.ToString(format: "F1");
+    }
+
+    // Calculates how far the Player has driven and displays it
+    private void PlayerDistanceDriven()
+    {
+        distanceDriven = Vector3.Distance(PlayerStartingPosition.transform.position, player.transform.position);
+        DistanceDrivenText.text = "Distance driven: " + distanceDriven.ToString(format: "F0");
+    }
+
+    // CAlculates player score
+    private void ScoreCalculator()
+    {
+        PlayerScore = distanceDriven + TimeT;
+        playerScore.text = "Score: " + PlayerScore.ToString(format: "F1");
+
+    }
+    
 }

@@ -34,6 +34,7 @@ public class TheDoom : MonoBehaviour
     {
         if (collision.gameObject.name == "Player")
         {
+            Time.timeScale = 0f;
             UIManager.GameOver();
             Debug.Log("Game Over");
         }
@@ -49,7 +50,7 @@ public class TheDoom : MonoBehaviour
         {
             accelaration = accelaration + 0.01f;
         }
-        else if (distance >=51f && distance <= 100)
+        else if (distance >=51f && distance <= 100f)
         {
             accelaration = accelaration + 0.05f;
         }
