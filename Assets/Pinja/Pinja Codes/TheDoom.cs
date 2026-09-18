@@ -7,6 +7,8 @@ public class TheDoom : MonoBehaviour
 
     // Doom wall variables
     public Rigidbody doomRb;
+    public GameObject theDoom;
+    public GameObject StartingPosition;
     public float baseSpeed = 10;
     public float accelaration;
 
@@ -23,8 +25,7 @@ public class TheDoom : MonoBehaviour
     void FixedUpdate()
     {
         // Makes The Doom move
-        doomRb.AddForce(0, 0, baseSpeed * accelaration);
-        accelaration = accelaration + 0.01f;
+        DoomAccelaration();
 
     }
 
@@ -37,6 +38,28 @@ public class TheDoom : MonoBehaviour
             Debug.Log("Game Over");
         }
         
+    }
+
+    // Calculates doom accelaration
+    private void DoomAccelaration()
+    {
+        float distance = Vector3.Distance(StartingPosition.transform.position, theDoom.transform.position);
+        
+        if (distance <= 50f)
+        {
+            accelaration = accelaration + 0.01f;
+        }
+        else if (distance >=51f && distance <= 100)
+        {
+            accelaration = accelaration + 0.05f;
+        }
+        else
+        {
+            accelaration = accelaration + 0.010f;
+        }
+
+        doomRb.AddForce(0, 0, (baseSpeed + accelaration) * Time.deltaTime);
+
     }
 
 

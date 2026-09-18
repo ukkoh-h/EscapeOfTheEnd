@@ -30,7 +30,7 @@ public class UIManager : MonoBehaviour
         CalculateDoomDistance();
     }
 
-    // The end menu appears -> TheDoom
+    // Makes the end menu appears -> TheDoom
     public void GameOver()
     {
         GameOverMenu.SetActive(true);
@@ -51,11 +51,12 @@ public class UIManager : MonoBehaviour
         Application.Quit();
     }
 
+    // calculates doom distance to player and displays it
     public void CalculateDoomDistance()
     {
-        // calculates doom distance to player and displays it
+        
         float distance = Vector3.Distance(TheDoom.transform.position, player.transform.position);
-        doomDistance.text = distance.ToString(format: "F1");
+        doomDistance.text = distance.ToString(format: "F0");
         _DoomDistanceSlider.value = distance;
         
     }
