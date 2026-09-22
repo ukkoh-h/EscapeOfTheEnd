@@ -1,28 +1,33 @@
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
+using UnityEditor.Callbacks;
 using UnityEngine;
 
 //https://hobbyistcoder.com/2020/08/28/a-simple-2d-waypoint-ai-car-driving-system-in-unity/
 //https://github.com/taha7ussein007/AICarRace2D/blob/master/Assets/Scripts/TrackLapTrigger.cs
 //2d driving game unity github
 
-public class Player : MonoBehaviour
+public class NpcBehaviour: MonoBehaviour
 {
-    public float acceleration = 0.3f;
-	public float steering = 4.0f;
+    public float acceleration = 0.4f;
+	public float steering = 40f;
+    public float maxSpeed = 50f;
+    private float currentSpeed = 0f;
+    private float turn;
+    private Rigidbody rb;
     //public float speed;
     public List<GameObject> wayPoints;
     Vector3 target;
 
     private void Start()
     {
+        rb = GetComponent<Rigidbody>();
         WaypointTrigger();
     }
 
     private void Update()
     {
-        Debug.Log(target);
-        Debug.Log(wayPoints[0].transform.position);
         SteerTowardsTarget();
         if(Mathf.Abs(wayPoints[0].transform.position.z - transform.position.z) < 1)
         {
@@ -31,29 +36,45 @@ public class Player : MonoBehaviour
         }
 
 		// always accelerate
-		float velocity = GetComponent<Rigidbody>().linearVelocity.magnitude;
-		velocity += acceleration;
+		//float velocity = GetComponent<Rigidbody>().linearVelocity.magnitude;
+        //if(velocity<maxSpeed) velocity += acceleration;
 
         // apply car movement
-        GetComponent<Rigidbody>().linearVelocity = transform.right * velocity;
-        //GetComponent<Rigidbody>().angularVelocity = 0.0f;
-        //transform.Translate(Vector3.forward * speed * Time.deltaTime);
+        //GetComponent<Rigidbody>().linearVelocity = transform.forward * velocity;
+        //GetComponent<Rigidbody>().angularVelocity = new Vector3(0, 0.1f, 0);
+        //transform.Translate(Vector3.forward * velocity * Time.deltaTime);
+
+        currentSpeed = Mathf.MoveTowards(currentSpeed, maxSpeed, acceleration * Time.fixedDeltaTime);
+
+        transform.Translate(Vector3.forward * currentSpeed * Time.fixedDeltaTime);
+
     }
     public void WaypointTrigger() {
 
 		// choose a target to drive towards
-		target = Vector3.Lerp(wayPoints[0].transform.position - wayPoints[0].transform.right, 
-		                      /*wayPoints[0].*/transform.position + /*wayPoints[0].*/transform.right, 
+		target = Vector3.Lerp(wayPoints[0].transform.position - wayPoints[0].transform.forward, 
+		                      wayPoints[0].transform.position + wayPoints[0].transform.forward, 
 		                      Random.value);
+        Debug.Log("Target"+target);
+        Debug.Log("Waypoint"+wayPoints[0].transform.position);
 	}
     private void SteerTowardsTarget ()
 	{
+        //float directionMultiplier = (currentSpeed < 0f) ? -1f : 1f;
+
+        //if(target.x>transform.position.x) turn = steering; else turn -= steering;
+
+        //Vector3 rotation = new Vector3(0, turn * directionMultiplier, 0);
+        //Quaternion deltaRotation = Quaternion.Euler(rotation * Time.fixedDeltaTime);
+        //rb.MoveRotation(rb.rotation * deltaRotation);
 		Vector2 towardNextTrigger = target - transform.position;
 		float targetRot = Vector2.Angle (Vector2.right, towardNextTrigger);
-		if (towardNextTrigger.y < 0.0f) {
-			targetRot = -targetRot;
-		}
-		float rot = Mathf.MoveTowardsAngle (transform.localEulerAngles.z, targetRot, steering);
-		transform.eulerAngles = new Vector3 (0.0f, 0.0f, rot);
+		/*if (towardNextTrigger.x < 0.0f) {
+			targetRot -= targetRot;
+		}*/
+		float rot = Mathf.MoveTowardsAngle (transform.localEulerAngles.y, targetRot, steering * Time.deltaTime);
+		transform.eulerAngles = new Vector3 (0.0f, rot, 0.0f);
+        //Quaternion deltaRotation = Quaternion.Euler(rotation * Time.fixedDeltaTime);
+        //rb.MoveRotation(rb.rotation * deltaRotation);
 	}
 }

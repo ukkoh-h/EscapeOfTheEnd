@@ -408,11 +408,11 @@ PrefabInstance:
     - target: {fileID: 316916752393278589, guid: 3200523d7539d8545976b09b35d15f26, type: 3}
       propertyPath: TheDoom
       value: 
-      objectReference: {fileID: 1896820729}
+      objectReference: {fileID: 0}
     - target: {fileID: 316916752393278589, guid: 3200523d7539d8545976b09b35d15f26, type: 3}
       propertyPath: currentScore
       value: 
-      objectReference: {fileID: 1322468270}
+      objectReference: {fileID: 0}
     - target: {fileID: 699196704704647893, guid: 3200523d7539d8545976b09b35d15f26, type: 3}
       propertyPath: m_Name
       value: Canvas (UI Manager)
@@ -640,17 +640,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 5f99e05365f2f7c4582629715cdd2b3d, type: 3}
---- !u!114 &1322468270 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 4273523951893604385, guid: 3200523d7539d8545976b09b35d15f26, type: 3}
-  m_PrefabInstance: {fileID: 469637788}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
 --- !u!1001 &1463817353
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -702,7 +691,7 @@ PrefabInstance:
     - target: {fileID: 7136167460775580599, guid: 811b2d26a9508ac44ab16829018bfe0b, type: 3}
       propertyPath: UIManager
       value: 
-      objectReference: {fileID: 2125551695}
+      objectReference: {fileID: 0}
     - target: {fileID: 8053401115334455607, guid: 811b2d26a9508ac44ab16829018bfe0b, type: 3}
       propertyPath: m_Name
       value: The Doom Position
@@ -724,6 +713,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: MapGen
       objectReference: {fileID: 0}
+    - target: {fileID: 3669536283624079968, guid: d0a0fc21f417fd74ba15848b6037792c, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 361615423}
     - target: {fileID: 3676199112286202471, guid: d0a0fc21f417fd74ba15848b6037792c, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -769,22 +762,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: d0a0fc21f417fd74ba15848b6037792c, type: 3}
---- !u!1 &1896820729 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 7836699201966321601, guid: 811b2d26a9508ac44ab16829018bfe0b, type: 3}
-  m_PrefabInstance: {fileID: 1463817353}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &2125551695 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 316916752393278589, guid: 3200523d7539d8545976b09b35d15f26, type: 3}
-  m_PrefabInstance: {fileID: 469637788}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 73e22208bd922bc49a813c2303666093, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::UIManager
 --- !u!1001 &2132260580
 PrefabInstance:
   m_ObjectHideFlags: 0
