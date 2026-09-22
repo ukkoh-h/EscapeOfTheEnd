@@ -9,26 +9,32 @@ public class Player_movement : MonoBehaviour
 
 
     public float health = 100f;
-    public float maxSpeed = 17f;
-    public float maxReverseSpeed = 8f;
-    public float acceleration = 25f;
+    public float maxSpeed = 0f;
+    public float acceleration = 0f;
     public float deceleration = 10f;
     public float brakeForce = 45f;
     public float rotationSpeed = 60f;
 
     private float currentSpeed = 0f;
 
+    private float nitroSpeedMultiplier = 1.5f;
+    private float nitroAccelerationMultiplayer = 2f;
 
+    private bool isBoosting = false;
+    
 
     private void Start()
     {
-      
+        maxSpeed = Stattit.instance.maxSpeed;
+        acceleration = Stattit.instance.acceleration;
+        brakeForce = Stattit.instance.brakeForce;
     }
 
     void FixedUpdate()
     {
         bool isPressingForward = Input.GetKey("w");
         bool isPressingBackward = Input.GetKey("s");
+        bool ispressing = Input.GetKey("space");
 
         float targetSpeed = 0f;
         float currentRate = deceleration;
@@ -36,6 +42,14 @@ public class Player_movement : MonoBehaviour
         bool isMovingForward = currentSpeed > 0.05f;
         bool isMovingBackward = currentSpeed < -0.05f;
 
+        if(ispressing && isPressingForward) 
+        {
+            isBoosting = true;
+        }
+        else 
+        {
+            isBoosting= false;
+        }
    
         if (isPressingForward)
         {
@@ -44,10 +58,15 @@ public class Player_movement : MonoBehaviour
                 targetSpeed = 0f;
                 currentRate = brakeForce;
             }
+            if (isBoosting)
+                {
+                targetSpeed = maxSpeed * nitroSpeedMultiplier;
+                currentRate = acceleration * nitroAccelerationMultiplayer;
+                }
             else
             {
-                targetSpeed = Stattit.instance.maxSpeed;
-                currentRate = Stattit.instance.acceleration;
+                targetSpeed = maxSpeed;
+                currentRate = acceleration;
             }
         }
         else if (isPressingBackward)
@@ -59,8 +78,8 @@ public class Player_movement : MonoBehaviour
             }
             else
             {
-                targetSpeed = -maxReverseSpeed;
-                currentRate = Stattit.instance.acceleration;
+                targetSpeed = -maxSpeed/2;
+                currentRate = acceleration;
             }
         }
 
@@ -97,7 +116,7 @@ public class Player_movement : MonoBehaviour
     {
     maxSpeed += maxSpeed * multiplier;
     }
-    public void Accelerationmult(float multiplier) 
+    public void Acceleration(float multiplier) 
     {
     acceleration += multiplier;
     }
