@@ -4,16 +4,23 @@ public class Player_movement : MonoBehaviour
 {
     public Rigidbody rb;
     public Transform player;
+    Stattit Statscript;
+    
 
 
-    public float maxSpeed = 17f;
+    public float health = 100f;
     public float maxReverseSpeed = 8f;
-    public float acceleration = 25f;
     public float deceleration = 10f;
-    public float brakeForce = 45f;
     public float rotationSpeed = 60f;
 
     private float currentSpeed = 0f;
+
+
+
+    private void Start()
+    {
+        Statscript = GameObject.FindGameObjectWithTag("statit").GetComponent <Stattit>();
+    }
 
     void FixedUpdate()
     {
@@ -26,17 +33,18 @@ public class Player_movement : MonoBehaviour
         bool isMovingForward = currentSpeed > 0.05f;
         bool isMovingBackward = currentSpeed < -0.05f;
 
+   
         if (isPressingForward)
         {
             if (isMovingBackward)
             {
                 targetSpeed = 0f;
-                currentRate = brakeForce;
+                currentRate = Stattit.instance.brakeForce;
             }
             else
             {
-                targetSpeed = maxSpeed;
-                currentRate = acceleration;
+                targetSpeed = Stattit.instance.maxSpeed;
+                currentRate = Stattit.instance.acceleration;
             }
         }
         else if (isPressingBackward)
@@ -44,12 +52,12 @@ public class Player_movement : MonoBehaviour
             if (isMovingForward)
             {
                 targetSpeed = 0f;
-                currentRate = brakeForce;
+                currentRate = Stattit.instance.brakeForce;
             }
             else
             {
                 targetSpeed = -maxReverseSpeed;
-                currentRate = acceleration;
+                currentRate = Stattit.instance.acceleration;
             }
         }
 
@@ -80,13 +88,14 @@ public class Player_movement : MonoBehaviour
         {
             rb.angularVelocity = Vector3.zero;
         }
+       
     }
     public void Speed(float multiplier)
     {
-    maxSpeed += maxSpeed * multiplier;
+        Stattit.instance.maxSpeed += Stattit.instance.maxSpeed * multiplier;
     }
-    public void Acceleration(float multiplier) 
+    public void Accelerationmult(float multiplier) 
     {
-    acceleration += multiplier;
+        Stattit.instance.acceleration += multiplier;
     }
 }

@@ -6,6 +6,7 @@ TagManager:
   tags:
   - Doom
   - UIManager
+  - statit
   layers:
   - Default
   - TransparentFX
