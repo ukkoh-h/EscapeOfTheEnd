@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &2435405996714522317
+--- !u!1 &3174767462544365519
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -8,7 +8,7 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 2951737916225416753}
+  - component: {fileID: 5129717587060984168}
   m_Layer: 0
   m_Name: The Doom Position
   m_TagString: Untagged
@@ -16,23 +16,23 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &2951737916225416753
+--- !u!4 &5129717587060984168
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2435405996714522317}
+  m_GameObject: {fileID: 3174767462544365519}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.7071068, z: -0, w: 0.7071068}
   m_LocalPosition: {x: 0, y: 3.8, z: 0}
   m_LocalScale: {x: 3, y: 8.360001, z: 114.35582}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 5008751973908880518}
+  - {fileID: 4144692942140421460}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &3297723142436714194
+--- !u!1 &6544351407437730516
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -40,12 +40,12 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 5008751973908880518}
-  - component: {fileID: 5763825453045839741}
-  - component: {fileID: 8412613300353219844}
-  - component: {fileID: 3339731602930895771}
-  - component: {fileID: 3835282699420147061}
-  - component: {fileID: 7421292063569182168}
+  - component: {fileID: 4144692942140421460}
+  - component: {fileID: 4352458652252229311}
+  - component: {fileID: 7334612652603518240}
+  - component: {fileID: 6897020830092782232}
+  - component: {fileID: 143723229359233841}
+  - component: {fileID: 1811422525327457318}
   m_Layer: 0
   m_Name: The Moving Doom
   m_TagString: TheDoom
@@ -53,36 +53,36 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &5008751973908880518
+--- !u!4 &4144692942140421460
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3297723142436714194}
+  m_GameObject: {fileID: 6544351407437730516}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 2951737916225416753}
+  m_Father: {fileID: 5129717587060984168}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!33 &5763825453045839741
+--- !u!33 &4352458652252229311
 MeshFilter:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3297723142436714194}
+  m_GameObject: {fileID: 6544351407437730516}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
---- !u!23 &8412613300353219844
+--- !u!23 &7334612652603518240
 MeshRenderer:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3297723142436714194}
+  m_GameObject: {fileID: 6544351407437730516}
   m_Enabled: 1
   m_CastShadows: 1
   m_ReceiveShadows: 1
@@ -125,13 +125,13 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!65 &3339731602930895771
+--- !u!65 &6897020830092782232
 BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3297723142436714194}
+  m_GameObject: {fileID: 6544351407437730516}
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
@@ -146,31 +146,31 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0.5, y: 0, z: 0}
---- !u!114 &3835282699420147061
+--- !u!114 &143723229359233841
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3297723142436714194}
+  m_GameObject: {fileID: 6544351407437730516}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 91f6fc0954bf51549ba6c99d5b927fd8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  doomRb: {fileID: 7421292063569182168}
-  theDoom: {fileID: 3297723142436714194}
-  DoomStartingPosition: {fileID: 2435405996714522317}
+  doomRb: {fileID: 1811422525327457318}
+  theDoom: {fileID: 6544351407437730516}
+  DoomStartingPosition: {fileID: 3174767462544365519}
   baseSpeed: 100
   accelaration: 0
   UIManager: {fileID: 0}
---- !u!54 &7421292063569182168
+--- !u!54 &1811422525327457318
 Rigidbody:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3297723142436714194}
+  m_GameObject: {fileID: 6544351407437730516}
   serializedVersion: 5
   m_Mass: 1
   m_LinearDamping: 0
