@@ -4,7 +4,7 @@ public class Player_movement : MonoBehaviour
 {
     public Rigidbody rb;
     public Transform player;
-    Stattit Statscript;
+  
     
 
 
@@ -19,6 +19,9 @@ public class Player_movement : MonoBehaviour
 
     private float nitroSpeedMultiplier = 1.5f;
     private float nitroAccelerationMultiplayer = 2f;
+    private float nitroFuelCapacity = 100;
+    private float nitroFuelBurnout = 25f;
+    private float nitroFuelRegenrate = 10f;
 
     private bool isBoosting = false;
     

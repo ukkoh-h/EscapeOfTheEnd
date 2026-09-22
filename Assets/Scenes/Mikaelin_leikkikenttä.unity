@@ -213,10 +213,7 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3126933348951318077, guid: 288a333a49080e54a854525c2c62d8a2, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1976247679}
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 7315573522357468670, guid: 288a333a49080e54a854525c2c62d8a2, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1702182085}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 288a333a49080e54a854525c2c62d8a2, type: 3}
 --- !u!4 &281011894 stripped
 Transform:
@@ -404,43 +401,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1702182079 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 7315573522357468670, guid: 288a333a49080e54a854525c2c62d8a2, type: 3}
-  m_PrefabInstance: {fileID: 234839517}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1702182085
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1702182079}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 72ece51f2901e7445ab60da3685d6b5f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineBrain
-  ShowDebugText: 0
-  ShowCameraFrustum: 1
-  IgnoreTimeScale: 0
-  WorldUpOverride: {fileID: 0}
-  ChannelMask: -1
-  UpdateMethod: 2
-  BlendUpdateMethod: 1
-  LensModeOverride:
-    Enabled: 0
-    DefaultMode: 2
-  DefaultBlend:
-    Style: 1
-    Time: 2
-    CustomCurve:
-      serializedVersion: 2
-      m_Curve: []
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-  CustomBlends: {fileID: 0}
 --- !u!1001 &1785321614
 PrefabInstance:
   m_ObjectHideFlags: 0
