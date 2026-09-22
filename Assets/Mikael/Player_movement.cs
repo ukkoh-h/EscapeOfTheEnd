@@ -4,7 +4,7 @@ public class Player_movement : MonoBehaviour
 {
     public Rigidbody rb;
     public Transform player;
-    Stattit Statscript;
+  
     
 
 
