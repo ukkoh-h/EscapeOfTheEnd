@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
 using Unity.VisualScripting;
+
 public class PinjaLogicScript : MonoBehaviour
 {
     public static PinjaLogicScript LogicScript;
