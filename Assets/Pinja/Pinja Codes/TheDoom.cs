@@ -8,7 +8,7 @@ public class TheDoom : MonoBehaviour
     // Doom wall variables
     public Rigidbody doomRb;
     public GameObject theDoom;
-    public GameObject StartingPosition;
+    public GameObject DoomStartingPosition;
     public float baseSpeed = 10;
     public float accelaration;
 
@@ -22,7 +22,7 @@ public class TheDoom : MonoBehaviour
     }
 
     
-    void FixedUpdate()
+    void Update()
     {
         // Makes The Doom move
         DoomAccelaration();
@@ -34,8 +34,8 @@ public class TheDoom : MonoBehaviour
     {
         if (collision.gameObject.name == "Player")
         {
-            Time.timeScale = 0f;
-            UIManager.GameOver();
+            
+            PinjaLogicScript.LogicScript.GameOver();
             Debug.Log("Game Over");
         }
         
@@ -44,22 +44,26 @@ public class TheDoom : MonoBehaviour
     // Calculates doom accelaration
     private void DoomAccelaration()
     {
-        float distance = Vector3.Distance(StartingPosition.transform.position, theDoom.transform.position);
-        
-        if (distance <= 50f)
+        if(PinjaLogicScript.LogicScript.GameIsRunning == true)
         {
-            accelaration = accelaration + 0.01f;
-        }
-        else if (distance >=51f && distance <= 100f)
-        {
-            accelaration = accelaration + 0.05f;
-        }
-        else
-        {
-            accelaration = accelaration + 0.010f;
-        }
+            float distance = Vector3.Distance(DoomStartingPosition.transform.position, theDoom.transform.position);
 
-        doomRb.AddForce(0, 0, (baseSpeed + accelaration) * Time.deltaTime);
+            if (distance <= 50f)
+            {
+                accelaration = accelaration + 0.01f;
+            }
+            else if (distance >= 51f && distance <= 100f)
+            {
+                accelaration = accelaration + 0.05f;
+            }
+            else
+            {
+                accelaration = accelaration + 0.010f;
+            }
+
+            doomRb.AddForce(0, 0, (baseSpeed + accelaration) * Time.deltaTime);
+        }
+        
 
     }
 

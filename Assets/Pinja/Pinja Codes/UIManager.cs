@@ -1,9 +1,10 @@
-using UnityEngine;
-using UnityEngine.UI;
-using Unity.VisualScripting;
 using TMPro;
-using UnityEngine.SceneManagement;
 using Unity.IntegerTime;
+using Unity.VisualScripting;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+using static UnityEditor.ShaderGraph.Internal.KeywordDependentCollection;
 
 // MANAGES UI MENUS AND CONNECTS TO BUTTONS
 
@@ -16,22 +17,16 @@ public class UIManager : MonoBehaviour
     // Doom HUD stuff
     public Slider _DoomDistanceSlider;
     public TMP_Text doomDistance;
-    public GameObject TheDoom;
-    public GameObject player;
+    
+    public Text currentScore;
+    public Text highScore;
 
     // Timer HUD
-    float TimeT;
     public Text PlayedTime;
 
     //Score HUD
-    public GameObject PlayerStartingPosition;
-    float CurrentScore;
-    public Text currentScore;
     public Text DistanceDrivenText;
-    float distanceDriven;
-    float HighScore;
-    public Text highScore;
-
+    
 
 
     void Start()
@@ -43,69 +38,35 @@ public class UIManager : MonoBehaviour
     
     void Update()
     {
-        CalculateDoomDistance();
-        Timer();
-        PlayerDistanceDriven();
-        ScoreCalculator();
-        highScore.text = "High Score: " + HighScore.ToString(format: "F1");
+        HUDupdates();
     }
 
-    // Makes the end menu appears -> TheDoom
-    public void GameOver()
+    public void HUDupdates()
     {
-        GameOverMenu.SetActive(true);
-
-        if (CurrentScore > HighScore)
-        {
-            HighScore = CurrentScore;
-            Debug.Log("New High Score");
-        }
+        currentScore.text = "Current Score: " + PinjaLogicScript.LogicScript.CurrentScore.ToString(format: "F1");
+        highScore.text = "High Score: " + PinjaLogicScript.LogicScript.HighScore.ToString(format: "F1");
+        PlayedTime.text = "Time: " + PinjaLogicScript.LogicScript.TimeT.ToString(format: "F1");
+        DistanceDrivenText.text = "Distance driven: " + PinjaLogicScript.LogicScript.distanceDriven.ToString(format: "F0");
+        doomDistance.text = PinjaLogicScript.LogicScript.distance.ToString(format: "F0");
+        _DoomDistanceSlider.value = PinjaLogicScript.LogicScript.distance;
     }
 
     // BUTTON
     public void OnClickRestartGame()
     {
-        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
-        CurrentScore = 0;
+        PinjaLogicScript.LogicScript.RestartGame();
     }
 
     // BUTTON
     public void OnClickQuitGame()
     {
-#if UNITY_EDITOR
-        UnityEditor.EditorApplication.isPlaying = false;
-#endif
-        Application.Quit();
+        PinjaLogicScript.LogicScript.QuitGame();
     }
 
-    // calculates doom distance to player and displays it
-    public void CalculateDoomDistance()
+    //makes end menu appear -> LogicScript
+    public void gameOver()
     {
-        
-        float distance = Vector3.Distance(TheDoom.transform.position, player.transform.position);
-        doomDistance.text = distance.ToString(format: "F0");
-        _DoomDistanceSlider.value = distance;
-        
-    }
-
-    // Times playtime and displays it
-    private void Timer()
-    {
-        TimeT += Time.deltaTime;
-        PlayedTime.text = "Time: " + TimeT.ToString(format: "F1");
-    }
-
-    // Calculates how far the Player has driven and displays it
-    private void PlayerDistanceDriven()
-    {
-        distanceDriven = Vector3.Distance(PlayerStartingPosition.transform.position, player.transform.position);
-        DistanceDrivenText.text = "Distance driven: " + distanceDriven.ToString(format: "F0");
-    }
-
-    private void ScoreCalculator()
-    {
-        CurrentScore = distanceDriven + TimeT;
-        currentScore.text = "Current Score: " + CurrentScore.ToString(format: "F1");
+        GameOverMenu.SetActive(true);
     }
     
 }
