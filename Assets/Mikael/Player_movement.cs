@@ -9,8 +9,11 @@ public class Player_movement : MonoBehaviour
 
 
     public float health = 100f;
+    public float maxSpeed = 17f;
     public float maxReverseSpeed = 8f;
+    public float acceleration = 25f;
     public float deceleration = 10f;
+    public float brakeForce = 45f;
     public float rotationSpeed = 60f;
 
     private float currentSpeed = 0f;
@@ -19,7 +22,7 @@ public class Player_movement : MonoBehaviour
 
     private void Start()
     {
-        Statscript = GameObject.FindGameObjectWithTag("statit").GetComponent <Stattit>();
+      
     }
 
     void FixedUpdate()
@@ -39,7 +42,7 @@ public class Player_movement : MonoBehaviour
             if (isMovingBackward)
             {
                 targetSpeed = 0f;
-                currentRate = Stattit.instance.brakeForce;
+                currentRate = brakeForce;
             }
             else
             {
@@ -52,7 +55,7 @@ public class Player_movement : MonoBehaviour
             if (isMovingForward)
             {
                 targetSpeed = 0f;
-                currentRate = Stattit.instance.brakeForce;
+                currentRate = brakeForce;
             }
             else
             {
@@ -92,10 +95,10 @@ public class Player_movement : MonoBehaviour
     }
     public void Speed(float multiplier)
     {
-        Stattit.instance.maxSpeed += Stattit.instance.maxSpeed * multiplier;
+    maxSpeed += maxSpeed * multiplier;
     }
     public void Accelerationmult(float multiplier) 
     {
-        Stattit.instance.acceleration += multiplier;
+    acceleration += multiplier;
     }
 }
