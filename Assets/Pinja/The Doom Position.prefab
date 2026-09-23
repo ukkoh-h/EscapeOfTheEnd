@@ -161,7 +161,7 @@ MonoBehaviour:
   doomRb: {fileID: 1811422525327457318}
   theDoom: {fileID: 6544351407437730516}
   DoomStartingPosition: {fileID: 3174767462544365519}
-  baseSpeed: 100
+  baseSpeed: 5
   accelaration: 0
   UIManager: {fileID: 0}
 --- !u!54 &1811422525327457318

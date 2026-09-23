@@ -279,6 +279,21 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GasStationMenuScript
   GasStationMenu: {fileID: 1529801480}
+  Upgrades: {fileID: 805397279}
+--- !u!114 &361615425
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 39272289}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b56ebc05eda11564693f211d4102dbb2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GasStationMenuScript
+  GasStationMenu: {fileID: 0}
+  Upgrades: {fileID: 0}
 --- !u!1001 &383193823
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -471,6 +486,17 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
+--- !u!114 &805397279 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3594023373511750114, guid: 1df4e57fcf299e649884ff2fb647f409, type: 3}
+  m_PrefabInstance: {fileID: 1049564632}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a065c8706d8f9c4db693a3ca27fe27c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Upgrade
 --- !u!1 &832575517
 GameObject:
   m_ObjectHideFlags: 0
@@ -677,10 +703,9 @@ MonoBehaviour:
   GameOverMenu: {fileID: 0}
   _DoomDistanceSlider: {fileID: 0}
   doomDistance: {fileID: 0}
+  DistanceDrivenText: {fileID: 0}
   currentScore: {fileID: 0}
   highScore: {fileID: 0}
-  PlayedTime: {fileID: 0}
-  DistanceDrivenText: {fileID: 0}
 --- !u!1001 &1529801479
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -952,6 +977,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 498099381286217383, guid: 1fb011b696c3fd44db89a256883a1d7a, type: 3}
       insertIndex: 5
       addedObject: {fileID: 361615424}
+    - targetCorrespondingSourceObject: {fileID: 498099381286217383, guid: 1fb011b696c3fd44db89a256883a1d7a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 361615425}
   m_SourcePrefab: {fileID: 100100000, guid: 1fb011b696c3fd44db89a256883a1d7a, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:

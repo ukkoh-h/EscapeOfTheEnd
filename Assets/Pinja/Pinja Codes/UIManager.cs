@@ -15,16 +15,15 @@ public class UIManager : MonoBehaviour
     // Doom HUD stuff
     public Slider _DoomDistanceSlider;
     public TMP_Text doomDistance;
-    
-    public Text currentScore;
-    public Text highScore;
 
     // Timer HUD
-    public Text PlayedTime;
+   // public Text PlayedTime;
 
     //Score HUD
     public Text DistanceDrivenText;
-    
+    public Text currentScore;
+    public Text highScore;
+
 
 
     void Start()
@@ -40,9 +39,9 @@ public class UIManager : MonoBehaviour
 
     public void HUDupdates()
     {
-        currentScore.text = "Current Score: " + PinjaLogicScript.LogicScript.CurrentScore.ToString(format: "F1");
-        highScore.text = "High Score: " + PinjaLogicScript.LogicScript.HighScore.ToString(format: "F1");
-        PlayedTime.text = "Time: " + PinjaLogicScript.LogicScript.TimeT.ToString(format: "F1");
+       // currentScore.text = "Current Score: " + PinjaLogicScript.LogicScript.CurrentScore.ToString(format: "F1");
+       // highScore.text = "High Score: " + PinjaLogicScript.LogicScript.HighScore.ToString(format: "F1");
+       // PlayedTime.text = "Time: " + PinjaLogicScript.LogicScript.TimeT.ToString(format: "F1");
         DistanceDrivenText.text = "Distance driven: " + PinjaLogicScript.LogicScript.distanceDriven.ToString(format: "F0");
         doomDistance.text = PinjaLogicScript.LogicScript.distance.ToString(format: "F0");
         _DoomDistanceSlider.value = PinjaLogicScript.LogicScript.distance;
@@ -64,6 +63,8 @@ public class UIManager : MonoBehaviour
     public void gameOver()
     {
         GameOverMenu.SetActive(true);
+        currentScore.text = "Current Score: " + PinjaLogicScript.LogicScript.CurrentScore.ToString(format: "F1");
+        highScore.text = "High Score: " + PinjaLogicScript.LogicScript.HighScore.ToString(format: "F1");
     }
     
 }
