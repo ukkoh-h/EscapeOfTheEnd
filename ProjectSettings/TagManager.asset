@@ -7,6 +7,9 @@ TagManager:
   - Doom
   - UIManager
   - statit
+  - TheDoom
+  - PlayerStartingPosition
+  - Damagetest
   layers:
   - Default
   - TransparentFX

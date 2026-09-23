@@ -1,3 +1,4 @@
+using JetBrains.Annotations;
 using UnityEngine;
 
 public class Player_movement : MonoBehaviour
@@ -8,7 +9,8 @@ public class Player_movement : MonoBehaviour
     
 
 
-    public float health = 100f;
+    public float health = 100F;
+    public float currenthealth;
     public float maxSpeed = 0f;
     public float acceleration = 0f;
     public float deceleration = 10f;
@@ -23,6 +25,7 @@ public class Player_movement : MonoBehaviour
     private float nitroFuelBurnout = 25f;
     private float nitroFuelRegenrate = 10f;
 
+  
     private float currentNitrofuel;
     private bool isBoosting = false;
     
@@ -32,10 +35,21 @@ public class Player_movement : MonoBehaviour
         maxSpeed = Stattit.instance.maxSpeed;
         acceleration = Stattit.instance.acceleration;
         brakeForce = Stattit.instance.brakeForce;
-
+        currenthealth = health;
         currentNitrofuel = nitroFuelCapacity;
     }
-
+    private void OnCollisionEnter(Collision collision)
+    {
+        if (collision.gameObject.CompareTag("Damagetest"))
+        {
+            TakeDamage(10);
+        }
+    }
+    public void TakeDamage(float damageAmount) 
+    {
+        currenthealth -= damageAmount;
+        currenthealth = Mathf.Clamp(currenthealth, 0f, health);
+    }
     void FixedUpdate()
     {
         bool isPressingForward = Input.GetKey("w");
