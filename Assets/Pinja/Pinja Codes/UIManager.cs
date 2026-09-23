@@ -24,6 +24,11 @@ public class UIManager : MonoBehaviour
     public Text currentScore;
     public Text highScore;
 
+    //Stats
+    public TMP_Text MaxSpeed;
+    public TMP_Text Accelaration;
+    public Player_movement player;
+
 
 
     void Start()
@@ -39,9 +44,8 @@ public class UIManager : MonoBehaviour
 
     public void HUDupdates()
     {
-       // currentScore.text = "Current Score: " + PinjaLogicScript.LogicScript.CurrentScore.ToString(format: "F1");
-       // highScore.text = "High Score: " + PinjaLogicScript.LogicScript.HighScore.ToString(format: "F1");
-       // PlayedTime.text = "Time: " + PinjaLogicScript.LogicScript.TimeT.ToString(format: "F1");
+        MaxSpeed.text = "Max Speed: " + player.maxSpeed.ToString(format: "F0");
+        Accelaration.text = "Accelaration: " + player.acceleration.ToString(format: "F1");
         DistanceDrivenText.text = "Distance driven: " + PinjaLogicScript.LogicScript.distanceDriven.ToString(format: "F0");
         doomDistance.text = PinjaLogicScript.LogicScript.distance.ToString(format: "F0");
         _DoomDistanceSlider.value = PinjaLogicScript.LogicScript.distance;

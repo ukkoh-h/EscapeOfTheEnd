@@ -280,20 +280,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GasStationMenuScript
   GasStationMenu: {fileID: 1529801480}
   Upgrades: {fileID: 805397279}
---- !u!114 &361615425
+--- !u!114 &361615426 stripped
 MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
+  m_CorrespondingSourceObject: {fileID: 3049592437364091923, guid: 1fb011b696c3fd44db89a256883a1d7a, type: 3}
+  m_PrefabInstance: {fileID: 2132260580}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 39272289}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b56ebc05eda11564693f211d4102dbb2, type: 3}
+  m_Script: {fileID: 11500000, guid: 751fede6787972f42889f7f6dab74dda, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GasStationMenuScript
-  GasStationMenu: {fileID: 0}
-  Upgrades: {fileID: 0}
+  m_EditorClassIdentifier: '::'
 --- !u!1001 &383193823
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -558,6 +555,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PinjaLogicScript
       objectReference: {fileID: 0}
+    - target: {fileID: 3594023373511750114, guid: 1df4e57fcf299e649884ff2fb647f409, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 361615426}
     - target: {fileID: 5607822028651463975, guid: 1df4e57fcf299e649884ff2fb647f409, type: 3}
       propertyPath: player
       value: 
@@ -706,6 +707,9 @@ MonoBehaviour:
   DistanceDrivenText: {fileID: 0}
   currentScore: {fileID: 0}
   highScore: {fileID: 0}
+  MaxSpeed: {fileID: 0}
+  Accelaration: {fileID: 0}
+  player: {fileID: 0}
 --- !u!1001 &1529801479
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -802,9 +806,53 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3994086751097479412, guid: 889e1f2f00407cb49b5c59b1ea7efa39, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3994086751097479412, guid: 889e1f2f00407cb49b5c59b1ea7efa39, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3994086751097479412, guid: 889e1f2f00407cb49b5c59b1ea7efa39, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 39272289}
+    - target: {fileID: 3994086751097479412, guid: 889e1f2f00407cb49b5c59b1ea7efa39, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4817245352552363178, guid: 889e1f2f00407cb49b5c59b1ea7efa39, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 361615424}
+    - target: {fileID: 4817245352552363178, guid: 889e1f2f00407cb49b5c59b1ea7efa39, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: OnClickBuyAccelarationUpgrade
+      objectReference: {fileID: 0}
+    - target: {fileID: 4817245352552363178, guid: 889e1f2f00407cb49b5c59b1ea7efa39, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: GasStationMenuScript, Assembly-CSharp
+      objectReference: {fileID: 0}
     - target: {fileID: 5160958750464669493, guid: 889e1f2f00407cb49b5c59b1ea7efa39, type: 3}
       propertyPath: m_IsActive
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5632276175136257084, guid: 889e1f2f00407cb49b5c59b1ea7efa39, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 361615426}
+    - target: {fileID: 6564577080447936509, guid: 889e1f2f00407cb49b5c59b1ea7efa39, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 361615424}
+    - target: {fileID: 6564577080447936509, guid: 889e1f2f00407cb49b5c59b1ea7efa39, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: OnClickBuySpeedUpgrade
+      objectReference: {fileID: 0}
+    - target: {fileID: 6564577080447936509, guid: 889e1f2f00407cb49b5c59b1ea7efa39, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: GasStationMenuScript, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 7157559690149022397, guid: 889e1f2f00407cb49b5c59b1ea7efa39, type: 3}
       propertyPath: m_AnchorMax.x
@@ -977,9 +1025,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 498099381286217383, guid: 1fb011b696c3fd44db89a256883a1d7a, type: 3}
       insertIndex: 5
       addedObject: {fileID: 361615424}
-    - targetCorrespondingSourceObject: {fileID: 498099381286217383, guid: 1fb011b696c3fd44db89a256883a1d7a, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 361615425}
   m_SourcePrefab: {fileID: 100100000, guid: 1fb011b696c3fd44db89a256883a1d7a, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:

@@ -206,7 +206,7 @@ MonoBehaviour:
   - {fileID: 8926484042661614756}
   - {fileID: 8926484042661615011}
   dataType: 0
-  capacity: 1200
+  capacity: 2000
   stripCapacity: 1
   particlePerStripCount: 32
   needsComputeBounds: 0
@@ -880,7 +880,7 @@ MonoBehaviour:
       m_Type:
         m_SerializableType: UnityEditor.VFX.DirectionType, Unity.VisualEffectGraph.Editor,
           Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-      m_SerializableObject: '{"direction":{"x":0.0,"y":-1.2100000381469727,"z":3.0899999141693117}}'
+      m_SerializableObject: '{"direction":{"x":0.0,"y":-1.0,"z":3.0}}'
     m_Space: 0
   m_Property:
     name: Direction
@@ -1049,7 +1049,7 @@ MonoBehaviour:
       m_Type:
         m_SerializableType: System.Single, mscorlib, Version=4.0.0.0, Culture=neutral,
           PublicKeyToken=b77a5c561934e089
-      m_SerializableObject: 3.5
+      m_SerializableObject: 5
     m_Space: -1
   m_Property:
     name: MinSpeed
@@ -1083,7 +1083,7 @@ MonoBehaviour:
       m_Type:
         m_SerializableType: System.Single, mscorlib, Version=4.0.0.0, Culture=neutral,
           PublicKeyToken=b77a5c561934e089
-      m_SerializableObject: 10.1
+      m_SerializableObject: 15
     m_Space: -1
   m_Property:
     name: MaxSpeed
@@ -1209,7 +1209,7 @@ MonoBehaviour:
       m_Type:
         m_SerializableType: UnityEditor.VFX.Vector, Unity.VisualEffectGraph.Editor,
           Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-      m_SerializableObject: '{"vector":{"x":0.0,"y":-9.8100004196167,"z":4.0}}'
+      m_SerializableObject: '{"vector":{"x":0.0,"y":-9.8100004196167,"z":5.0}}'
     m_Space: 0
   m_Property:
     name: Force
@@ -1574,7 +1574,7 @@ MonoBehaviour:
       m_Type:
         m_SerializableType: UnityEditor.VFX.OrientedBox, Unity.VisualEffectGraph.Editor,
           Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-      m_SerializableObject: '{"center":{"x":0.0,"y":18.437301635742189,"z":1.03985595703125},"angles":{"x":0.0,"y":0.0,"z":0.0},"size":{"x":31.700000762939454,"y":13.890000343322754,"z":0.0}}'
+      m_SerializableObject: '{"center":{"x":0.0,"y":11.140000343322754,"z":1.03985595703125},"angles":{"x":0.0,"y":0.0,"z":0.0},"size":{"x":61.29999923706055,"y":13.890000343322754,"z":0.0}}'
     m_Space: 0
   m_Property:
     name: Box
