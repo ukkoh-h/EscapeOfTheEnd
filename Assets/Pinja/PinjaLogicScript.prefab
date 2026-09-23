@@ -46,6 +46,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Upgrade
   speedMultiplier: 0.2
   accelerationMultiplier: 0.2
+  player: {fileID: 0}
 --- !u!1 &2581927427685966722
 GameObject:
   m_ObjectHideFlags: 0
