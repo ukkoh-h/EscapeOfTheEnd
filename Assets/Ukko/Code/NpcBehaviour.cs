@@ -1,8 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
-using Unity.VisualScripting;
-using UnityEditor.Callbacks;
 using UnityEngine;
+using UnityEngine.AI;
 
 //https://hobbyistcoder.com/2020/08/28/a-simple-2d-waypoint-ai-car-driving-system-in-unity/
 //https://github.com/taha7ussein007/AICarRace2D/blob/master/Assets/Scripts/TrackLapTrigger.cs
@@ -10,12 +9,14 @@ using UnityEngine;
 
 public class NpcBehaviour: MonoBehaviour
 {
-    public float acceleration = 0.4f;
+    public float acceleration = 1f;
 	public float steering = 40f;
-    public float maxSpeed = 50f;
-    private float currentSpeed = 0f;
+    public float maxSpeed = 5f;
+    private float currentSpeed = 5f;
     private float turn;
     private Rigidbody rb;
+    private NavMeshAgent navAgent;
+    private bool start = true;
     //public float speed;
     public List<GameObject> wayPoints;
     Vector3 target;
@@ -24,6 +25,7 @@ public class NpcBehaviour: MonoBehaviour
     {
         rb = GetComponent<Rigidbody>();
         WaypointTrigger();
+        navAgent = GetComponent<NavMeshAgent>();
     }
 
     private void Update()
@@ -42,10 +44,15 @@ public class NpcBehaviour: MonoBehaviour
         // apply car movement
         //GetComponent<Rigidbody>().linearVelocity = transform.forward * velocity;
         //GetComponent<Rigidbody>().angularVelocity = new Vector3(0, 0.1f, 0);
-        //transform.Translate(Vector3.forward * velocity * Time.deltaTime);
 
-        currentSpeed = Mathf.MoveTowards(currentSpeed, maxSpeed, acceleration * Time.fixedDeltaTime);
-
+        if (start)
+        {
+            currentSpeed = maxSpeed;
+            start = false;
+        }
+        {
+            currentSpeed = Mathf.MoveTowards(currentSpeed, maxSpeed, acceleration * Time.fixedDeltaTime);
+        }
         transform.Translate(Vector3.forward * currentSpeed * Time.fixedDeltaTime);
 
     }
@@ -73,7 +80,8 @@ public class NpcBehaviour: MonoBehaviour
 			targetRot -= targetRot;
 		}*/
 		float rot = Mathf.MoveTowardsAngle (transform.localEulerAngles.y, targetRot, steering * Time.deltaTime);
-		transform.eulerAngles = new Vector3 (0.0f, rot, 0.0f);
+		//transform.eulerAngles = new Vector3 (0.0f, rot, 0.0f);
+        navAgent.SetDestination(wayPoints[0].transform.position);
         //Quaternion deltaRotation = Quaternion.Euler(rotation * Time.fixedDeltaTime);
         //rb.MoveRotation(rb.rotation * deltaRotation);
 	}
