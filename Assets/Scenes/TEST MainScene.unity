@@ -266,6 +266,19 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 982429114568309789, guid: 1fb011b696c3fd44db89a256883a1d7a, type: 3}
   m_PrefabInstance: {fileID: 2132260580}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &361615424
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 39272289}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b56ebc05eda11564693f211d4102dbb2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GasStationMenuScript
+  GasStationMenu: {fileID: 1529801480}
 --- !u!1001 &383193823
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -278,6 +291,10 @@ PrefabInstance:
       propertyPath: UIManager
       value: 
       objectReference: {fileID: 1401386626}
+    - target: {fileID: 143723229359233841, guid: 95bfdc19add5adc4fa24463746b4e9b9, type: 3}
+      propertyPath: baseSpeed
+      value: 5
+      objectReference: {fileID: 0}
     - target: {fileID: 3174767462544365519, guid: 95bfdc19add5adc4fa24463746b4e9b9, type: 3}
       propertyPath: m_Name
       value: The Doom Position
@@ -292,7 +309,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5129717587060984168, guid: 95bfdc19add5adc4fa24463746b4e9b9, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -64.7
+      value: -113.6
       objectReference: {fileID: 0}
     - target: {fileID: 5129717587060984168, guid: 95bfdc19add5adc4fa24463746b4e9b9, type: 3}
       propertyPath: m_LocalRotation.w
@@ -454,8 +471,6 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
-      objectReference: {fileID: 1896820729}
-      objectReference: {fileID: 1322468270}
 --- !u!1 &832575517
 GameObject:
   m_ObjectHideFlags: 0
@@ -647,11 +662,25 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 5f99e05365f2f7c4582629715cdd2b3d, type: 3}
---- !u!114 &1401386626 stripped
-  m_CorrespondingSourceObject: {fileID: 5632276175136257084, guid: 889e1f2f00407cb49b5c59b1ea7efa39, type: 3}
-  m_PrefabInstance: {fileID: 1529801479}
+--- !u!114 &1401386626
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 73e22208bd922bc49a813c2303666093, type: 3}
-  m_EditorClassIdentifier: Assembly-CSharp::UIManager
+  m_Name: 
+  m_EditorClassIdentifier: 
+  GameOverMenu: {fileID: 0}
+  _DoomDistanceSlider: {fileID: 0}
+  doomDistance: {fileID: 0}
+  currentScore: {fileID: 0}
+  highScore: {fileID: 0}
+  PlayedTime: {fileID: 0}
+  DistanceDrivenText: {fileID: 0}
 --- !u!1001 &1529801479
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -660,6 +689,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2831047893156311479, guid: 889e1f2f00407cb49b5c59b1ea7efa39, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 361615424}
+    - target: {fileID: 2831047893156311479, guid: 889e1f2f00407cb49b5c59b1ea7efa39, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: OnClickLeaveStation
+      objectReference: {fileID: 0}
     - target: {fileID: 3329756491377747791, guid: 889e1f2f00407cb49b5c59b1ea7efa39, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -740,6 +777,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5160958750464669493, guid: 889e1f2f00407cb49b5c59b1ea7efa39, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7157559690149022397, guid: 889e1f2f00407cb49b5c59b1ea7efa39, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0
@@ -773,6 +814,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 889e1f2f00407cb49b5c59b1ea7efa39, type: 3}
+--- !u!1 &1529801480 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5160958750464669493, guid: 889e1f2f00407cb49b5c59b1ea7efa39, type: 3}
+  m_PrefabInstance: {fileID: 1529801479}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1730207256 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 6544351407437730516, guid: 95bfdc19add5adc4fa24463746b4e9b9, type: 3}
@@ -865,7 +911,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 982429114568309789, guid: 1fb011b696c3fd44db89a256883a1d7a, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1
+      value: 0.82
       objectReference: {fileID: 0}
     - target: {fileID: 982429114568309789, guid: 1fb011b696c3fd44db89a256883a1d7a, type: 3}
       propertyPath: m_LocalPosition.z
@@ -902,7 +948,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 498099381286217383, guid: 1fb011b696c3fd44db89a256883a1d7a, type: 3}
+      insertIndex: 5
+      addedObject: {fileID: 361615424}
   m_SourcePrefab: {fileID: 100100000, guid: 1fb011b696c3fd44db89a256883a1d7a, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:

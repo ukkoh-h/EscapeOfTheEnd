@@ -11,7 +11,6 @@ public class UIManager : MonoBehaviour
 {
     // Menus
     public GameObject GameOverMenu;
-    public GameObject GasStationMenu;
 
     // Doom HUD stuff
     public Slider _DoomDistanceSlider;
@@ -31,7 +30,6 @@ public class UIManager : MonoBehaviour
     void Start()
     {
         GameOverMenu.SetActive(false);
-        GasStationMenu.SetActive(false);
     }
 
     

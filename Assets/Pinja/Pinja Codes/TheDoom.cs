@@ -48,17 +48,17 @@ public class TheDoom : MonoBehaviour
         {
             float distance = Vector3.Distance(DoomStartingPosition.transform.position, theDoom.transform.position);
 
-            if (distance <= 50f)
+            if (distance <= 200f)
             {
-                accelaration = accelaration + 0.01f;
+                accelaration = accelaration + 0.001f;
             }
-            else if (distance >= 51f && distance <= 100f)
+            else if (distance >= 201f && distance <= 500f)
             {
-                accelaration = accelaration + 0.05f;
+                accelaration = accelaration + 0.002f;
             }
             else
             {
-                accelaration = accelaration + 0.010f;
+                accelaration = accelaration + 0.003f;
             }
 
             doomRb.AddForce(0, 0, (baseSpeed + accelaration) * Time.deltaTime);
