@@ -57,75 +57,6 @@ MonoBehaviour:
     - model: {fileID: 8926484042661615717}
       id: 0
       isStickyNote: 0
-    - model: {fileID: 8926484042661615601}
-      id: 0
-      isStickyNote: 0
-    - model: {fileID: 8926484042661615603}
-      id: 0
-      isStickyNote: 0
-    - model: {fileID: 8926484042661615607}
-      id: 0
-      isStickyNote: 0
-    - model: {fileID: 8926484042661615610}
-      id: 0
-      isStickyNote: 0
-    - model: {fileID: 8926484042661615616}
-      id: 0
-      isStickyNote: 0
-    - model: {fileID: 8926484042661615624}
-      id: 0
-      isStickyNote: 0
-    - model: {fileID: 8926484042661615626}
-      id: 0
-      isStickyNote: 0
-    - model: {fileID: 8926484042661615630}
-      id: 0
-      isStickyNote: 0
-    - model: {fileID: 8926484042661615633}
-      id: 0
-      isStickyNote: 0
-    - model: {fileID: 8926484042661615639}
-      id: 0
-      isStickyNote: 0
-    - model: {fileID: 8926484042661615647}
-      id: 0
-      isStickyNote: 0
-    - model: {fileID: 8926484042661615649}
-      id: 0
-      isStickyNote: 0
-    - model: {fileID: 8926484042661615653}
-      id: 0
-      isStickyNote: 0
-    - model: {fileID: 8926484042661615656}
-      id: 0
-      isStickyNote: 0
-    - model: {fileID: 8926484042661615662}
-      id: 0
-      isStickyNote: 0
-    - model: {fileID: 8926484042661615670}
-      id: 0
-      isStickyNote: 0
-    - model: {fileID: 8926484042661615672}
-      id: 0
-      isStickyNote: 0
-    - model: {fileID: 8926484042661615676}
-      id: 0
-      isStickyNote: 0
-    - model: {fileID: 8926484042661615679}
-      id: 0
-      isStickyNote: 0
-    - model: {fileID: 8926484042661615685}
-      id: 0
-      isStickyNote: 0
-    - model: {fileID: 8926484042661615017}
-      id: 0
-      isStickyNote: 0
-    - model: {fileID: 8926484042661615026}
-      id: 0
-      isStickyNote: 0
-    - model: {fileID: 8926484042661615019}
-      id: 0
-      isStickyNote: 0
   - title: Burst
     position:
       serializedVersion: 2
@@ -642,7 +573,7 @@ MonoBehaviour:
   - {fileID: 8926484042661614887}
   - {fileID: 8926484042661614888}
   m_UIPosition: {x: 0, y: 0}
-  m_UICollapsed: 0
+  m_UICollapsed: 1
   m_UISuperCollapsed: 0
   m_MasterSlot: {fileID: 8926484042661614880}
   m_MasterData:
