@@ -9,6 +9,8 @@ public class GasStationMenuScript : MonoBehaviour
 
     public GameObject GasStationMenu;
 
+    public Upgrade Upgrades;
+
    // public TMP_Text SpeedPrice;
    // public TMP_Text AccelarationCost;
     
@@ -49,12 +51,12 @@ public class GasStationMenuScript : MonoBehaviour
     // BUTTON
     public void OnClickBuySpeedUpgrade()
     {
-
+        Upgrades.SpeedUp();
     }
 
     // BUTTON
     public void OnClickBuyAccelarationUpgrade()
     {
-
+        Upgrades.AccelerationUp();
     }
 }
