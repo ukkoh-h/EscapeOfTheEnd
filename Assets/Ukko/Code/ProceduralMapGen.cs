@@ -22,6 +22,7 @@ public class ProceduralMapGen : MonoBehaviour
     private float gasStationTileLength = 300;
     private List<GameObject> placedTiles;
     private List<GameObject> placedGasStationTiles;
+    private List<GameObject> waypoints;
     private bool city;
 
     public Transform player;
@@ -82,6 +83,7 @@ public class ProceduralMapGen : MonoBehaviour
             zPos += tileLength;
             GameObject tile = Instantiate(cityTilePrefabs[Random.Range(0,cityTilePrefabs.Length)], new Vector3(0, 0, zPos), Quaternion.identity);
             placedTiles.Add(tile);
+            if(tile.GetComponent<TileWaypoints>()!=null)tile.GetComponent<TileWaypoints>().SetUp();
             tilesBeforeGastation--;
             biomeCount++;
             currentTileCount++;
@@ -94,6 +96,7 @@ public class ProceduralMapGen : MonoBehaviour
             zPos += tileLength;
             GameObject tile = Instantiate(desertTilePrefabs[Random.Range(0,desertTilePrefabs.Length)], new Vector3(0, 0, zPos), Quaternion.identity);
             placedTiles.Add(tile);
+            if(tile.GetComponent<TileWaypoints>()!=null)tile.GetComponent<TileWaypoints>().SetUp();
             tilesBeforeGastation--;
             biomeCount++;
             currentTileCount++;
@@ -104,6 +107,7 @@ public class ProceduralMapGen : MonoBehaviour
         zPos += tileLength;
         GameObject gasStationTile = Instantiate(cityGasStationTilePrefab, new Vector3(0, 0, zPos), Quaternion.identity);
         placedGasStationTiles.Add(gasStationTile);
+        if(gasStationTile.GetComponent<TileWaypoints>()!=null)gasStationTile.GetComponent<TileWaypoints>().SetUp();
         zPos -= gasStationTileLength;
         gasStationsSpawned++;
         tilesBeforeGastation = gasStationsSpawned;
@@ -114,6 +118,7 @@ public class ProceduralMapGen : MonoBehaviour
         zPos += tileLength;
         GameObject gasStationTile = Instantiate(desertGasStationTilePrefab, new Vector3(0, 0, zPos), Quaternion.identity);
         placedGasStationTiles.Add(gasStationTile);
+        if(gasStationTile.GetComponent<TileWaypoints>()!=null)gasStationTile.GetComponent<TileWaypoints>().SetUp();
         zPos -= gasStationTileLength;
         gasStationsSpawned++;
         tilesBeforeGastation = gasStationsSpawned;
