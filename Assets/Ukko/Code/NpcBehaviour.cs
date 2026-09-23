@@ -14,7 +14,6 @@ public class NpcBehaviour: MonoBehaviour
     public float maxSpeed = 5f;
     private float currentSpeed = 5f;
     private float turn;
-    private Rigidbody rb;
     private NavMeshAgent navAgent;
     private bool start = true;
     //public float speed;
@@ -23,7 +22,6 @@ public class NpcBehaviour: MonoBehaviour
 
     private void Start()
     {
-        rb = GetComponent<Rigidbody>();
         WaypointTrigger();
         navAgent = GetComponent<NavMeshAgent>();
     }

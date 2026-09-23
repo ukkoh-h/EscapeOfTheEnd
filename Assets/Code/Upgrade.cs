@@ -4,7 +4,7 @@ public class Upgrade : MonoBehaviour
 {
     public float speedMultiplier = 0.2f;
     public float accelerationMultiplier = 0.2f;
-    private Player_movement player;
+    public Player_movement player;
 
     public void SpeedUp()
     {
