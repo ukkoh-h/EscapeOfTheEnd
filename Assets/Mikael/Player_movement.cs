@@ -23,6 +23,7 @@ public class Player_movement : MonoBehaviour
     private float nitroFuelBurnout = 25f;
     private float nitroFuelRegenrate = 10f;
 
+    private float currentNitrofuel;
     private bool isBoosting = false;
     
 
@@ -31,6 +32,8 @@ public class Player_movement : MonoBehaviour
         maxSpeed = Stattit.instance.maxSpeed;
         acceleration = Stattit.instance.acceleration;
         brakeForce = Stattit.instance.brakeForce;
+
+        currentNitrofuel = nitroFuelCapacity;
     }
 
     void FixedUpdate()
@@ -45,15 +48,21 @@ public class Player_movement : MonoBehaviour
         bool isMovingForward = currentSpeed > 0.05f;
         bool isMovingBackward = currentSpeed < -0.05f;
 
-        if(ispressing && isPressingForward) 
+        if (ispressing && isPressingForward && currentNitrofuel > 0) 
         {
             isBoosting = true;
+            currentNitrofuel -= nitroFuelBurnout * Time.fixedDeltaTime;
         }
         else 
         {
             isBoosting= false;
+            if (currentNitrofuel < nitroFuelCapacity)
+            {
+                currentNitrofuel += nitroFuelRegenrate * Time.fixedDeltaTime;
+            }
         }
-   
+            
+
         if (isPressingForward)
         {
             if (isMovingBackward)
