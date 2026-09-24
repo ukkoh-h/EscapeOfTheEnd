@@ -33,12 +33,12 @@ public class NpcBehaviour: MonoBehaviour
     {
         if (wayPoints.Count>0) {
             //if (target==null)WaypointTrigger();
-            if(Mathf.Abs(wayPoints[0].transform.position.z - transform.position.z) < 1)
+            if(wayPoints[0].transform.position.z - transform.position.z < 1)
             {
                 wayPoints.RemoveAt(0);
                 WaypointTrigger();
             }
-            if(Mathf.Abs(wayPoints[0].transform.position.z - transform.position.z) > 1)SteerTowardsTarget();
+            SteerTowardsTarget();
 
 		    // always accelerate
 		    //float velocity = GetComponent<Rigidbody>().linearVelocity.magnitude;
@@ -66,8 +66,8 @@ public class NpcBehaviour: MonoBehaviour
 		target = Vector3.Lerp(wayPoints[0].transform.position - wayPoints[0].transform.forward, 
 		                      wayPoints[0].transform.position + wayPoints[0].transform.forward, 
 		                      Random.value);
-        Debug.Log("Target"+target);
-        Debug.Log("Waypoint"+wayPoints[0].transform.position);
+        //Debug.Log("Target"+target);
+        //Debug.Log("Waypoint"+wayPoints[0].transform.position);
 	}
     private void SteerTowardsTarget ()
 	{

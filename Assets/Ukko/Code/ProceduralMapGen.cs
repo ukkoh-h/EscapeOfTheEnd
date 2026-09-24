@@ -25,12 +25,15 @@ public class ProceduralMapGen : MonoBehaviour
     //private List<GameObject> waypoints;
     private bool city;
 
-    public Transform player;
+    public GameObject player;
     public NpcSpawner npcSpawner;
+    public MoveNavMesh navMover;
+    public GetPlayer playerGetter;
     //public TMP_Text distanceText;
 
     private void Start()
     {
+        if(player==null) player = playerGetter.GetPlayerGameobject();
         zPos -= 750;
         placedTiles = new List<GameObject>();
         placedGasStationTiles = new List<GameObject>(); 
@@ -108,10 +111,11 @@ public class ProceduralMapGen : MonoBehaviour
         zPos += tileLength;
         GameObject gasStationTile = Instantiate(cityGasStationTilePrefab, new Vector3(0, 0, zPos), Quaternion.identity);
         placedGasStationTiles.Add(gasStationTile);
-        if(gasStationTile.GetComponent<TileWaypoints>()!=null)gasStationTile.GetComponent<TileWaypoints>().SetUp(npcSpawner);
+        if(gasStationTile.GetComponent<TileWaypoints>()!=null&&npcSpawner!=null)gasStationTile.GetComponent<TileWaypoints>().SetUp(npcSpawner);
+        if(gasStationTile.GetComponent<NavMeshMoveTrigger>()!=null&&navMover!=null)gasStationTile.GetComponent<NavMeshMoveTrigger>().SetUp(player, navMover);
         zPos -= gasStationTileLength;
         gasStationsSpawned++;
-        tilesBeforeGastation = gasStationsSpawned;
+        if(gasStationsSpawned<20)tilesBeforeGastation = gasStationsSpawned; else tilesBeforeGastation = 20;
         currentGasStationTileCount++;
     }
     public void PlaceDesertGasStationTile()
@@ -119,10 +123,11 @@ public class ProceduralMapGen : MonoBehaviour
         zPos += tileLength;
         GameObject gasStationTile = Instantiate(desertGasStationTilePrefab, new Vector3(0, 0, zPos), Quaternion.identity);
         placedGasStationTiles.Add(gasStationTile);
-        if(gasStationTile.GetComponent<TileWaypoints>()!=null)gasStationTile.GetComponent<TileWaypoints>().SetUp(npcSpawner);
+        if(gasStationTile.GetComponent<TileWaypoints>()!=null&&npcSpawner!=null)gasStationTile.GetComponent<TileWaypoints>().SetUp(npcSpawner);
+        if(gasStationTile.GetComponent<NavMeshMoveTrigger>()!=null&&navMover!=null)gasStationTile.GetComponent<NavMeshMoveTrigger>().SetUp(player, navMover);
         zPos -= gasStationTileLength;
         gasStationsSpawned++;
-        tilesBeforeGastation = gasStationsSpawned;
+        if(gasStationsSpawned<20)tilesBeforeGastation = gasStationsSpawned; else tilesBeforeGastation = 20;
         currentGasStationTileCount++;
     }
 }

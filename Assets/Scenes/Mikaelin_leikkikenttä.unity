@@ -220,6 +220,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 288a333a49080e54a854525c2c62d8a2, type: 3}
+--- !u!1 &234839518 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7995498397983768064, guid: 288a333a49080e54a854525c2c62d8a2, type: 3}
+  m_PrefabInstance: {fileID: 234839517}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &410087039
 GameObject:
   m_ObjectHideFlags: 0
@@ -347,11 +352,6 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
---- !u!4 &451894800 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 7331411329761584314, guid: 288a333a49080e54a854525c2c62d8a2, type: 3}
-  m_PrefabInstance: {fileID: 234839517}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &832575517
 GameObject:
   m_ObjectHideFlags: 0
@@ -528,7 +528,7 @@ PrefabInstance:
     - target: {fileID: 3669536283624079968, guid: d0a0fc21f417fd74ba15848b6037792c, type: 3}
       propertyPath: player
       value: 
-      objectReference: {fileID: 451894800}
+      objectReference: {fileID: 234839518}
     - target: {fileID: 3676199112286202471, guid: d0a0fc21f417fd74ba15848b6037792c, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.5

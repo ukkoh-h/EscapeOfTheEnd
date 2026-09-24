@@ -64,6 +64,8 @@ MonoBehaviour:
   - {fileID: 6536253251360627245, guid: 322ff8ad42f636944a02aaa06959b6b0, type: 3}
   cityGasStationTilePrefab: {fileID: 495074553265864821, guid: 421deb21ddcabbe4db7125185068c8ef, type: 3}
   desertGasStationTilePrefab: {fileID: 495074553265864821, guid: 421deb21ddcabbe4db7125185068c8ef, type: 3}
-  maxTileCount: 3
   zPos: 0
-  player: {fileID: 3676199112286202471}
+  player: {fileID: 0}
+  npcSpawner: {fileID: 0}
+  navMover: {fileID: 0}
+  playerGetter: {fileID: 0}

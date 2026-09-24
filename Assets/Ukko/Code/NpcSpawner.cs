@@ -15,11 +15,13 @@ public class NpcSpawner : MonoBehaviour
         public List<GameObject> npcOnRoute4;
         public List<GameObject> npcOnRoute5;
         public List<GameObject> npcOnRoute6;
-        public GameObject player;
+        private GameObject player;
+        public GetPlayer playerGetter;
 
         private void Start()
         {
-                wayPoints1 = new List<GameObject>();
+                player = playerGetter.GetPlayerGameobject();
+                /*wayPoints1 = new List<GameObject>();
                 wayPoints2 = new List<GameObject>();
                 wayPoints3 = new List<GameObject>();
                 wayPoints4 = new List<GameObject>();
@@ -40,7 +42,8 @@ public class NpcSpawner : MonoBehaviour
 
         private void CheckDistance()
         {
-                if (Mathf.Abs(wayPoints1[0].transform.position.z - player.transform.position.z) <= 10)
+
+                if (wayPoints1[0].transform.position.z - player.transform.position.z <= 10)
                 {
                         wayPoints1.RemoveAt(0);
                         /*wayPoints2.RemoveAt(0);
@@ -57,11 +60,11 @@ public class NpcSpawner : MonoBehaviour
                         case 1:
                                 foreach(GameObject i in waypoints)
                                 {
-                                        wayPoints1.Add(i);
-                                        foreach(GameObject x in npcOnRoute1)
-                                        {
-                                                x.GetComponent<NpcBehaviour>().AddWaypoint(i);
-                                        }
+                                                wayPoints1.Add(i);
+                                                foreach(GameObject x in npcOnRoute1)
+                                                {
+                                                        x.GetComponent<NpcBehaviour>().AddWaypoint(i);
+                                                }
                                 }
                                 break;
                         case 2:
@@ -72,6 +75,7 @@ public class NpcSpawner : MonoBehaviour
                                         {
                                                 x.GetComponent<NpcBehaviour>().AddWaypoint(i);
                                         }
+                                        
                                 }
                                 break;
                         case 3:
