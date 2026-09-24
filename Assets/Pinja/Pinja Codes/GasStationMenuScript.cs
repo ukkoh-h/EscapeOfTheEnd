@@ -26,7 +26,6 @@ public class GasStationMenuScript : MonoBehaviour
         {
             GasStationMenu.SetActive(true);
             PauseManager.PauseGame();
-            Debug.Log("Car Entered Station");
 
         }
         

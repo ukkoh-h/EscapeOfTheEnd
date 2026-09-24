@@ -25,8 +25,8 @@ public class UIManager : MonoBehaviour
     public Text highScore;
 
     //Stats
-    public TMP_Text MaxSpeed;
-    public TMP_Text Accelaration;
+    public Text MaxSpeed;
+    public Text Accelaration;
     public Player_movement player;
 
 
@@ -67,7 +67,7 @@ public class UIManager : MonoBehaviour
     public void gameOver()
     {
         GameOverMenu.SetActive(true);
-        currentScore.text = "Current Score: " + PinjaLogicScript.LogicScript.CurrentScore.ToString(format: "F1");
+        currentScore.text = "Your Score: " + PinjaLogicScript.LogicScript.CurrentScore.ToString(format: "F1");
         highScore.text = "High Score: " + PinjaLogicScript.LogicScript.HighScore.ToString(format: "F1");
     }
     
