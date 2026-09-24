@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 
 public class Player_movement : MonoBehaviour
@@ -27,15 +28,16 @@ public class Player_movement : MonoBehaviour
   
     private float currentNitrofuel;
     private bool isBoosting = false;
+    private bool StatsSet;
     
 
     private void Start()
     {
-        maxSpeed = Stattit.instance.maxSpeed;
-        acceleration = Stattit.instance.acceleration;
-        brakeForce = Stattit.instance.brakeForce;
-        currenthealth = health;
-        currentNitrofuel = nitroFuelCapacity;
+        if(StatsSet == false)
+        {
+            StatSetup();
+            StatsSet = true;
+        }
     }
     private void OnCollisionEnter(Collision collision)
     {
@@ -143,6 +145,14 @@ public class Player_movement : MonoBehaviour
     }
     public void Acceleration(float multiplier) 
     {
-    acceleration += multiplier;
+    acceleration += acceleration * multiplier;
+    }
+    public void StatSetup()
+    {
+        maxSpeed = Stattit.instance.maxSpeed;
+        acceleration = Stattit.instance.acceleration;
+        brakeForce = Stattit.instance.brakeForce;
+        currenthealth = health;
+        currentNitrofuel = nitroFuelCapacity;
     }
 }
