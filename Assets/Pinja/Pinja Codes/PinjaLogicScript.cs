@@ -7,6 +7,8 @@ public class PinjaLogicScript : MonoBehaviour
 {
     public static PinjaLogicScript LogicScript;
 
+    public Rigidbody rb;
+
     //Score stuff
     public float CurrentScore;
     public float HighScore;
@@ -70,6 +72,13 @@ public class PinjaLogicScript : MonoBehaviour
         Timer();
         PlayerDistanceDriven();
         ScoreCalculator();
+
+        if (Input.GetKeyDown(KeyCode.F))
+        {
+            rb.angularVelocity = Vector3.zero;
+            rb.linearVelocity = Vector3.zero;
+            rb.rotation = Quaternion.identity;
+        }
     }
 
     public void RestartGame()
@@ -130,6 +139,13 @@ public class PinjaLogicScript : MonoBehaviour
             distance = Mathf.Abs(distance + 4.25f);
         }
         
+    }
+
+    public void ResetPlayer()
+    {
+        rb.angularVelocity = Vector3.zero;
+        rb.linearVelocity = Vector3.zero;
+        rb.rotation = Quaternion.identity;
     }
 
 

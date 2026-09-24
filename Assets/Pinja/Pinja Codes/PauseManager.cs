@@ -16,6 +16,7 @@ public static class PauseManager
         GameIsPaused = false;
         Time.timeScale = 1f;
         AudioListener.pause = false;
+        
     }
 
 

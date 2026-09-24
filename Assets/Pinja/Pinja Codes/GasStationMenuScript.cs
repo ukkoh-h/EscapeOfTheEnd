@@ -20,9 +20,9 @@ public class GasStationMenuScript : MonoBehaviour
     }
 
 
-    private void OnCollisionEnter(Collision collision)
+    private void OnTriggerEnter(Collider collision)
     {
-        if (collision.gameObject.name == "Huoltoasema")
+        if (collision.gameObject.name == "PlayerStoreCollider")
         {
             GasStationMenu.SetActive(true);
             PauseManager.PauseGame();
