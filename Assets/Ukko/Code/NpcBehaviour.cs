@@ -18,40 +18,46 @@ public class NpcBehaviour: MonoBehaviour
     private bool start = true;
     //public float speed;
     public List<GameObject> wayPoints;
-    Vector3 target;
+    private Vector3 target;
+    public NpcSpawner spawner;
 
     private void Start()
     {
-        WaypointTrigger();
+        if (wayPoints.Count>0)WaypointTrigger();
         navAgent = GetComponent<NavMeshAgent>();
+        wayPoints = spawner.GetWaypoints();
+
     }
 
     private void Update()
     {
-        SteerTowardsTarget();
-        if(Mathf.Abs(wayPoints[0].transform.position.z - transform.position.z) < 1)
-        {
-            wayPoints.RemoveAt(0);
-            WaypointTrigger();
-        }
+        if (wayPoints.Count>0) {
+            //if (target==null)WaypointTrigger();
+            if(Mathf.Abs(wayPoints[0].transform.position.z - transform.position.z) < 1)
+            {
+                wayPoints.RemoveAt(0);
+                WaypointTrigger();
+            }
+            if(Mathf.Abs(wayPoints[0].transform.position.z - transform.position.z) > 1)SteerTowardsTarget();
 
-		// always accelerate
-		//float velocity = GetComponent<Rigidbody>().linearVelocity.magnitude;
-        //if(velocity<maxSpeed) velocity += acceleration;
+		    // always accelerate
+		    //float velocity = GetComponent<Rigidbody>().linearVelocity.magnitude;
+            //if(velocity<maxSpeed) velocity += acceleration;
 
-        // apply car movement
-        //GetComponent<Rigidbody>().linearVelocity = transform.forward * velocity;
-        //GetComponent<Rigidbody>().angularVelocity = new Vector3(0, 0.1f, 0);
+            // apply car movement
+            //GetComponent<Rigidbody>().linearVelocity = transform.forward * velocity;
+            //GetComponent<Rigidbody>().angularVelocity = new Vector3(0, 0.1f, 0);
 
-        if (start)
-        {
-            currentSpeed = maxSpeed;
-            start = false;
+            if (start)
+            {
+                currentSpeed = maxSpeed;
+                start = false;
+            }
+            {
+                currentSpeed = Mathf.MoveTowards(currentSpeed, maxSpeed, acceleration * Time.fixedDeltaTime);
+            }
+            transform.Translate(Vector3.forward * currentSpeed * Time.fixedDeltaTime);
         }
-        {
-            currentSpeed = Mathf.MoveTowards(currentSpeed, maxSpeed, acceleration * Time.fixedDeltaTime);
-        }
-        transform.Translate(Vector3.forward * currentSpeed * Time.fixedDeltaTime);
 
     }
     public void WaypointTrigger() {
@@ -83,4 +89,8 @@ public class NpcBehaviour: MonoBehaviour
         //Quaternion deltaRotation = Quaternion.Euler(rotation * Time.fixedDeltaTime);
         //rb.MoveRotation(rb.rotation * deltaRotation);
 	}
+    public void AddWaypoint(GameObject waypoint)
+    {
+        wayPoints.Add(waypoint);
+    }
 }
