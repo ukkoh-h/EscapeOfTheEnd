@@ -1,4 +1,3 @@
-using TMPro;
 using UnityEngine;
 
 public class Player_movement : MonoBehaviour
@@ -11,7 +10,8 @@ public class Player_movement : MonoBehaviour
 
     public float health = 100F;
     public float currenthealth;
-    public float maxSpeed = 0f;
+    public float minAllowedspeed = 10f;
+    public float maxSpeed = 17f;
     public float acceleration = 0f;
     public float deceleration = 10f;
     public float brakeForce = 45f;
@@ -63,6 +63,10 @@ public class Player_movement : MonoBehaviour
         bool isMovingForward = currentSpeed > 0.05f;
         bool isMovingBackward = currentSpeed < -0.05f;
 
+        float healthPercent = currenthealth / health;
+        float healthAffectedMaxSpeed = Mathf.Lerp(minAllowedspeed, maxSpeed, healthPercent);
+
+        
         if (ispressing && isPressingForward && currentNitrofuel > 0) 
         {
             isBoosting = true;
@@ -87,12 +91,12 @@ public class Player_movement : MonoBehaviour
             }
             if (isBoosting)
                 {
-                targetSpeed = maxSpeed * nitroSpeedMultiplier;
+                targetSpeed = healthAffectedMaxSpeed * nitroSpeedMultiplier;
                 currentRate = acceleration * nitroAccelerationMultiplayer;
                 }
             else
             {
-                targetSpeed = maxSpeed;
+                targetSpeed = healthAffectedMaxSpeed;
                 currentRate = acceleration;
             }
         }
@@ -105,7 +109,7 @@ public class Player_movement : MonoBehaviour
             }
             else
             {
-                targetSpeed = -maxSpeed/2;
+                targetSpeed = -healthAffectedMaxSpeed/2;
                 currentRate = acceleration;
             }
         }
