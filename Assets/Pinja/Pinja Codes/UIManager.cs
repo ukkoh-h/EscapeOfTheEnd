@@ -9,8 +9,11 @@ using UnityEngine.UI;
 
 public class UIManager : MonoBehaviour
 {
+    public Upgrade Upgrades;
+
     // Menus
     public GameObject GameOverMenu;
+    public GameObject GasStationMenu;
 
     // Doom HUD stuff
     public Slider _DoomDistanceSlider;
@@ -29,11 +32,27 @@ public class UIManager : MonoBehaviour
     public Text Accelaration;
     public Player_movement player;
 
+    // Tyre Changing
+    public GameObject TyreUpgrades1;
+    public GameObject TyreUpgrades2;
+    public GameObject TyreUpgrades3;
+    public bool UsingNormalTyres;
+    public bool UsingAirTyres;
+    public bool UsingOffRoadTyres;
+
+  //  public Button maxSpeed;
+  //  public Button accelaration;
+  //  public Button boost;
+  //  public Button bumper;
+  //  public Button spikes;
+
 
 
     void Start()
     {
         GameOverMenu.SetActive(false);
+        GasStationMenu.SetActive(false);
+        UsingNormalTyres = true;
     }
 
     
@@ -70,5 +89,87 @@ public class UIManager : MonoBehaviour
         currentScore.text = "Your Score: " + PinjaLogicScript.LogicScript.CurrentScore.ToString(format: "F1");
         highScore.text = "High Score: " + PinjaLogicScript.LogicScript.HighScore.ToString(format: "F1");
     }
-    
+
+    // BUTTON
+    public void OnClickLeaveStation()
+    {
+        PauseManager.ResumeGame();
+        GasStationMenu.SetActive(false);
+        TyreUpgrades1.SetActive(false);
+        TyreUpgrades2.SetActive(false);
+        TyreUpgrades3.SetActive(false);
+
+    }
+
+    // BUTTON
+    public void OnClickRepairCar()
+    {
+        Debug.Log("Car Repaired");
+    }
+
+    // BUTTON
+    public void OnClickBuySpeedUpgrade()
+    {
+        Upgrades.SpeedUp();
+    }
+
+    // BUTTON
+    public void OnClickBuyAccelarationUpgrade()
+    {
+        Upgrades.AccelerationUp();
+    }
+
+    // BUTTON
+    public void OnClickChangeToNormalTyres()
+    {
+        UsingNormalTyres = true;
+        UsingAirTyres = false;
+        UsingOffRoadTyres = false;
+        Debug.Log("Changed To Normal Tyres");
+    }
+
+    // BUTTON
+    public void OnClickChangeToAirTyres()
+    {
+        UsingNormalTyres = false;
+        UsingAirTyres = true;
+        UsingOffRoadTyres = false;
+        Debug.Log("Changed To Air Tyres");
+
+    }
+
+    // BUTTON
+    public void OnClickChangeToOffRoadTyres()
+    {
+        UsingNormalTyres = false;
+        UsingAirTyres = false;
+        UsingOffRoadTyres = true;
+        Debug.Log("Changed To Off-Road Tyres");
+    }
+
+    // BUTTON
+    public void OnClickBuyBoost()
+    {
+
+    }
+
+    // BUTTON
+    public void OnClickBuyBumper()
+    {
+
+    }
+
+    // BUTTON
+    public void OnClickBuyTyreSpikes()
+    {
+
+    }
+
+    // BUTTON
+    public void OnClickBuyArmor()
+    {
+
+    }
+
+
 }
