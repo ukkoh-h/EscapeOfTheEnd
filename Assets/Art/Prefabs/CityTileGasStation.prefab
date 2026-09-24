@@ -9,6 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8573685342518375780}
+  - component: {fileID: 6522235966341172806}
   m_Layer: 0
   m_Name: CityTileGasStation
   m_TagString: Untagged
@@ -38,6 +39,25 @@ Transform:
   - {fileID: 8468412456473171207}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6522235966341172806
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 495074553265864821}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 44f7dadd69abf67409340b3c3485cc0e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TileWaypoints
+  wayPoints1:
+  - {fileID: 1293056474132079804}
+  wayPoints2: []
+  wayPoints3: []
+  wayPoints4: []
+  wayPoints5: []
+  wayPoints6: []
 --- !u!1 &1293056474132079804
 GameObject:
   m_ObjectHideFlags: 0
@@ -48,7 +68,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8009029330257204191}
   m_Layer: 0
-  m_Name: GameObject
+  m_Name: Waypoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
