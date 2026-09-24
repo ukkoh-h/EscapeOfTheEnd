@@ -24,8 +24,6 @@ public class PinjaLogicScript : MonoBehaviour
     //Connect to UI Manager
     public UIManager UIManager;
 
-    public bool GameIsRunning = true;
-
     private void Awake()
     {
         if (LogicScript == null)
@@ -79,8 +77,7 @@ public class PinjaLogicScript : MonoBehaviour
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
         CurrentScore = 0;
         TimeT = 0;
-        Time.timeScale = 1f;
-        GameIsRunning = true;
+        PauseManager.ResumeGame();
     }
 
     public void QuitGame()
@@ -94,13 +91,10 @@ public class PinjaLogicScript : MonoBehaviour
     // Makes the end menu appears -> TheDoom
     public void GameOver()
     {
-        if (GameIsRunning)
-        {
-            UIManager.GetComponent<UIManager>().gameOver();
-            Time.timeScale = 0f;
-            GameIsRunning = false;
-        }
-        
+
+        PauseManager.PauseGame();
+        UIManager.GetComponent<UIManager>().gameOver();
+           
 
         if (CurrentScore > HighScore)
         {
@@ -130,7 +124,7 @@ public class PinjaLogicScript : MonoBehaviour
     // calculates doom distance to player
     public void CalculateDoomDistance()
     {
-        if (GameIsRunning)
+        if (PauseManager.GameIsPaused == false)
         {
             distance = TheDoom.transform.position.z - player.transform.position.z;
             distance = Mathf.Abs(distance + 4.25f);

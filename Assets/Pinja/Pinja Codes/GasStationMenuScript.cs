@@ -11,8 +11,8 @@ public class GasStationMenuScript : MonoBehaviour
 
     public Upgrade Upgrades;
 
-   // public TMP_Text SpeedPrice;
-   // public TMP_Text AccelarationCost;
+   // public Text SpeedPrice;
+   // public Text AccelarationCost;
     
     void Start()
     {
@@ -25,8 +25,7 @@ public class GasStationMenuScript : MonoBehaviour
         if (collision.gameObject.name == "Huoltoasema")
         {
             GasStationMenu.SetActive(true);
-            Time.timeScale = 0f;
-            PinjaLogicScript.LogicScript.GameIsRunning = false;
+            PauseManager.PauseGame();
             Debug.Log("Car Entered Station");
 
         }
@@ -37,9 +36,7 @@ public class GasStationMenuScript : MonoBehaviour
     public void OnClickLeaveStation()
     {
         GasStationMenu.SetActive(false);
-        Time.timeScale = 1f;
-        PinjaLogicScript.LogicScript.GameIsRunning = true;
-       // AtGasStation = false;
+        PauseManager.ResumeGame();
     }
 
     // BUTTON
