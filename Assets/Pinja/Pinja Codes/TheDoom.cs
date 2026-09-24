@@ -44,7 +44,7 @@ public class TheDoom : MonoBehaviour
     // Calculates doom accelaration
     private void DoomAccelaration()
     {
-        if(PinjaLogicScript.LogicScript.GameIsRunning == true)
+        if(PauseManager.GameIsPaused == false)
         {
             float distance = Vector3.Distance(DoomStartingPosition.transform.position, theDoom.transform.position);
 
