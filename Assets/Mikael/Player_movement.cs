@@ -10,8 +10,7 @@ public class Player_movement : MonoBehaviour
 
     public float health = 100F;
     public float currenthealth;
-    public float minAllowedspeed = 10f;
-    public float maxSpeed = 17f;
+    public float maxSpeed = 0f;
     public float acceleration = 0f;
     public float deceleration = 10f;
     public float brakeForce = 45f;
@@ -64,6 +63,7 @@ public class Player_movement : MonoBehaviour
         bool isMovingBackward = currentSpeed < -0.05f;
 
         float healthPercent = currenthealth / health;
+        float minAllowedspeed = maxSpeed/2;
         float healthAffectedMaxSpeed = Mathf.Lerp(minAllowedspeed, maxSpeed, healthPercent);
 
         
