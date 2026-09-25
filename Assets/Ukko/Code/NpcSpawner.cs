@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -15,11 +16,15 @@ public class NpcSpawner : MonoBehaviour
         public List<GameObject> npcOnRoute4;
         public List<GameObject> npcOnRoute5;
         public List<GameObject> npcOnRoute6;
-        public List<GameObject> npcPrefabs;
+        public GameObject[] npcPrefabs;
+        public float speedCheck = 20f;
         private GameObject player;
         public GetPlayer playerGetter;
+        private List<GameObject> way;
         private int carCount;
-        private int maxCarCount;
+        private int maxCarCount = 5;
+        private bool highSpeed;
+        private bool notSpawning = true;
 
         private void Start()
         {
@@ -41,7 +46,7 @@ public class NpcSpawner : MonoBehaviour
         private void Update()
         {
                 if (wayPoints1.Count>0)CheckDistance();
-                if (carCount<maxCarCount)SpawnNpc();
+                if (carCount<maxCarCount&&notSpawning)SpawnNpc();
         }
 
         private void CheckDistance()
@@ -124,13 +129,99 @@ public class NpcSpawner : MonoBehaviour
                                 break;
                 }
         }
-        public List<GameObject> GetWaypoints()
+        public List<GameObject> GetWaypoints(int route)
         {
-                return wayPoints1;
+                switch (route)
+                {
+                        case 0:
+                                way = wayPoints1;
+                        break;
+                        case 1:
+                                way = wayPoints1;
+                        break;
+                        case 2:
+                                way = wayPoints1;
+                        break;
+                        case 3:
+                                way = wayPoints1;
+                        break;
+                        case 4:
+                                way = wayPoints1;
+                        break;
+                        case 5:
+                                way = wayPoints1;
+                        break;
+                }
+                return way;
         }
         private void SpawnNpc()
         {
-                
+                notSpawning = false;
+                StartCoroutine(SpawningSequence());
+                highSpeed = false;
+                int route = Random.Range(0,5);
+                int speed = 5;//Random.Range(4,5);
+                float spawnPose = 0f;
+                float frontBack = -20f;
+                switch (route)
+                {
+                        case 0:
+                                spawnPose = 8.5f;
+                        break;
+                        case 1:
+                                spawnPose = 5.25f;
+                        break;
+                        case 2:
+                                spawnPose = 1.75f;
+                        break;
+                        case 3:
+                                spawnPose = -1.75f;
+                        break;
+                        case 4:
+                                spawnPose = -5.25f;
+                        break;
+                        case 5:
+                                spawnPose = -8.25f;
+                        break;
+
+                }
+                if(player.GetComponent<Player_movement>().GetCurrentSpeed()>speedCheck)highSpeed=true;
+                if(highSpeed)frontBack=60f;
+                GameObject npc = Instantiate(npcPrefabs[Random.Range(0,npcPrefabs.Length)], new Vector3(spawnPose, 1.5f, player.transform.position.z+frontBack), Quaternion.identity);
+                switch (route)
+                {
+                        case 0:
+                                npcOnRoute1.Add(npc);
+                                npc.GetComponent<NpcBehaviour>().StartUp(route, npcOnRoute1.Count-1, speed,wayPoints1, this, player.transform);
+                        break;
+                        case 1:
+                                npcOnRoute2.Add(npc);
+                                npc.GetComponent<NpcBehaviour>().StartUp(route, npcOnRoute2.Count-1, speed,wayPoints2,this, player.transform);
+                        break;
+                        case 2:
+                                npcOnRoute3.Add(npc);
+                                npc.GetComponent<NpcBehaviour>().StartUp(route, npcOnRoute3.Count-1, speed,wayPoints3,this, player.transform);
+                        break;
+                        case 3:
+                                npcOnRoute4.Add(npc);
+                                npc.GetComponent<NpcBehaviour>().StartUp(route, npcOnRoute4.Count-1, speed,wayPoints4,this,player.transform);
+                        break;
+                        case 4:
+                                npcOnRoute5.Add(npc);
+                                npc.GetComponent<NpcBehaviour>().StartUp(route, npcOnRoute5.Count-1, speed,wayPoints5,this, player.transform);
+                        break;
+                        case 5:
+                                npcOnRoute6.Add(npc);
+                                npc.GetComponent<NpcBehaviour>().StartUp(route, npcOnRoute6.Count-1, speed,wayPoints6,this, player.transform);
+                        break;
+
+                }
+                carCount++;
+        }
+        private IEnumerator SpawningSequence()
+        {
+                yield return new WaitForSeconds(2f);
+                notSpawning=true;
         }
         public void DespawnNotice(int carRoute, int carNumb)
         {
@@ -138,7 +229,7 @@ public class NpcSpawner : MonoBehaviour
                 carCount--;
                 switch (carRoute)
                 {
-                        case 1:
+                        case 0:
                                 npcOnRoute1.RemoveAt(carNumb);
                                 foreach(GameObject i in npcOnRoute1)
                                 {
@@ -146,7 +237,7 @@ public class NpcSpawner : MonoBehaviour
                                         x++;
                                 }
                                 break;
-                        case 2:
+                        case 1:
                                 npcOnRoute2.RemoveAt(carNumb);
                                 foreach(GameObject i in npcOnRoute2)
                                 {
@@ -154,7 +245,7 @@ public class NpcSpawner : MonoBehaviour
                                         x++;
                                 }
                                 break;
-                        case 3:
+                        case 2:
                                 npcOnRoute3.RemoveAt(carNumb);
                                 foreach(GameObject i in npcOnRoute3)
                                 {
@@ -162,7 +253,7 @@ public class NpcSpawner : MonoBehaviour
                                         x++;
                                 }
                                 break;
-                        case 4:
+                        case 3:
                                 npcOnRoute4.RemoveAt(carNumb);
                                 foreach(GameObject i in npcOnRoute4)
                                 {
@@ -170,7 +261,7 @@ public class NpcSpawner : MonoBehaviour
                                         x++;
                                 }
                                 break;
-                        case 5:
+                        case 4:
                                 npcOnRoute5.RemoveAt(carNumb);
                                 foreach(GameObject i in npcOnRoute5)
                                 {
@@ -178,7 +269,7 @@ public class NpcSpawner : MonoBehaviour
                                         x++;
                                 }
                                 break;
-                        case 6:
+                        case 5:
                                 npcOnRoute6.RemoveAt(carNumb);
                                 foreach(GameObject i in npcOnRoute6)
                                 {

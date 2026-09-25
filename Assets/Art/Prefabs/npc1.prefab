@@ -51,8 +51,8 @@ MonoBehaviour:
   acceleration: 0.3
   steering: 4
   maxSpeed: 5
-  despawnPointFront: 50
-  despawnPointBack: 20
+  despawnPointFront: 70
+  despawnPointBack: 30
   wayPoints: []
   spawner: {fileID: 0}
 --- !u!54 &19370971616879535
