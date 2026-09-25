@@ -159,4 +159,8 @@ public class Player_movement : MonoBehaviour
         currenthealth = health;
         currentNitrofuel = nitroFuelCapacity;
     }
+    public float GetCurrentSpeed()
+    {
+        return currentSpeed;
+    }
 }
