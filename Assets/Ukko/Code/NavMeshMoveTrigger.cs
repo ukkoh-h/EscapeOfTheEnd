@@ -10,7 +10,7 @@ public class NavMeshMoveTrigger : MonoBehaviour
         if(other.GetComponent<GameObject>()==player)
         {
             //Debug.Log("Trying to move navMesh");
-            navMover.ReplaceNavMesh();
+            if(navMover!=null)navMover.ReplaceNavMesh();
         }
     }
     public void SetUp(GameObject p, MoveNavMesh m)

@@ -17,6 +17,7 @@ public class NpcSpawner : MonoBehaviour
         public List<GameObject> npcOnRoute6;
         private GameObject player;
         public GetPlayer playerGetter;
+        private int carCount;
 
         private void Start()
         {
@@ -26,13 +27,13 @@ public class NpcSpawner : MonoBehaviour
                 wayPoints3 = new List<GameObject>();
                 wayPoints4 = new List<GameObject>();
                 wayPoints5 = new List<GameObject>();
-                wayPoints6 = new List<GameObject>();
-                /*npcOnRoute1 = new List<GameObject>();
+                wayPoints6 = new List<GameObject>();*/
+                npcOnRoute1 = new List<GameObject>();
                 npcOnRoute2 = new List<GameObject>();
                 npcOnRoute3 = new List<GameObject>();
                 npcOnRoute4 = new List<GameObject>();
                 npcOnRoute5 = new List<GameObject>();
-                npcOnRoute6 = new List<GameObject>();*/
+                npcOnRoute6 = new List<GameObject>();
         }
 
         private void Update()
@@ -46,11 +47,11 @@ public class NpcSpawner : MonoBehaviour
                 if (wayPoints1[0].transform.position.z - player.transform.position.z <= 10)
                 {
                         wayPoints1.RemoveAt(0);
-                        /*wayPoints2.RemoveAt(0);
+                        wayPoints2.RemoveAt(0);
                         wayPoints3.RemoveAt(0);
                         wayPoints4.RemoveAt(0);
                         wayPoints5.RemoveAt(0);
-                        wayPoints6.RemoveAt(0);*/
+                        wayPoints6.RemoveAt(0);
                 }
         }
         public void AddWaypoints(int route, List<GameObject> waypoints)
@@ -123,5 +124,13 @@ public class NpcSpawner : MonoBehaviour
         public List<GameObject> GetWaypoints()
         {
                 return wayPoints1;
-        }    
+        }
+        private void SpawnNpc()
+        {
+                
+        }
+        public void DespawnNotice(int carRoute, int carNumb)
+        {
+                
+        }   
 }

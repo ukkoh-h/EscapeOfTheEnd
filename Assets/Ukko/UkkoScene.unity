@@ -211,7 +211,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NpcBehaviour
   acceleration: 0.3
   steering: 4
-  maxSpeed: 20
+  maxSpeed: 5
   wayPoints: []
   spawner: {fileID: 152805032}
 --- !u!54 &184564112

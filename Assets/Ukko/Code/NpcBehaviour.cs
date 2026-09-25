@@ -16,6 +16,8 @@ public class NpcBehaviour: MonoBehaviour
     private float turn;
     private NavMeshAgent navAgent;
     private bool start = true;
+    private int carRoute;
+    private int carNumb;
     //public float speed;
     public List<GameObject> wayPoints;
     private Vector3 target;
@@ -92,5 +94,9 @@ public class NpcBehaviour: MonoBehaviour
     public void AddWaypoint(GameObject waypoint)
     {
         wayPoints.Add(waypoint);
+    }
+    private void Despawn()
+    {
+        
     }
 }
