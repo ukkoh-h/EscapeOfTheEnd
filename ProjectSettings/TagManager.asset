@@ -10,6 +10,7 @@ TagManager:
   - TheDoom
   - PlayerStartingPosition
   - Damagetest
+  - NpcSpawner
   layers:
   - Default
   - TransparentFX
@@ -17,7 +18,7 @@ TagManager:
   - 
   - Water
   - UI
-  - 
+  - inviswall
   - 
   - 
   - 

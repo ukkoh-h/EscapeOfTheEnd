@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 113918775102175229}
   - component: {fileID: 7841777475807952663}
   - component: {fileID: 3550522763037175278}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: InvisWall (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -124,7 +124,7 @@ GameObject:
   - component: {fileID: 270013481157197660}
   - component: {fileID: 5251095215270103508}
   - component: {fileID: 2492166912046589323}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: InvisWall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
