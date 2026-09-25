@@ -36,15 +36,19 @@ public class UIManager : MonoBehaviour
     public GameObject TyreUpgrades1;
     public GameObject TyreUpgrades2;
     public GameObject TyreUpgrades3;
-    public bool UsingNormalTyres;
-    public bool UsingAirTyres;
-    public bool UsingOffRoadTyres;
 
-  //  public Button maxSpeed;
-  //  public Button accelaration;
-  //  public Button boost;
-  //  public Button bumper;
-  //  public Button spikes;
+    // Buttons
+    public Button boostButton;
+    public Button bumperButton;
+    public Button spikesButton;
+    public Button armorButton;
+    public Button normalTyres1Button;
+    public Button normalTyres2Button;
+    public Button airTyres1Button;
+    public Button airTyres2Button;
+    public Button offRoadTyres1Button;
+    public Button offRoadTyres2Button;
+
 
 
 
@@ -52,7 +56,7 @@ public class UIManager : MonoBehaviour
     {
         GameOverMenu.SetActive(false);
         GasStationMenu.SetActive(false);
-        UsingNormalTyres = true;
+        Upgrades.UsingNormalTyres = true;
     }
 
     
@@ -122,53 +126,69 @@ public class UIManager : MonoBehaviour
     // BUTTON
     public void OnClickChangeToNormalTyres()
     {
-        UsingNormalTyres = true;
-        UsingAirTyres = false;
-        UsingOffRoadTyres = false;
+        Upgrades.NormalTyresUpgrade();
         Debug.Log("Changed To Normal Tyres");
+        normalTyres1Button.interactable = false;
+        normalTyres2Button.interactable = false;
+        airTyres1Button.interactable = false;
+        airTyres2Button.interactable = false;
+        offRoadTyres1Button.interactable = false;
+        offRoadTyres2Button.interactable = false;
     }
 
     // BUTTON
     public void OnClickChangeToAirTyres()
     {
-        UsingNormalTyres = false;
-        UsingAirTyres = true;
-        UsingOffRoadTyres = false;
+        Upgrades.AirTyresUpgrade();
         Debug.Log("Changed To Air Tyres");
+        normalTyres1Button.interactable = false;
+        normalTyres2Button.interactable = false;
+        airTyres1Button.interactable = false;
+        airTyres2Button.interactable = false;
+        offRoadTyres1Button.interactable = false;
+        offRoadTyres2Button.interactable = false;
 
     }
 
     // BUTTON
     public void OnClickChangeToOffRoadTyres()
     {
-        UsingNormalTyres = false;
-        UsingAirTyres = false;
-        UsingOffRoadTyres = true;
+        Upgrades.OffRoadTyresUpgrade();
         Debug.Log("Changed To Off-Road Tyres");
+        normalTyres1Button.interactable = false;
+        normalTyres2Button.interactable = false;
+        airTyres1Button.interactable = false;
+        airTyres2Button.interactable = false;
+        offRoadTyres1Button.interactable = false;
+        offRoadTyres2Button.interactable = false;
     }
 
     // BUTTON
     public void OnClickBuyBoost()
     {
-
+        boostButton.interactable = false;
+       // PlayerPrefs.SetInt("buttonState", 1);
     }
 
     // BUTTON
     public void OnClickBuyBumper()
     {
-
+        Upgrades.AuraBumperUpgrade();
+        bumperButton.interactable = false;
     }
 
     // BUTTON
     public void OnClickBuyTyreSpikes()
     {
-
+        Upgrades.SpikesUpgrade();
+        spikesButton.interactable = false;
     }
 
     // BUTTON
     public void OnClickBuyArmor()
     {
-
+        Upgrades.ArmorUpgrade();
+        armorButton.interactable = false;
     }
 
 
