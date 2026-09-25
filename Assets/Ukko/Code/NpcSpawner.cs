@@ -22,7 +22,7 @@ public class NpcSpawner : MonoBehaviour
         public GetPlayer playerGetter;
         private List<GameObject> way;
         private int carCount;
-        private int maxCarCount = 5;
+        private int maxCarCount = 8;
         private bool highSpeed;
         private bool notSpawning = true;
 
