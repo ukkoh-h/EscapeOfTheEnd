@@ -119,6 +119,83 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1001 &176609608
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1730207262}
+    m_Modifications:
+    - target: {fileID: 2512294765856540058, guid: 569850b1b3556394d89dc2f895b23d27, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.008744634
+      objectReference: {fileID: 0}
+    - target: {fileID: 2512294765856540058, guid: 569850b1b3556394d89dc2f895b23d27, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.11961721
+      objectReference: {fileID: 0}
+    - target: {fileID: 2512294765856540058, guid: 569850b1b3556394d89dc2f895b23d27, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.33333325
+      objectReference: {fileID: 0}
+    - target: {fileID: 2512294765856540058, guid: 569850b1b3556394d89dc2f895b23d27, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 1.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2512294765856540058, guid: 569850b1b3556394d89dc2f895b23d27, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2512294765856540058, guid: 569850b1b3556394d89dc2f895b23d27, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.015
+      objectReference: {fileID: 0}
+    - target: {fileID: 2512294765856540058, guid: 569850b1b3556394d89dc2f895b23d27, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 2512294765856540058, guid: 569850b1b3556394d89dc2f895b23d27, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2512294765856540058, guid: 569850b1b3556394d89dc2f895b23d27, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 2512294765856540058, guid: 569850b1b3556394d89dc2f895b23d27, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2512294765856540058, guid: 569850b1b3556394d89dc2f895b23d27, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2512294765856540058, guid: 569850b1b3556394d89dc2f895b23d27, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2512294765856540058, guid: 569850b1b3556394d89dc2f895b23d27, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3848939768952578673, guid: 569850b1b3556394d89dc2f895b23d27, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5865090267736532472, guid: 569850b1b3556394d89dc2f895b23d27, type: 3}
+      propertyPath: m_Name
+      value: VFXTuho 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8487505930895129304, guid: 569850b1b3556394d89dc2f895b23d27, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 569850b1b3556394d89dc2f895b23d27, type: 3}
 --- !u!1 &330585543
 GameObject:
   m_ObjectHideFlags: 0
@@ -316,9 +393,20 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6544351407437730516, guid: 95bfdc19add5adc4fa24463746b4e9b9, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7334612652603518240, guid: 95bfdc19add5adc4fa24463746b4e9b9, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 4144692942140421460, guid: 95bfdc19add5adc4fa24463746b4e9b9, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1472269297}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 95bfdc19add5adc4fa24463746b4e9b9, type: 3}
 --- !u!1 &410087039
@@ -769,6 +857,11 @@ MonoBehaviour:
   airTyres2Button: {fileID: 0}
   offRoadTyres1Button: {fileID: 0}
   offRoadTyres2Button: {fileID: 0}
+--- !u!4 &1472269297 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2512294765856540058, guid: 569850b1b3556394d89dc2f895b23d27, type: 3}
+  m_PrefabInstance: {fileID: 176609608}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1529801479
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1040,14 +1133,14 @@ PrefabInstance:
     - target: {fileID: 4817245352552363178, guid: 889e1f2f00407cb49b5c59b1ea7efa39, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
-      objectReference: {fileID: 1985255803}
+      objectReference: {fileID: 1529801481}
     - target: {fileID: 4817245352552363178, guid: 889e1f2f00407cb49b5c59b1ea7efa39, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
       value: OnClickBuyAccelarationUpgrade
       objectReference: {fileID: 0}
     - target: {fileID: 4817245352552363178, guid: 889e1f2f00407cb49b5c59b1ea7efa39, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: GasStationMenuScript, Assembly-CSharp
+      value: UIManager, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 5086795443908517419, guid: 889e1f2f00407cb49b5c59b1ea7efa39, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
@@ -1108,14 +1201,14 @@ PrefabInstance:
     - target: {fileID: 6564577080447936509, guid: 889e1f2f00407cb49b5c59b1ea7efa39, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
-      objectReference: {fileID: 1985255803}
+      objectReference: {fileID: 1529801481}
     - target: {fileID: 6564577080447936509, guid: 889e1f2f00407cb49b5c59b1ea7efa39, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
       value: OnClickBuySpeedUpgrade
       objectReference: {fileID: 0}
     - target: {fileID: 6564577080447936509, guid: 889e1f2f00407cb49b5c59b1ea7efa39, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: GasStationMenuScript, Assembly-CSharp
+      value: UIManager, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 7157559690149022397, guid: 889e1f2f00407cb49b5c59b1ea7efa39, type: 3}
       propertyPath: m_AnchorMax.x
@@ -1184,6 +1277,11 @@ GameObject:
 --- !u!1 &1730207256 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 6544351407437730516, guid: 95bfdc19add5adc4fa24463746b4e9b9, type: 3}
+  m_PrefabInstance: {fileID: 383193823}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1730207262 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4144692942140421460, guid: 95bfdc19add5adc4fa24463746b4e9b9, type: 3}
   m_PrefabInstance: {fileID: 383193823}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1884083317
