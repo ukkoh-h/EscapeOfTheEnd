@@ -1,52 +1,30 @@
 using UnityEngine;
-using TMPro;
-using UnityEngine.UI;
 
 // MANAGES THE GAS STATION STORE MENU
 
 public class GasStationMenuScript : MonoBehaviour
 {
-
-    public GameObject GasStationMenu;
-
-    public Upgrade Upgrades;
-
-    public GameObject TyreUpgrades1;
-    public GameObject TyreUpgrades2;
-    public GameObject TyreUpgrades3;
-
-    bool UsingNormalTyres;
-    bool UsingAirTyres;
-    bool UsingOffRoadTyres;
-
-
-    void Start()
-    {
-        GasStationMenu.SetActive(false);
-        TyreUpgrades2.SetActive(false);
-        TyreUpgrades3.SetActive(false);
-        UsingNormalTyres = true;
-    }
-
+    public UIManager UIManager;
+    
 
     private void OnTriggerEnter(Collider collision)
     {
         if (collision.gameObject.name == "PlayerStoreCollider")
         {
             PauseManager.PauseGame();
-            GasStationMenu.SetActive(true);
+            UIManager.GasStationMenu.SetActive(true);
 
-            if (UsingNormalTyres)
+            if (UIManager.UsingNormalTyres)
             {
-                TyreUpgrades1.SetActive(true);
+                UIManager.TyreUpgrades1.SetActive(true);
             }
-            else if (UsingAirTyres)
+            else if (UIManager.UsingAirTyres)
             {
-                TyreUpgrades2.SetActive(true);
+                UIManager.TyreUpgrades2.SetActive(true);
             }
-            else if (UsingOffRoadTyres)
+            else if (UIManager.UsingOffRoadTyres)
             {
-                TyreUpgrades3.SetActive(true);
+                UIManager.TyreUpgrades3.SetActive(true);
             }
             
 
@@ -54,62 +32,7 @@ public class GasStationMenuScript : MonoBehaviour
         
     }
 
-    // BUTTON
-    public void OnClickLeaveStation()
-    {
-        PauseManager.ResumeGame();
-        GasStationMenu.SetActive(false);
-        TyreUpgrades1.SetActive(false);
-        TyreUpgrades2.SetActive(false);
-        TyreUpgrades3.SetActive(false);
-
-    }
-
-    // BUTTON
-    public void OnClickRepairCar()
-    {
-        Debug.Log("Car Repaired");
-    }
-
-    // BUTTON
-    public void OnClickBuySpeedUpgrade()
-    {
-        Upgrades.SpeedUp();
-    }
-
-    // BUTTON
-    public void OnClickBuyAccelarationUpgrade()
-    {
-        Upgrades.AccelerationUp();
-    }
-
-    // BUTTON
-    public void OnClickChangeToNormalTyres()
-    {
-        UsingNormalTyres = true;
-        UsingAirTyres = false;
-        UsingOffRoadTyres = false;
-        Debug.Log("Changed To Normal Tyres");
-    }
-
-    // BUTTON
-    public void OnClickChangeToAirTyres()
-    {
-        UsingNormalTyres = false;
-        UsingAirTyres = true;
-        UsingOffRoadTyres = false;
-        Debug.Log("Changed To Air Tyres");
-
-    }
-
-    // BUTTON
-    public void OnClickChangeToOffRoadTyres()
-    {
-        UsingNormalTyres = false;
-        UsingAirTyres = false;
-        UsingOffRoadTyres = true;
-        Debug.Log("Changed To Off-Road Tyres");
-    }
+    
 
 
 }

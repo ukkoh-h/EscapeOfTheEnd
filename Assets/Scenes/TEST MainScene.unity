@@ -546,11 +546,6 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 1985255803}
   m_SourcePrefab: {fileID: 100100000, guid: 288a333a49080e54a854525c2c62d8a2, type: 3}
---- !u!4 &490164599 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 7331411329761584314, guid: 288a333a49080e54a854525c2c62d8a2, type: 3}
-  m_PrefabInstance: {fileID: 490164598}
-  m_PrefabAsset: {fileID: 0}
 --- !u!114 &490164600 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 4777890376996566196, guid: 288a333a49080e54a854525c2c62d8a2, type: 3}
@@ -724,7 +719,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 73e22208bd922bc49a813c2303666093, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  Upgrades: {fileID: 0}
   GameOverMenu: {fileID: 0}
+  GasStationMenu: {fileID: 0}
   _DoomDistanceSlider: {fileID: 0}
   doomDistance: {fileID: 0}
   DistanceDrivenText: {fileID: 0}
@@ -733,6 +730,12 @@ MonoBehaviour:
   MaxSpeed: {fileID: 0}
   Accelaration: {fileID: 0}
   player: {fileID: 0}
+  TyreUpgrades1: {fileID: 0}
+  TyreUpgrades2: {fileID: 0}
+  TyreUpgrades3: {fileID: 0}
+  UsingNormalTyres: 0
+  UsingAirTyres: 0
+  UsingOffRoadTyres: 0
 --- !u!1001 &1529801479
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1045,6 +1048,26 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 490164600}
+    - target: {fileID: 5632276175136257084, guid: 889e1f2f00407cb49b5c59b1ea7efa39, type: 3}
+      propertyPath: Upgrades
+      value: 
+      objectReference: {fileID: 805397279}
+    - target: {fileID: 5632276175136257084, guid: 889e1f2f00407cb49b5c59b1ea7efa39, type: 3}
+      propertyPath: TyreUpgrades1
+      value: 
+      objectReference: {fileID: 143188727}
+    - target: {fileID: 5632276175136257084, guid: 889e1f2f00407cb49b5c59b1ea7efa39, type: 3}
+      propertyPath: TyreUpgrades2
+      value: 
+      objectReference: {fileID: 387233399}
+    - target: {fileID: 5632276175136257084, guid: 889e1f2f00407cb49b5c59b1ea7efa39, type: 3}
+      propertyPath: TyreUpgrades3
+      value: 
+      objectReference: {fileID: 836763505}
+    - target: {fileID: 5632276175136257084, guid: 889e1f2f00407cb49b5c59b1ea7efa39, type: 3}
+      propertyPath: GasStationMenu
+      value: 
+      objectReference: {fileID: 1529801480}
     - target: {fileID: 6564577080447936509, guid: 889e1f2f00407cb49b5c59b1ea7efa39, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
@@ -1095,6 +1118,17 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 5160958750464669493, guid: 889e1f2f00407cb49b5c59b1ea7efa39, type: 3}
   m_PrefabInstance: {fileID: 1529801479}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1529801481 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5632276175136257084, guid: 889e1f2f00407cb49b5c59b1ea7efa39, type: 3}
+  m_PrefabInstance: {fileID: 1529801479}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 73e22208bd922bc49a813c2303666093, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIManager
 --- !u!1 &1730207256 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 6544351407437730516, guid: 95bfdc19add5adc4fa24463746b4e9b9, type: 3}
@@ -1115,7 +1149,7 @@ PrefabInstance:
     - target: {fileID: 3669536283624079968, guid: d0a0fc21f417fd74ba15848b6037792c, type: 3}
       propertyPath: player
       value: 
-      objectReference: {fileID: 490164599}
+      objectReference: {fileID: 1985255802}
     - target: {fileID: 3676199112286202471, guid: d0a0fc21f417fd74ba15848b6037792c, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -1178,11 +1212,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b56ebc05eda11564693f211d4102dbb2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GasStationMenuScript
-  GasStationMenu: {fileID: 1529801480}
-  Upgrades: {fileID: 805397279}
-  TyreUpgrades1: {fileID: 143188727}
-  TyreUpgrades2: {fileID: 387233399}
-  TyreUpgrades3: {fileID: 836763505}
+  UIManager: {fileID: 1529801481}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
