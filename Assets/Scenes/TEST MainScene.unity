@@ -349,6 +349,10 @@ PrefabInstance:
       propertyPath: baseSpeed
       value: 5
       objectReference: {fileID: 0}
+    - target: {fileID: 143723229359233841, guid: 95bfdc19add5adc4fa24463746b4e9b9, type: 3}
+      propertyPath: accelaration
+      value: 0.001
+      objectReference: {fileID: 0}
     - target: {fileID: 3174767462544365519, guid: 95bfdc19add5adc4fa24463746b4e9b9, type: 3}
       propertyPath: m_Name
       value: The Doom Position

@@ -18,7 +18,6 @@ public class TheDoom : MonoBehaviour
     void Start()
     {
         doomRb = GetComponent<Rigidbody>();
-        accelaration = 0;
     }
 
     
