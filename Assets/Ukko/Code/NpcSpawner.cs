@@ -160,7 +160,7 @@ public class NpcSpawner : MonoBehaviour
                 StartCoroutine(SpawningSequence());
                 highSpeed = false;
                 int route = Random.Range(0,5);
-                int speed = 5;//Random.Range(4,5);
+                int speed = Random.Range(3,6);
                 float spawnPose = 0f;
                 float frontBack = -20f;
                 switch (route)
@@ -187,6 +187,7 @@ public class NpcSpawner : MonoBehaviour
                 }
                 if(player.GetComponent<Player_movement>().GetCurrentSpeed()>speedCheck)highSpeed=true;
                 if(highSpeed)frontBack=60f;
+                if(speed==3)frontBack=60f;
                 GameObject npc = Instantiate(npcPrefabs[Random.Range(0,npcPrefabs.Length)], new Vector3(spawnPose, 1.5f, player.transform.position.z+frontBack), Quaternion.identity);
                 switch (route)
                 {
@@ -220,7 +221,7 @@ public class NpcSpawner : MonoBehaviour
         }
         private IEnumerator SpawningSequence()
         {
-                yield return new WaitForSeconds(2f);
+                yield return new WaitForSeconds(1.5f);
                 notSpawning=true;
         }
         public void DespawnNotice(int carRoute, int carNumb)
