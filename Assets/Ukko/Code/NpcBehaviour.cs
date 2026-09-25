@@ -12,8 +12,10 @@ public class NpcBehaviour: MonoBehaviour
     public float acceleration = 1f;
 	public float steering = 40f;
     public float maxSpeed = 5f;
+    public int despawnPointFront = 50;
+    public int despawnPointBack = 20;
     private float currentSpeed = 5f;
-    private float turn;
+    //private float turn;
     private NavMeshAgent navAgent;
     private bool start = true;
     private int carRoute;
@@ -22,6 +24,8 @@ public class NpcBehaviour: MonoBehaviour
     public List<GameObject> wayPoints;
     private Vector3 target;
     public NpcSpawner spawner;
+    private Transform player;
+
 
     private void Start()
     {
@@ -33,6 +37,10 @@ public class NpcBehaviour: MonoBehaviour
 
     private void Update()
     {
+        if (player != null)
+        {
+            if(player.position.z-transform.position.z>despawnPointBack||transform.position.z-player.position.z>despawnPointFront) Despawn();
+        }
         if (wayPoints.Count>0) {
             //if (target==null)WaypointTrigger();
             if(wayPoints[0].transform.position.z - transform.position.z < 1)
@@ -97,6 +105,17 @@ public class NpcBehaviour: MonoBehaviour
     }
     private void Despawn()
     {
-        
+        spawner.DespawnNotice(carRoute, carNumb);
+        Destroy(gameObject);   
+    }
+    public void UpdateNumb(int numb)
+    {
+        carNumb = numb;
+    }
+    public void StartUp(int route, int numb, Transform playerPos)
+    {
+        carRoute = route;
+        carNumb = numb;
+        player = playerPos;
     }
 }
