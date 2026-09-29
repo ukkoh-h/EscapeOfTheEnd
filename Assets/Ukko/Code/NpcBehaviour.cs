@@ -25,56 +25,75 @@ public class NpcBehaviour: MonoBehaviour
     private Vector3 target;
     public NpcSpawner spawner;
     private Transform player;
+    public bool shutDown;
+    private Rigidbody rb;
 
 
     private void Start()
     {
         if (wayPoints.Count>0)WaypointTrigger();
         navAgent = GetComponent<NavMeshAgent>();
+        //navAgent.speed = maxSpeed;
+        rb = GetComponent<Rigidbody>();
         //wayPoints = spawner.GetWaypoints(carRoute);
     }
 
     private void Update()
     {
+        int roll = Random.Range(0,20);
+        if(roll==20)RouteSwitch();
         if (player != null)
         {
             if(player.position.z-transform.position.z>despawnPointBack||transform.position.z-player.position.z>despawnPointFront) Despawn();
         }
         if (wayPoints.Count>0) {
             //if (target==null)WaypointTrigger();
-            if(wayPoints[0].transform.position.z - transform.position.z < 1)
+            if(wayPoints[0].transform.position.z - transform.position.z < 1||wayPoints[0]==null)
             {
                 wayPoints.RemoveAt(0);
                 WaypointTrigger();
             }
             SteerTowardsTarget();
 
-		    // always accelerate
-		    //float velocity = GetComponent<Rigidbody>().linearVelocity.magnitude;
-            //if(velocity<maxSpeed) velocity += acceleration;
-
-            // apply car movement
-            //GetComponent<Rigidbody>().linearVelocity = transform.forward * velocity;
-            //GetComponent<Rigidbody>().angularVelocity = new Vector3(0, 0.1f, 0);
+            if (shutDown)
+            {
+                maxSpeed = 0;
+                navAgent.speed = maxSpeed;
+            }
 
             if (start)
             {
                 currentSpeed = maxSpeed;
                 start = false;
-            }
+            } else
             {
                 currentSpeed = Mathf.MoveTowards(currentSpeed, maxSpeed, acceleration * Time.fixedDeltaTime);
             }
-            transform.Translate(Vector3.forward * currentSpeed * Time.fixedDeltaTime);
+            navAgent.speed = currentSpeed;
+            //transform.Translate(Vector3.forward * currentSpeed * Time.fixedDeltaTime);
+            //rb.MovePosition(rb.position + Vector3.forward * currentSpeed * Time.fixedDeltaTime);
         }
 
     }
-    public void WaypointTrigger() {
-
-		// choose a target to drive towards
-		target = Vector3.Lerp(wayPoints[0].transform.position - wayPoints[0].transform.forward, 
-		                      wayPoints[0].transform.position + wayPoints[0].transform.forward, 
-		                      Random.value);
+    private void OnCollisionEnter(Collision collision)
+    {
+        shutDown = true;
+        WaypointTrigger();
+    }
+    public void WaypointTrigger() 
+    {
+        // choose a target to drive towards
+        if (!shutDown)
+        {
+		    target = Vector3.Lerp(wayPoints[0].transform.position - wayPoints[0].transform.forward, 
+		                            wayPoints[0].transform.position + wayPoints[0].transform.forward, 
+		                            Random.value);
+        }
+        else
+        {
+            float turnDir= 10f * (Random.Range(0,1)*2-1);
+            target = new Vector3(transform.position.x + turnDir, transform.position.y, transform.position.z + 10);
+        }
         //Debug.Log("Target"+target);
         //Debug.Log("Waypoint"+wayPoints[0].transform.position);
 	}
@@ -92,7 +111,7 @@ public class NpcBehaviour: MonoBehaviour
 		/*if (towardNextTrigger.x < 0.0f) {
 			targetRot -= targetRot;
 		}*/
-		float rot = Mathf.MoveTowardsAngle (transform.localEulerAngles.y, targetRot, steering * Time.deltaTime);
+		/*float rot = */Mathf.MoveTowardsAngle (transform.localEulerAngles.y, targetRot, steering * Time.deltaTime);
 		//transform.eulerAngles = new Vector3 (0.0f, rot, 0.0f);
         navAgent.SetDestination(wayPoints[0].transform.position);
         //Quaternion deltaRotation = Quaternion.Euler(rotation * Time.fixedDeltaTime);
@@ -111,6 +130,10 @@ public class NpcBehaviour: MonoBehaviour
     {
         carNumb = numb;
     }
+    public void UpdateRoute(int numb)
+    {
+        carRoute = numb;
+    }
     public void StartUp(int route, int numb, float speed, List<GameObject> way, NpcSpawner spawn, Transform playerPos)
     {
         carRoute = route;
@@ -119,5 +142,10 @@ public class NpcBehaviour: MonoBehaviour
         wayPoints = way;
         spawner = spawn;
         player = playerPos;
+    }
+    private void RouteSwitch()
+    {
+        spawner.RouteSwitch(carRoute, carNumb, gameObject);
+        wayPoints = spawner.GetWaypoints(carRoute);
     }
 }

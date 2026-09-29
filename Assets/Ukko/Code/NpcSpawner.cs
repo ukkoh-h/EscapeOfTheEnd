@@ -18,6 +18,7 @@ public class NpcSpawner : MonoBehaviour
         public List<GameObject> npcOnRoute6;
         public GameObject[] npcPrefabs;
         public float speedCheck = 20f;
+        public int npcSpeed;
         private GameObject player;
         public GetPlayer playerGetter;
         private List<GameObject> way;
@@ -160,7 +161,7 @@ public class NpcSpawner : MonoBehaviour
                 StartCoroutine(SpawningSequence());
                 highSpeed = false;
                 int route = Random.Range(0,5);
-                int speed = Random.Range(3,6);
+                int speed = Random.Range(npcSpeed-3,npcSpeed);
                 float spawnPose = 0f;
                 float frontBack = -20f;
                 switch (route)
@@ -187,8 +188,8 @@ public class NpcSpawner : MonoBehaviour
                 }
                 if(player.GetComponent<Player_movement>().GetCurrentSpeed()>speedCheck)highSpeed=true;
                 if(highSpeed)frontBack=60f;
-                if(speed==3)frontBack=60f;
-                GameObject npc = Instantiate(npcPrefabs[Random.Range(0,npcPrefabs.Length)], new Vector3(spawnPose, 1.5f, player.transform.position.z+frontBack), Quaternion.identity);
+                if(speed==npcSpeed-3)frontBack=60f;
+                GameObject npc = Instantiate(npcPrefabs[Random.Range(0,npcPrefabs.Length)], new Vector3(spawnPose, 0, player.transform.position.z+frontBack), Quaternion.identity);
                 switch (route)
                 {
                         case 0:
@@ -279,5 +280,95 @@ public class NpcSpawner : MonoBehaviour
                                 }
                                 break;
                 }
-        }   
+        }
+        public void RouteSwitch(int carRoute, int carNumb, GameObject npc)
+        {
+                int x = 0;
+                int newRoute = Random.Range(0,5);
+                switch (carRoute)
+                {
+                        case 0:
+                                npcOnRoute1.RemoveAt(carNumb);
+                                foreach(GameObject i in npcOnRoute1)
+                                {
+                                        i.GetComponent<NpcBehaviour>().UpdateNumb(x);
+                                        x++;
+                                }
+                                break;
+                        case 1:
+                                npcOnRoute2.RemoveAt(carNumb);
+                                foreach(GameObject i in npcOnRoute2)
+                                {
+                                        i.GetComponent<NpcBehaviour>().UpdateNumb(x);
+                                        x++;
+                                }
+                                break;
+                        case 2:
+                                npcOnRoute3.RemoveAt(carNumb);
+                                foreach(GameObject i in npcOnRoute3)
+                                {
+                                        i.GetComponent<NpcBehaviour>().UpdateNumb(x);
+                                        x++;
+                                }
+                                break;
+                        case 3:
+                                npcOnRoute4.RemoveAt(carNumb);
+                                foreach(GameObject i in npcOnRoute4)
+                                {
+                                        i.GetComponent<NpcBehaviour>().UpdateNumb(x);
+                                        x++;
+                                }
+                                break;
+                        case 4:
+                                npcOnRoute5.RemoveAt(carNumb);
+                                foreach(GameObject i in npcOnRoute5)
+                                {
+                                        i.GetComponent<NpcBehaviour>().UpdateNumb(x);
+                                        x++;
+                                }
+                                break;
+                        case 5:
+                                npcOnRoute6.RemoveAt(carNumb);
+                                foreach(GameObject i in npcOnRoute6)
+                                {
+                                        i.GetComponent<NpcBehaviour>().UpdateNumb(x);
+                                        x++;
+                                }
+                                break;
+                }
+                switch (newRoute)
+                {
+                        case 0:
+                                npcOnRoute1.Add(npc);
+                                npc.GetComponent<NpcBehaviour>().UpdateRoute(newRoute);
+                                npc.GetComponent<NpcBehaviour>().UpdateNumb(npcOnRoute1.Count-1);
+                        break;
+                        case 1:
+                                npcOnRoute2.Add(npc);
+                                npc.GetComponent<NpcBehaviour>().UpdateRoute(newRoute);
+                                npc.GetComponent<NpcBehaviour>().UpdateNumb(npcOnRoute2.Count-1);
+                        break;
+                        case 2:
+                                npcOnRoute3.Add(npc);
+                                npc.GetComponent<NpcBehaviour>().UpdateRoute(newRoute);
+                                npc.GetComponent<NpcBehaviour>().UpdateNumb(npcOnRoute3.Count-1);
+                        break;
+                        case 3:
+                                npcOnRoute4.Add(npc);
+                                npc.GetComponent<NpcBehaviour>().UpdateRoute(newRoute);
+                                npc.GetComponent<NpcBehaviour>().UpdateNumb(npcOnRoute4.Count-1);
+                        break;
+                        case 4:
+                                npcOnRoute5.Add(npc);
+                                npc.GetComponent<NpcBehaviour>().UpdateRoute(newRoute);
+                                npc.GetComponent<NpcBehaviour>().UpdateNumb(npcOnRoute5.Count-1);
+                        break;
+                        case 5:
+                                npcOnRoute6.Add(npc);
+                                npc.GetComponent<NpcBehaviour>().UpdateRoute(newRoute);
+                                npc.GetComponent<NpcBehaviour>().UpdateNumb(npcOnRoute6.Count-1);
+                        break;
+
+                }
+        }  
 }
