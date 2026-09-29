@@ -4,8 +4,9 @@ public class Player_movement : MonoBehaviour
 {
     public Rigidbody rb;
     public Transform player;
-  
-    
+    public GameObject armor;
+    public GameObject aura;
+
 
 
     public float health = 100F;
@@ -23,26 +24,42 @@ public class Player_movement : MonoBehaviour
     private float nitroFuelCapacity = 100;
     private float nitroFuelBurnout = 25f;
     private float nitroFuelRegenrate = 10f;
-
-  
     private float currentNitrofuel;
     private bool isBoosting = false;
     private bool StatsSet;
     
 
+
     private void Start()
     {
-        if(StatsSet == false)
+        if (StatsSet == false)
         {
             StatSetup();
             StatsSet = true;
         }
     }
     private void OnCollisionEnter(Collision collision)
-    {
+    {   
+        
         if (collision.gameObject.CompareTag("Damagetest"))
         {
-            TakeDamage(10);
+            if (armor != null && armor.activeSelf)
+            {
+                TakeDamage(5);
+            }
+            else
+            {
+                TakeDamage(10);
+            }
+            
+            if(aura != null && aura.activeSelf)
+            {
+                currentSpeed *= 0.5f;
+            }
+            else
+            {
+                currentSpeed *= 0.2f;
+            }
         }
     }
     public void TakeDamage(float damageAmount) 
