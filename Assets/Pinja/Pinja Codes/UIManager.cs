@@ -1,4 +1,3 @@
-using TMPro;
 using Unity.IntegerTime;
 using Unity.VisualScripting;
 using UnityEngine;
@@ -17,7 +16,7 @@ public class UIManager : MonoBehaviour
 
     // Doom HUD stuff
     public Slider _DoomDistanceSlider;
-    public TMP_Text doomDistance;
+    public Text doomDistance;
 
     // Timer HUD
    // public Text PlayedTime;
@@ -70,7 +69,7 @@ public class UIManager : MonoBehaviour
         MaxSpeed.text = "Max Speed: " + player.maxSpeed.ToString(format: "F0");
         Accelaration.text = "Accelaration: " + player.acceleration.ToString(format: "F1");
         DistanceDrivenText.text = "Distance driven: " + PinjaLogicScript.LogicScript.distanceDriven.ToString(format: "F0");
-        doomDistance.text = PinjaLogicScript.LogicScript.distance.ToString(format: "F0") + "m To Doom";
+        doomDistance.text = "Time Untill Doom: " + PinjaLogicScript.LogicScript.distance.ToString(format: "F0");
         _DoomDistanceSlider.value = PinjaLogicScript.LogicScript.distance;
     }
 
