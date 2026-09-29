@@ -745,6 +745,14 @@ PrefabInstance:
       propertyPath: BetterTyres
       value: 
       objectReference: {fileID: 490164601}
+    - target: {fileID: 3594023373511750114, guid: 1df4e57fcf299e649884ff2fb647f409, type: 3}
+      propertyPath: speedMultiplier
+      value: 0.05
+      objectReference: {fileID: 0}
+    - target: {fileID: 3594023373511750114, guid: 1df4e57fcf299e649884ff2fb647f409, type: 3}
+      propertyPath: accelerationMultiplier
+      value: 0.05
+      objectReference: {fileID: 0}
     - target: {fileID: 5607822028651463975, guid: 1df4e57fcf299e649884ff2fb647f409, type: 3}
       propertyPath: player
       value: 
