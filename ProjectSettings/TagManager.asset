@@ -11,6 +11,7 @@ TagManager:
   - PlayerStartingPosition
   - Damagetest
   - NpcSpawner
+  - movable
   layers:
   - Default
   - TransparentFX

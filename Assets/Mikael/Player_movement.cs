@@ -40,9 +40,24 @@ public class Player_movement : MonoBehaviour
     }
     private void OnCollisionEnter(Collision collision)
     {   
-        
+        if(collision.gameObject.CompareTag("movable"))
+        {
+            
+            collision.gameObject.GetComponent<NpcBehaviour>().collisionBehind(currentSpeed);
+            currentSpeed *= 0.5f;
+            /*if(aura != null && aura.activeSelf)
+            {
+                currentSpeed *= 0.5f;
+            }
+            else
+            {
+                currentSpeed *= 0.2f;
+            }*/
+        }
+
         if (collision.gameObject.CompareTag("Damagetest"))
         {
+            //currentSpeed= 0;
             if (armor != null && armor.activeSelf)
             {
                 TakeDamage(5);
@@ -50,15 +65,6 @@ public class Player_movement : MonoBehaviour
             else
             {
                 TakeDamage(10);
-            }
-            
-            if(aura != null && aura.activeSelf)
-            {
-                currentSpeed *= 0.5f;
-            }
-            else
-            {
-                currentSpeed *= 0.2f;
             }
         }
     }
@@ -134,7 +140,9 @@ public class Player_movement : MonoBehaviour
 
         currentSpeed = Mathf.MoveTowards(currentSpeed, targetSpeed, currentRate * Time.fixedDeltaTime);
 
-        transform.Translate(Vector3.forward * currentSpeed * Time.fixedDeltaTime);
+        //transform.Translate(Vector3.forward * currentSpeed * Time.fixedDeltaTime);
+        rb.linearVelocity = transform.forward * currentSpeed;
+        //rb.MovePosition(transform.position + transform.forward * currentSpeed * Time.fixedDeltaTime);
 
 
         if (Mathf.Abs(currentSpeed) > 0.1f)

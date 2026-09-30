@@ -160,7 +160,7 @@ public class NpcSpawner : MonoBehaviour
                 notSpawning = false;
                 StartCoroutine(SpawningSequence());
                 highSpeed = false;
-                int route = Random.Range(0,5);
+                int route = Random.Range(0,6);
                 int speed = Random.Range(npcSpeed-3,npcSpeed);
                 float spawnPose = 0f;
                 float frontBack = -20f;
@@ -284,7 +284,7 @@ public class NpcSpawner : MonoBehaviour
         public void RouteSwitch(int carRoute, int carNumb, GameObject npc)
         {
                 int x = 0;
-                int newRoute = Random.Range(0,5);
+                int newRoute = Random.Range(0,6);
                 switch (carRoute)
                 {
                         case 0:

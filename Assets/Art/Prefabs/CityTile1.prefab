@@ -104,7 +104,7 @@ GameObject:
   - component: {fileID: 8846437679860844470}
   m_Layer: 6
   m_Name: InvisWall (1)
-  m_TagString: Untagged
+  m_TagString: Damagetest
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -474,7 +474,7 @@ GameObject:
   - component: {fileID: 6795766151649592833}
   m_Layer: 6
   m_Name: InvisWall
-  m_TagString: Untagged
+  m_TagString: Damagetest
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

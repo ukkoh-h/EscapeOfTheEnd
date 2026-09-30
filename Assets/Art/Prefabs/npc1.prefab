@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 4955574267548946278}
   m_Layer: 0
   m_Name: npc1
-  m_TagString: Damagetest
+  m_TagString: movable
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -48,14 +48,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 42632cb1c08a7bf4a8e3e6121f24e776, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NpcBehaviour
-  acceleration: 0.3
-  steering: 4
-  maxSpeed: 5
+  acceleration: 1
   despawnPointFront: 70
   despawnPointBack: 30
   wayPoints: []
   spawner: {fileID: 0}
   shutDown: 0
+  collidedWithPlayer: 0
 --- !u!54 &19370971616879535
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -66,7 +65,7 @@ Rigidbody:
   serializedVersion: 5
   m_Mass: 1
   m_LinearDamping: 0
-  m_AngularDamping: 0.05
+  m_AngularDamping: 10
   m_CenterOfMass: {x: 0, y: 0, z: 0}
   m_InertiaTensor: {x: 1, y: 1, z: 1}
   m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
@@ -80,7 +79,7 @@ Rigidbody:
   m_ImplicitTensor: 1
   m_UseGravity: 0
   m_IsKinematic: 0
-  m_Interpolate: 0
+  m_Interpolate: 1
   m_Constraints: 84
   m_CollisionDetection: 0
 --- !u!195 &6997618081172939661
