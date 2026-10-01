@@ -5,6 +5,8 @@ using UnityEngine.UI;
 public class MainMenuScript : MonoBehaviour
 {
 
+    public Slider _musicSlider, _sfxSlider;
+
     public GameObject MainMenu;
     public GameObject Settings;
     public GameObject Credits;
@@ -24,11 +26,13 @@ public class MainMenuScript : MonoBehaviour
     public void OnClickMoveToCarSelection()
     {
         SceneManager.LoadScene("TEST MainScene");
+        AudioManager.audioManager.PlaySFX("Button");
     }
 
     // BUTTON
     public void OnClickQuitGame()
     {
+        AudioManager.audioManager.PlaySFX("Button");
 #if UNITY_EDITOR
         UnityEditor.EditorApplication.isPlaying = false;
 #endif
@@ -38,16 +42,34 @@ public class MainMenuScript : MonoBehaviour
     // BUTTON
     public void OnClickShowSettings()
     {
+        AudioManager.audioManager.PlaySFX("Button");
         Settings.SetActive(true);
         StartButton.interactable = false;
         SettingsButton.interactable = false;
         CreditsButton.interactable = false;
         QuitButton.interactable = false;
+
+        _musicSlider.value = AudioManager.audioManager.musicSource.volume;
+        _sfxSlider.value = AudioManager.audioManager.sfxSource.volume;
+    }
+
+    // Music Slider Value
+    public void MusicVolumeSlider()
+    {
+        AudioManager.audioManager.MusicVolume(_musicSlider.value);
+
+    }
+
+    // Sound Slider Value
+    public void SFXVolumeSlider()
+    {
+        AudioManager.audioManager.SFXVolume(_sfxSlider.value);
     }
 
     // BUTTON
     public void OnClickCloseSettingsMenu()
     {
+        AudioManager.audioManager.PlaySFX("Button");
         Settings.SetActive(false);
         StartButton.interactable = true;
         SettingsButton.interactable = true;
@@ -58,6 +80,7 @@ public class MainMenuScript : MonoBehaviour
     // BUTTON
     public void OnClickShowCredits()
     {
+        AudioManager.audioManager.PlaySFX("Button");
         Credits.SetActive(true);
         StartButton.interactable = false;
         SettingsButton.interactable = false;
@@ -68,6 +91,7 @@ public class MainMenuScript : MonoBehaviour
     // BUTTON
     public void OnClickCloseCreditsMenu()
     {
+        AudioManager.audioManager.PlaySFX("Button");
         Credits.SetActive(false);
         StartButton.interactable = true;
         SettingsButton.interactable = true;
