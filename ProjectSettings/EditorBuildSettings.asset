@@ -8,6 +8,12 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/TEST MainScene.unity
     guid: 99c9720ab356a0642a771bea13969a05
+  - enabled: 1
+    path: Assets/Mikael/Car selection menu.unity
+    guid: ba244f17b3502054881a5abf208275ce
+  - enabled: 1
+    path: "Assets/Mikael/Mikaelin_leikkikentt\xE4.unity"
+    guid: d4f00da711ac8ac48a72d03f8f71e333
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0

@@ -9,7 +9,7 @@ public class Player_movement : MonoBehaviour
 
 
 
-    public float health = 100F;
+    public float health = 100f;
     public float currenthealth;
     public float maxSpeed = 0f;
     public float acceleration = 0f;
@@ -181,7 +181,7 @@ public class Player_movement : MonoBehaviour
         maxSpeed = Stattit.instance.maxSpeed;
         acceleration = Stattit.instance.acceleration;
         brakeForce = Stattit.instance.brakeForce;
-        currenthealth = health;
+        currenthealth = Stattit.instance.health;
         currentNitrofuel = nitroFuelCapacity;
     }
     public float GetCurrentSpeed()

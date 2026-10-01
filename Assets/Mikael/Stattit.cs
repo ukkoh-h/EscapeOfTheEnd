@@ -5,9 +5,12 @@ using UnityEngine;
 public class Stattit : MonoBehaviour
 {
     public static Stattit instance;        
-    public float maxSpeed = 17f;
-    public float acceleration = 25f;
-    public float brakeForce = 45f;
+   
+
+    public float health;
+    public float maxSpeed;
+    public float acceleration;
+    public float brakeForce;
 
 
     public void Awake()
@@ -17,5 +20,13 @@ public class Stattit : MonoBehaviour
         else
             Destroy(gameObject);
     }
-
-}
+    public void LoadVehicleStats(VehicleData selectedVehicle)
+    {
+        health = selectedVehicle.health;
+        maxSpeed = selectedVehicle.maxSpeed;
+        acceleration = selectedVehicle.acceleration;
+        brakeForce = selectedVehicle.brakeForce;
+        
+        
+    }
+    }

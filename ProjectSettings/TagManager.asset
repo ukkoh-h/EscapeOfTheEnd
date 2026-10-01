@@ -12,6 +12,7 @@ TagManager:
   - Damagetest
   - NpcSpawner
   - movable
+  - Traps
   layers:
   - Default
   - TransparentFX

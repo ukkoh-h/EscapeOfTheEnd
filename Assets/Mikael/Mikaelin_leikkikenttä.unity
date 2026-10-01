@@ -127,6 +127,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1315894622230468132, guid: 288a333a49080e54a854525c2c62d8a2, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2298047441786672209, guid: 288a333a49080e54a854525c2c62d8a2, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3126933348951318077, guid: 288a333a49080e54a854525c2c62d8a2, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -175,9 +183,21 @@ PrefabInstance:
       propertyPath: armor
       value: 
       objectReference: {fileID: 2052633249}
+    - target: {fileID: 4777890376996566196, guid: 288a333a49080e54a854525c2c62d8a2, type: 3}
+      propertyPath: Spikes
+      value: 
+      objectReference: {fileID: 1552459464}
+    - target: {fileID: 4777890376996566196, guid: 288a333a49080e54a854525c2c62d8a2, type: 3}
+      propertyPath: BetterTyres
+      value: 
+      objectReference: {fileID: 555520400}
     - target: {fileID: 6663996924885381050, guid: 288a333a49080e54a854525c2c62d8a2, type: 3}
       propertyPath: m_CollisionDetection
       value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7336601319155552029, guid: 288a333a49080e54a854525c2c62d8a2, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8126649475151462862, guid: 288a333a49080e54a854525c2c62d8a2, type: 3}
       propertyPath: m_Name
@@ -204,7 +224,8 @@ PrefabInstance:
       value: 65
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 1142051026319244621, guid: 288a333a49080e54a854525c2c62d8a2, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 288a333a49080e54a854525c2c62d8a2, type: 3}
@@ -340,6 +361,11 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
+--- !u!1 &555520400 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1315894622230468132, guid: 288a333a49080e54a854525c2c62d8a2, type: 3}
+  m_PrefabInstance: {fileID: 234839517}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &832575517
 GameObject:
   m_ObjectHideFlags: 0
@@ -389,6 +415,11 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1552459464 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7336601319155552029, guid: 288a333a49080e54a854525c2c62d8a2, type: 3}
+  m_PrefabInstance: {fileID: 234839517}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1647944738
 GameObject:
   m_ObjectHideFlags: 0
