@@ -154,8 +154,9 @@ MonoBehaviour:
   npcPrefabs:
   - {fileID: 787968986740097351, guid: 7acd3ed77c2d8324b8ccda5dba71b38f, type: 3}
   - {fileID: 3700537360197721163, guid: 4ede8573160712149a9a152b53951bdf, type: 3}
+  - {fileID: 8838225437948520454, guid: f9a7aee670d78ec4595cddb3d3bfccec, type: 3}
   speedCheck: 20
-  npcSpeed: 21
+  npcSpeed: 12
   playerGetter: {fileID: 4609573205512621511}
 --- !u!1001 &5828131121935180207
 PrefabInstance:

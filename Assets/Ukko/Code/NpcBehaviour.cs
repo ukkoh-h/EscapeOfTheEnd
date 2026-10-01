@@ -10,12 +10,12 @@ using UnityEngine.AI;
 public class NpcBehaviour: MonoBehaviour
 {
     public float acceleration = 1f;
-	//public float steering = 40f;
+	public float steering = 40f;
     private float maxSpeed = 5f;
     public int despawnPointFront = 70;
     public int despawnPointBack = 30;
     private float currentSpeed = 5f;
-    //private float turn;
+    private float turn;
     private NavMeshAgent navAgent;
     private bool start = true;
     private int carRoute;
@@ -27,6 +27,7 @@ public class NpcBehaviour: MonoBehaviour
     private Transform player;
     public bool shutDown;
     public bool collidedWithPlayer;
+    private bool collisionSpeedBoost;
     private bool firstReact = true;
     private Rigidbody rb;
     private float roll;
@@ -58,14 +59,14 @@ public class NpcBehaviour: MonoBehaviour
             if(wayPoints[0].transform.position.z - transform.position.z < 1||wayPoints[0]==null)
             {
                 wayPoints.RemoveAt(0);
-                WaypointTrigger();
+                if(!shutDown)WaypointTrigger();
             }
             SteerTowardsTarget();
 
             if (shutDown)
             {
                 maxSpeed = 0;
-                navAgent.speed = maxSpeed;
+                if(collidedWithPlayer)navAgent.speed = 1;else navAgent.speed = maxSpeed;
                 //currentSpeed = Mathf.MoveTowards(currentSpeed, 0f, 1000f * Time.fixedDeltaTime);
             }
 
@@ -77,8 +78,8 @@ public class NpcBehaviour: MonoBehaviour
             {
                 currentSpeed = Mathf.MoveTowards(currentSpeed, maxSpeed, acceleration * Time.fixedDeltaTime);
             }
-            rb.linearVelocity = transform.forward * currentSpeed;
-            //navAgent.speed = currentSpeed/10;
+            rb.linearVelocity = transform.forward * currentSpeed/2;
+            navAgent.speed = currentSpeed*2;
             //transform.Translate(Vector3.forward * currentSpeed * Time.fixedDeltaTime);
             //rb.AddForce(Vector3.forward * currentSpeed * Time.fixedDeltaTime);
         }
@@ -86,9 +87,8 @@ public class NpcBehaviour: MonoBehaviour
     }
     private void OnCollisionEnter(Collision collision)
     {
-        Debug.Log("gothit");
+        if(collision.gameObject.CompareTag("Player")) collidedWithPlayer=true;
         shutDown = true;
-        WaypointTrigger();
     }
     public void WaypointTrigger() 
     {
@@ -101,20 +101,22 @@ public class NpcBehaviour: MonoBehaviour
         }
         else
         {
-            float turnDir= 10f * (Random.Range(0,1)*2-1);
-            target = new Vector3(transform.position.x + turnDir, transform.position.y, transform.position.z + 10);
+            float turnDir=0;
+            if (transform.position.z-player.position.z>=4.5)turnDir = (10f+Random.Range(0,20)) * (Random.Range(0,2)*2-1);
+            else if (transform.position.z-player.position.z>=3&&transform.position.x>player.position.x)turnDir =(10f+Random.Range(0,20))*-1;
+            else if (transform.position.z-player.position.z>=3&&transform.position.x<player.position.x)turnDir =10f+Random.Range(0,20);
+            else if (transform.position.x>player.position.x) turnDir =10f+Random.Range(0,20);
+            else if (transform.position.x<player.position.x) turnDir =(10f+Random.Range(0,20))*-1;
+            //Debug.Log(turnDir);
+            target = new Vector3(transform.position.x + turnDir, 0, transform.position.z + Random.Range(10,40));
+            Debug.Log(transform.position.z-player.position.z);
         }
-        //Debug.Log("Target"+target);
         //Debug.Log("Waypoint"+wayPoints[0].transform.position);
 	}
     private void SteerTowardsTarget ()
 	{
-        //float directionMultiplier = (currentSpeed < 0f) ? -1f : 1f;
-
         //if(target.x>transform.position.x) turn = steering; else turn -= steering;
-
         //Vector3 rotation = new Vector3(0, turn * directionMultiplier, 0);
-        //Quaternion deltaRotation = Quaternion.Euler(rotation * Time.fixedDeltaTime);
         //rb.MoveRotation(rb.rotation * deltaRotation);
 		/*Vector2 towardNextTrigger = target - transform.position;
 		float targetRot = Vector2.Angle (Vector2.right, towardNextTrigger);
@@ -123,9 +125,8 @@ public class NpcBehaviour: MonoBehaviour
 		}
 		float rot = Mathf.MoveTowardsAngle (transform.localEulerAngles.y, targetRot, steering * Time.deltaTime);
 		rb.MoveRotation(rb.rotation * Quaternion.Euler(new Vector3(0.0f, rot, 0.0f) * Time.fixedDeltaTime));*/
-        navAgent.SetDestination(wayPoints[0].transform.position);
+        navAgent.SetDestination(target);
         //Quaternion deltaRotation = Quaternion.Euler(rotation * Time.fixedDeltaTime);
-        //rb.MoveRotation(rb.rotation * deltaRotation);
 	}
     public void AddWaypoint(GameObject waypoint)
     {
@@ -145,7 +146,7 @@ public class NpcBehaviour: MonoBehaviour
     public void UpdateRoute(int numb)
     {
         carRoute = numb;
-        Debug.Log(numb + "route");
+        //Debug.Log(numb + "route");
     }
     public void StartUp(int route, int numb, float speed, List<GameObject> way, NpcSpawner spawn, Transform playerPos)
     {
@@ -163,8 +164,12 @@ public class NpcBehaviour: MonoBehaviour
     }
     public void collisionBehind(float speed)
     {
-        if(!collidedWithPlayer)currentSpeed += speed*5;
-        collidedWithPlayer=true;
+        if(!collisionSpeedBoost)
+        {
+            if(speed>currentSpeed*2)currentSpeed += speed/2;else currentSpeed +=1;
+            WaypointTrigger();
+        }
+        collisionSpeedBoost=true;
     }
     private IEnumerator RollSequence()
     {
