@@ -29,7 +29,7 @@ public class TheDoom : MonoBehaviour
     }
 
     // When The Doom Collides with player = Game Over!
-    private void OnCollisionEnter(Collision collision)
+    private void OnTriggerEnter(Collider collision)
     {
         if (collision.gameObject.name == "Player")
         {
