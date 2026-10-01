@@ -109,7 +109,7 @@ public class NpcBehaviour: MonoBehaviour
             else if (transform.position.x<player.position.x) turnDir =(10f+Random.Range(0,20))*-1;
             //Debug.Log(turnDir);
             target = new Vector3(transform.position.x + turnDir, 0, transform.position.z + Random.Range(10,40));
-            Debug.Log(transform.position.z-player.position.z);
+            //Debug.Log(transform.position.z-player.position.z);
         }
         //Debug.Log("Waypoint"+wayPoints[0].transform.position);
 	}
@@ -181,5 +181,18 @@ public class NpcBehaviour: MonoBehaviour
             //Debug.Log("rolled 10");
             RouteSwitch();
         }
+    }
+    private IEnumerator SlowDownSequence()
+    {
+        yield return new WaitForSeconds(1f);
+    }
+    public void EnteredOffroad(bool offroad)
+    {
+        Debug.Log("Geting Slowed");
+        while (offroad)
+        {
+            if (currentSpeed>maxSpeed/5)currentSpeed /= 2;
+            StartCoroutine(SlowDownSequence());
         }
+    }
 }
