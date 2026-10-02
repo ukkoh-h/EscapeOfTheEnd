@@ -25,7 +25,7 @@ public class MainMenuScript : MonoBehaviour
     // BUTTON
     public void OnClickMoveToCarSelection()
     {
-        SceneManager.LoadScene("TEST MainScene");
+        SceneManager.LoadScene("Car selection menu");
         AudioManager.audioManager.PlaySFX("Button");
     }
 
