@@ -4,6 +4,8 @@ using UnityEngine;
 public class VehicleData : ScriptableObject
 {
   public GameObject vehiclePrefab;
+    public Vector3 modelRotationOffset;
+
     public string vehicleName;
     public float health;
     public float maxSpeed;

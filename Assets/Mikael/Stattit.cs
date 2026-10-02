@@ -11,7 +11,7 @@ public class Stattit : MonoBehaviour
     public float acceleration;
     public float brakeForce;
 
-
+    public Vector3 activeModelRotationOffset;
     public void Awake()
     {
         if (instance == null)
@@ -34,5 +34,6 @@ public class Stattit : MonoBehaviour
         acceleration = selectedVehicle.acceleration;
         brakeForce = selectedVehicle.brakeForce;
         activeModelPrefab = selectedVehicle.vehiclePrefab;
+        activeModelRotationOffset = selectedVehicle.modelRotationOffset;
     }
 }
