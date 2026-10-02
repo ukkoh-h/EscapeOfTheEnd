@@ -194,7 +194,7 @@ public class Player_movement : MonoBehaviour
             Transform spawnParent = modelSpawnPoint != null ? modelSpawnPoint : transform;
             spawnedModel = Instantiate(Stattit.instance.activeModelPrefab, spawnParent);
             spawnedModel.transform.localPosition = Vector3.zero;
-            spawnedModel.transform.localRotation = Quaternion.identity;
+            spawnedModel.transform.localRotation = Quaternion.Euler(0f, -90f, 0f);
         }
     }
     public float GetCurrentSpeed()
