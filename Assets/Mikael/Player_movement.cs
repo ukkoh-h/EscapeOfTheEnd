@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class Player_movement : MonoBehaviour
@@ -16,6 +17,7 @@ public class Player_movement : MonoBehaviour
     public float deceleration = 10f;
     public float brakeForce = 45f;
     public float rotationSpeed = 60f;
+    public float slowDownRate = 2;
 
     private float currentSpeed = 0f;
 
@@ -27,6 +29,7 @@ public class Player_movement : MonoBehaviour
     private float currentNitrofuel;
     private bool isBoosting = false;
     private bool StatsSet;
+    private bool offRoad;
     private GameObject spawnedModel;
 
 
@@ -197,5 +200,19 @@ public class Player_movement : MonoBehaviour
     public float GetCurrentSpeed()
     {
         return currentSpeed;
+    }
+    private IEnumerator SlowDownSequence()
+    {
+        Debug.Log("Geting Slowed");
+        while (offRoad)
+        {
+            if (currentSpeed>maxSpeed/5)currentSpeed /= slowDownRate;
+            yield return new WaitForSeconds(1f);
+        }
+    }
+    public void EnteredExitedOffroad(bool offroad)
+    {
+        offRoad=offroad;
+        if(offroad)StartCoroutine(SlowDownSequence());
     }
 }

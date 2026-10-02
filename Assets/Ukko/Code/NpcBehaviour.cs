@@ -29,6 +29,7 @@ public class NpcBehaviour: MonoBehaviour
     public bool collidedWithPlayer;
     private bool collisionSpeedBoost;
     private bool firstReact = true;
+    private bool offRoad;
     private Rigidbody rb;
     private float roll;
 
@@ -184,15 +185,16 @@ public class NpcBehaviour: MonoBehaviour
     }
     private IEnumerator SlowDownSequence()
     {
-        yield return new WaitForSeconds(1f);
-    }
-    public void EnteredOffroad(bool offroad)
-    {
         Debug.Log("Geting Slowed");
-        while (offroad)
+        while (offRoad)
         {
             if (currentSpeed>maxSpeed/5)currentSpeed /= 2;
-            StartCoroutine(SlowDownSequence());
+            yield return new WaitForSeconds(1f);
         }
+    }
+    public void EnteredExitedOffroad(bool offroad)
+    {
+        offRoad=offroad;
+        if(offroad)StartCoroutine(SlowDownSequence());
     }
 }
