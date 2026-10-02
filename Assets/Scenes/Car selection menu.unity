@@ -326,7 +326,7 @@ MonoBehaviour:
   button1: {fileID: 704687401}
   button2: {fileID: 844015655}
   button3: {fileID: 1608281231}
-  gameplaySceneName: "Mikaelin_leikkikentt\xE4"
+  gameplaySceneName: TEST MainScene
 --- !u!4 &141969416
 Transform:
   m_ObjectHideFlags: 0
@@ -371,10 +371,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e84e44b8ec14cf84db8f5e58e3669672, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Stattit
+  activeModelPrefab: {fileID: 0}
   health: 0
   maxSpeed: 0
   acceleration: 0
   brakeForce: 0
+  activeModelRotationOffset: {x: 0, y: 0, z: 0}
 --- !u!4 &242653569
 Transform:
   m_ObjectHideFlags: 0
