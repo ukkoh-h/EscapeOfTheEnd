@@ -10,7 +10,7 @@ public class Player_movement : MonoBehaviour
 
 
 
-    public float health = 100f;
+    public float health;
     public float currenthealth;
     public float maxSpeed = 0f;
     public float acceleration = 0f;
@@ -75,7 +75,7 @@ public class Player_movement : MonoBehaviour
     public void TakeDamage(float damageAmount) 
     {
         currenthealth -= damageAmount;
-        currenthealth = Mathf.Clamp(currenthealth, 0f, health);
+        currenthealth = Mathf.Clamp(currenthealth, 0f, Stattit.instance.health);
     }
     void FixedUpdate()
     {
