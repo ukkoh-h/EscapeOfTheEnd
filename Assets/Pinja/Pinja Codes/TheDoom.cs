@@ -31,7 +31,8 @@ public class TheDoom : MonoBehaviour
     // When The Doom Collides with player = Game Over!
     private void OnTriggerEnter(Collider collision)
     {
-        if (collision.gameObject.name == "Player")
+        //Doom checkaa nyt tagin sen sijaan, että tarkistaa nimens
+        if (collision.gameObject.CompareTag("Player"))
         {
             
             PinjaLogicScript.LogicScript.GameOver();

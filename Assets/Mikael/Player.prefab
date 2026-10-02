@@ -122,7 +122,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6526094097682373041, guid: 4befaf588c303844797426e9f553effc, type: 3}
       propertyPath: m_Name
-      value: hilux 1 Variant
+      value: Player
+      objectReference: {fileID: 0}
+    - target: {fileID: 6526094097682373041, guid: 4befaf588c303844797426e9f553effc, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7326000070630627438, guid: 4befaf588c303844797426e9f553effc, type: 3}
       propertyPath: m_LocalRotation.w
@@ -314,15 +318,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   rb: {fileID: 3776101387511297821}
-  player: {fileID: 982429114568309789}
+  modelSpawnPoint: {fileID: 0}
+  armor: {fileID: 0}
+  aura: {fileID: 0}
+  health: 100
+  currenthealth: 0
   maxSpeed: 17
-  maxReverseSpeed: 8
   acceleration: 25
   deceleration: 10
   brakeForce: 45
   rotationSpeed: 120
---- !u!4 &982429114568309789 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 5898176942188905227, guid: 4befaf588c303844797426e9f553effc, type: 3}
-  m_PrefabInstance: {fileID: 6663289773270613782}
-  m_PrefabAsset: {fileID: 0}
+  slowDownRate: 2

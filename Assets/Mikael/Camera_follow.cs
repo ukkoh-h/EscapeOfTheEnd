@@ -7,6 +7,6 @@ public class CameraScript : MonoBehaviour
 
     void Update()
     {
-        transform.position = new Vector3(transform.position.x, 30, target.position.z - 3);
+        transform.position = new Vector3(transform.position.x, 35, target.position.z-6);
     }
 }
