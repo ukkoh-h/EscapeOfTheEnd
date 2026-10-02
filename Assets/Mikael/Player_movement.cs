@@ -42,7 +42,7 @@ public class Player_movement : MonoBehaviour
             StatsSet = true;
         }
     }
-    private void OnCollisionEnter(Collision collision)
+    public void OnCollisionEnter(Collision collision)
     {   
         if(collision.gameObject.CompareTag("movable"))
         {
