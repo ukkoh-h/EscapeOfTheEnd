@@ -413,6 +413,7 @@ MonoBehaviour:
   maxSpeed: 17
   acceleration: 25
   brakeForce: 45
+  activeModelRotationOffset: {x: 0, y: 0, z: 0}
 --- !u!1 &1315894622230468132
 GameObject:
   m_ObjectHideFlags: 0
@@ -957,7 +958,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &4303937738470620582
 Transform:
   m_ObjectHideFlags: 0
@@ -2091,7 +2092,6 @@ GameObject:
   - component: {fileID: 7331411329761584314}
   - component: {fileID: 8777717222321401043}
   - component: {fileID: 1306784062096780478}
-  - component: {fileID: 933424992800905822}
   - component: {fileID: 6663996924885381050}
   - component: {fileID: 4777890376996566196}
   - component: {fileID: 985314338274557674}
@@ -2178,27 +2178,6 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!65 &933424992800905822
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7995498397983768064}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 3.2}
-  m_Center: {x: 0, y: -0.28, z: 0}
 --- !u!54 &6663996924885381050
 Rigidbody:
   m_ObjectHideFlags: 0
