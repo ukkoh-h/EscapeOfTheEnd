@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Auto2Stats
   m_EditorClassIdentifier: Assembly-CSharp::VehicleData
   vehiclePrefab: {fileID: 500092208475804643, guid: 2c0723a0e95c98946b7206f4ab22418e, type: 3}
+  modelRotationOffset: {x: 0, y: 90, z: 0}
   vehicleName: Auto2
   health: 120
   maxSpeed: 14
