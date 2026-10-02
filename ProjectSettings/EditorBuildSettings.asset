@@ -9,7 +9,7 @@ EditorBuildSettings:
     path: Assets/Scenes/TEST MainScene.unity
     guid: 99c9720ab356a0642a771bea13969a05
   - enabled: 1
-    path: Assets/Mikael/Car selection menu.unity
+    path: Assets/Scenes/Car selection menu.unity
     guid: ba244f17b3502054881a5abf208275ce
   - enabled: 1
     path: "Assets/Mikael/Mikaelin_leikkikentt\xE4.unity"
