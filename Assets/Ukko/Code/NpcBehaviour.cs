@@ -188,8 +188,8 @@ public class NpcBehaviour: MonoBehaviour
         Debug.Log("Geting Slowed");
         while (offRoad)
         {
-            if (currentSpeed>maxSpeed/5)currentSpeed /= 2;
-            yield return new WaitForSeconds(1f);
+            if (currentSpeed>maxSpeed/5)currentSpeed /= 1.5f;
+            yield return new WaitForSeconds(0.1f);
         }
     }
     public void EnteredExitedOffroad(bool offroad)
