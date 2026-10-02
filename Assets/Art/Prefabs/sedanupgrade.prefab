@@ -287,7 +287,40 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 78b7af88f97471442844ad1808562ae4, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2426429386726325609}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 78b7af88f97471442844ad1808562ae4, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: -6756747780323017262}
   m_SourcePrefab: {fileID: 100100000, guid: 78b7af88f97471442844ad1808562ae4, type: 3}
+--- !u!1 &433873415799487403 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4087035919423802538, guid: 78b7af88f97471442844ad1808562ae4, type: 3}
+  m_PrefabInstance: {fileID: 4520906015212975873}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &909393427026355112 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: -5610450969431567191, guid: 78b7af88f97471442844ad1808562ae4, type: 3}
+  m_PrefabInstance: {fileID: 4520906015212975873}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1024166845475236104 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: -5725220539455594999, guid: 78b7af88f97471442844ad1808562ae4, type: 3}
+  m_PrefabInstance: {fileID: 4520906015212975873}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &2032124865024446487 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: -6733177361254619370, guid: 78b7af88f97471442844ad1808562ae4, type: 3}
+  m_PrefabInstance: {fileID: 4520906015212975873}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &3035371729081389117 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: -7736424878280349892, guid: 78b7af88f97471442844ad1808562ae4, type: 3}
+  m_PrefabInstance: {fileID: 4520906015212975873}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &3550757243968637115 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: -8071665527059677254, guid: 78b7af88f97471442844ad1808562ae4, type: 3}
+  m_PrefabInstance: {fileID: 4520906015212975873}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &3637806515798084176 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 78b7af88f97471442844ad1808562ae4, type: 3}
@@ -314,3 +347,86 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 3.5, y: 1, z: 1.21}
   m_Center: {x: 0.1, y: -0.17, z: 0}
+--- !u!114 &-6756747780323017262
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3637806515798084176}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ee7a6c8e76601046b4bbf31ffc13f3a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerUpgradeVisual
+  spikes:
+  - {fileID: 9131101180970174633}
+  - {fileID: 3035371729081389117}
+  - {fileID: 909393427026355112}
+  - {fileID: 1024166845475236104}
+  offRoadWheels:
+  - {fileID: 5852982023580689221}
+  - {fileID: 7452902391968320761}
+  - {fileID: 8385578029178688909}
+  - {fileID: 3550757243968637115}
+  roadAirlessWheels:
+  - {fileID: 5231548633978918450}
+  - {fileID: 2032124865024446487}
+  - {fileID: 5044686374854971415}
+  - {fileID: 3823220502109098875}
+  armor:
+  - {fileID: 6005548511822431400}
+  - {fileID: 7543764230877513727}
+  - {fileID: 6257320514321314238}
+  - {fileID: 0}
+  aura: {fileID: 433873415799487403}
+--- !u!1 &3823220502109098875 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: -8380157826906577798, guid: 78b7af88f97471442844ad1808562ae4, type: 3}
+  m_PrefabInstance: {fileID: 4520906015212975873}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &5044686374854971415 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8700725330082129686, guid: 78b7af88f97471442844ad1808562ae4, type: 3}
+  m_PrefabInstance: {fileID: 4520906015212975873}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &5231548633978918450 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8513859187771203891, guid: 78b7af88f97471442844ad1808562ae4, type: 3}
+  m_PrefabInstance: {fileID: 4520906015212975873}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &5852982023580689221 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8035692988438156356, guid: 78b7af88f97471442844ad1808562ae4, type: 3}
+  m_PrefabInstance: {fileID: 4520906015212975873}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &6005548511822431400 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: -1303085531697024087, guid: 78b7af88f97471442844ad1808562ae4, type: 3}
+  m_PrefabInstance: {fileID: 4520906015212975873}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &6257320514321314238 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7524120571346470591, guid: 78b7af88f97471442844ad1808562ae4, type: 3}
+  m_PrefabInstance: {fileID: 4520906015212975873}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &7452902391968320761 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: -2750719516716794888, guid: 78b7af88f97471442844ad1808562ae4, type: 3}
+  m_PrefabInstance: {fileID: 4520906015212975873}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &7543764230877513727 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: -3022573372888141570, guid: 78b7af88f97471442844ad1808562ae4, type: 3}
+  m_PrefabInstance: {fileID: 4520906015212975873}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &8385578029178688909 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5396142315657372300, guid: 78b7af88f97471442844ad1808562ae4, type: 3}
+  m_PrefabInstance: {fileID: 4520906015212975873}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &9131101180970174633 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4613177180880551848, guid: 78b7af88f97471442844ad1808562ae4, type: 3}
+  m_PrefabInstance: {fileID: 4520906015212975873}
+  m_PrefabAsset: {fileID: 0}

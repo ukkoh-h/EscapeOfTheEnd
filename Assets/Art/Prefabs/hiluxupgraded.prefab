@@ -832,6 +832,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4303937738470620582}
   - component: {fileID: 3084053421296205837}
+  - component: {fileID: 1289060087151041659}
   m_Layer: 0
   m_Name: hiluxupgraded
   m_TagString: Untagged
@@ -895,6 +896,40 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 3.1, y: 1, z: 1.1}
   m_Center: {x: 0, y: 0.48, z: 0}
+--- !u!114 &1289060087151041659
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3526732188714280732}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ee7a6c8e76601046b4bbf31ffc13f3a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerUpgradeVisual
+  spikes:
+  - {fileID: 8950163020154119653}
+  - {fileID: 7769488613511830663}
+  - {fileID: 4361500176332001409}
+  - {fileID: 826782371312037319}
+  offRoadWheels:
+  - {fileID: 2298047441786672209}
+  - {fileID: 898301525465828741}
+  - {fileID: 2962874109702328018}
+  - {fileID: 1792898647274346379}
+  roadAirlessWheels:
+  - {fileID: 5338837305442532222}
+  - {fileID: 2215457869509852507}
+  - {fileID: 4940236011054890331}
+  - {fileID: 4000220353468775991}
+  armor:
+  - {fileID: 5898188773144029668}
+  - {fileID: 3720820173678484456}
+  - {fileID: 7722424729562272262}
+  - {fileID: 6634536347473390616}
+  - {fileID: 2252583550282278349}
+  aura: {fileID: 326511451265668839}
 --- !u!1 &3720820173678484456
 GameObject:
   m_ObjectHideFlags: 0
