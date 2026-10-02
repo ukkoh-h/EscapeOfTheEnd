@@ -3,7 +3,7 @@ using UnityEngine;
 public class Player_movement : MonoBehaviour
 {
     public Rigidbody rb;
-    public Transform player;
+    public Transform modelSpawnPoint;
     public GameObject armor;
     public GameObject aura;
 
@@ -27,7 +27,8 @@ public class Player_movement : MonoBehaviour
     private float currentNitrofuel;
     private bool isBoosting = false;
     private bool StatsSet;
-    
+    private GameObject spawnedModel;
+
 
 
     private void Start()
@@ -183,6 +184,15 @@ public class Player_movement : MonoBehaviour
         brakeForce = Stattit.instance.brakeForce;
         currenthealth = Stattit.instance.health;
         currentNitrofuel = nitroFuelCapacity;
+        
+        if (Stattit.instance.activeModelPrefab != null) 
+        {
+            if (spawnedModel != null) Destroy(spawnedModel);
+            Transform spawnParent = modelSpawnPoint != null ? modelSpawnPoint : transform;
+            spawnedModel = Instantiate(Stattit.instance.activeModelPrefab, spawnParent);
+            spawnedModel.transform.localPosition = Vector3.zero;
+            spawnedModel.transform.localRotation = Quaternion.identity;
+        }
     }
     public float GetCurrentSpeed()
     {

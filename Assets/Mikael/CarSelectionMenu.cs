@@ -42,10 +42,10 @@ public class CarSelectionMenu : MonoBehaviour
     {
         if (Stattit.instance != null)
         {
-            // Syötetään valitun auton statsit Singletoniin
+
             Stattit.instance.LoadVehicleStats(selectedVehicle);
 
-            // Ladataan itse pelikenttä
+            
             SceneManager.LoadScene(gameplaySceneName);
         }
     }

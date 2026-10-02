@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dce7f5781ceb3304eb2a727faac06ca2, type: 3}
   m_Name: SedanStats
   m_EditorClassIdentifier: Assembly-CSharp::VehicleData
+  vehiclePrefab: {fileID: 3637806515798084176, guid: 64d53094abf68ac4aa9abe5a63dd0c94, type: 3}
   vehicleName: Sedan
   health: 80
   maxSpeed: 25

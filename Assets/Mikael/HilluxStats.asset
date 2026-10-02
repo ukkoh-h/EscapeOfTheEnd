@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dce7f5781ceb3304eb2a727faac06ca2, type: 3}
   m_Name: HilluxStats
   m_EditorClassIdentifier: Assembly-CSharp::VehicleData
+  vehiclePrefab: {fileID: 3526732188714280732, guid: d1141d0d7de8e0f48b2b98164aef8f97, type: 3}
   vehicleName: Hillux
   health: 100
   maxSpeed: 17
