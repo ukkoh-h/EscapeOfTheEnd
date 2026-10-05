@@ -1331,8 +1331,8 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1414665076}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 1, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 20, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -2664,7 +2664,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1327468457
 RectTransform:
   m_ObjectHideFlags: 0
@@ -2723,8 +2723,8 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 186146379}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 1, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 20, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -3063,6 +3063,12 @@ MonoBehaviour:
   SettingsButton: {fileID: 25319268}
   CreditsButton: {fileID: 395410901}
   QuitButton: {fileID: 866363613}
+  musicButton: {fileID: 1921149768}
+  sfxButton: {fileID: 1646060345}
+  musicSprite: {fileID: 21300000, guid: 2f3e44a16bc84a64e923b26bc2209630, type: 3}
+  musicMuteSprite: {fileID: 21300000, guid: 6ee606fc4e6db3249bb17ac81c962840, type: 3}
+  sfxSprite: {fileID: 21300000, guid: 1a6396f3d519e014ea729884cd3ff0fd, type: 3}
+  sfxMuteSprite: {fileID: 21300000, guid: 735946dc1cd06444f8c445282f40031c, type: 3}
 --- !u!1 &1646060343
 GameObject:
   m_ObjectHideFlags: 0
@@ -3144,7 +3150,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1646060346}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1470673047}
+        m_TargetAssemblyTypeName: MainMenuScript, Assembly-CSharp
+        m_MethodName: ToggleSFX
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1646060346
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3476,7 +3494,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1921149769}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1470673047}
+        m_TargetAssemblyTypeName: MainMenuScript, Assembly-CSharp
+        m_MethodName: ToggleMusic
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1921149769
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3548,7 +3578,7 @@ RectTransform:
   m_Father: {fileID: 223335659}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
+  m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 10, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -3656,7 +3686,7 @@ RectTransform:
   m_Father: {fileID: 44406740}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
+  m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 10, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}

@@ -33,12 +33,10 @@ public class GasStationMenuScript : MonoBehaviour
                 UIManager.airTyres2Button.interactable = true;
                 UIManager.normalTyres2Button.interactable = true;
             }
-
-            
-
         }
         
     }
+
 
     
 

@@ -48,7 +48,19 @@ public class UIManager : MonoBehaviour
     public Button offRoadTyres1Button;
     public Button offRoadTyres2Button;
 
+    // Settings Menu
+    public Slider _musicSlider, _sfxSlider;
+    public GameObject settingsMenu;
+    public Button musicButton;
+    public Button sfxButton;
+    public Sprite musicSprite;
+    public Sprite musicMuteSprite;
+    public Sprite sfxSprite;
+    public Sprite sfxMuteSprite;
 
+    // Price
+    public Text SpeedPriceText;
+    public Text AccelarationPriceText;
 
 
     void Start()
@@ -69,7 +81,7 @@ public class UIManager : MonoBehaviour
         MaxSpeed.text = "Max Speed: " + player.maxSpeed.ToString(format: "F0");
         Accelaration.text = "Accelaration: " + player.acceleration.ToString(format: "F1");
         DistanceDrivenText.text = "Distance driven: " + PinjaLogicScript.LogicScript.distanceDriven.ToString(format: "F0");
-        doomDistance.text = "Time Untill Doom: " + PinjaLogicScript.LogicScript.distance.ToString(format: "F0");
+        doomDistance.text = "Time Left: " + PinjaLogicScript.LogicScript.TimeD.ToString(format: "F0");
         _DoomDistanceSlider.value = PinjaLogicScript.LogicScript.distance;
     }
 
@@ -114,12 +126,14 @@ public class UIManager : MonoBehaviour
     public void OnClickBuySpeedUpgrade()
     {
         Upgrades.SpeedUp();
+       // SpeedPriceText.text = 
     }
 
     // BUTTON
     public void OnClickBuyAccelarationUpgrade()
     {
         Upgrades.AccelerationUp();
+       // AccelarationPriceText.text =
     }
 
     // BUTTON

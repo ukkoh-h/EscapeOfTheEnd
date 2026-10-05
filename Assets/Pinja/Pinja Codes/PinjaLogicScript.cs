@@ -11,18 +11,22 @@ public class PinjaLogicScript : MonoBehaviour
     public float CurrentScore;
     public float HighScore;
 
+    public float PriceToPay;
+
     //Distance
     public float distanceDriven;
-    public GameObject TheDoom;
+    public GameObject theDoom;
     public GameObject player;
     public GameObject PlayerStartingPosition;
     public float distance;
 
     // Timer
     public float TimeT;
+    public float TimeD;
 
-    //Connect to UI Manager
+    //Connects
     public UIManager UIManager;
+    public TheDoom DoomScript;
 
     private void Awake()
     {
@@ -42,35 +46,46 @@ public class PinjaLogicScript : MonoBehaviour
     {
         UIManager = GameObject.FindGameObjectWithTag("UIManager").GetComponent<UIManager>();
         player = GameObject.FindGameObjectWithTag("Player");
-        TheDoom = GameObject.FindGameObjectWithTag("TheDoom");
+        theDoom = GameObject.FindGameObjectWithTag("TheDoom");
+        DoomScript = GameObject.FindGameObjectWithTag("TheDoom").GetComponent<TheDoom>();
         PlayerStartingPosition = GameObject.FindGameObjectWithTag("PlayerStartingPosition");
     }
 
     
     void Update()
     {
+
+        CheckIfExists();
+        CalculateDoomDistance();
+        CalculateTimeUntilDoom();
+        Timer();
+        PlayerDistanceDriven();
+        ScoreCalculator();
+
+    }
+
+    void CheckIfExists()
+    {
         if (!UIManager)
         {
             UIManager = GameObject.FindGameObjectWithTag("UIManager").GetComponent<UIManager>();
+        }
+        if (!DoomScript)
+        {
+            DoomScript = GameObject.FindGameObjectWithTag("TheDoom").GetComponent<TheDoom>();
         }
         if (!player)
         {
             player = GameObject.FindGameObjectWithTag("Player");
         }
-        if (!TheDoom)
+        if (!theDoom)
         {
-            TheDoom = GameObject.FindGameObjectWithTag("TheDoom");
+            theDoom = GameObject.FindGameObjectWithTag("TheDoom");
         }
         if (!PlayerStartingPosition)
         {
             PlayerStartingPosition = GameObject.FindGameObjectWithTag("PlayerStartingPosition");
         }
-
-        CalculateDoomDistance();
-        Timer();
-        PlayerDistanceDriven();
-        ScoreCalculator();
-
     }
 
     public void RestartGame()
@@ -127,11 +142,23 @@ public class PinjaLogicScript : MonoBehaviour
     {
         if (PauseManager.GameIsPaused == false)
         {
-            distance = TheDoom.transform.position.z - player.transform.position.z;
+            distance = theDoom.transform.position.z - player.transform.position.z;
             distance = Mathf.Abs(distance + 4.25f);
         }
         
     }
 
+    // calculates time till doom reatches player
+    public void CalculateTimeUntilDoom()
+    {
+        if (PauseManager.GameIsPaused == false)
+        {
+            TimeD = distance / DoomScript.baseSpeed + DoomScript.accelaration;
+        }
+    }
 
+    public void MoveDoomByBuying()
+    {
+
+    }
 }

@@ -16,6 +16,13 @@ public class MainMenuScript : MonoBehaviour
     public Button CreditsButton;
     public Button QuitButton;
 
+    public Button musicButton;
+    public Button sfxButton;
+    public Sprite musicSprite;
+    public Sprite musicMuteSprite;
+    public Sprite sfxSprite;
+    public Sprite sfxMuteSprite;
+
 
     void Start()
     {
@@ -51,6 +58,24 @@ public class MainMenuScript : MonoBehaviour
 
         _musicSlider.value = AudioManager.audioManager.musicSource.volume;
         _sfxSlider.value = AudioManager.audioManager.sfxSource.volume;
+
+        if (AudioManager.audioManager.musicSource.mute)
+        {
+            musicButton.image.sprite = musicMuteSprite;
+        }
+        else
+        {
+            musicButton.image.sprite = musicSprite;
+        }
+
+        if (AudioManager.audioManager.sfxSource.mute)
+        {
+            sfxButton.image.sprite = sfxMuteSprite;
+        }
+        else
+        {
+            sfxButton.image.sprite = sfxSprite;
+        }
     }
 
     // Music Slider Value
@@ -64,6 +89,34 @@ public class MainMenuScript : MonoBehaviour
     public void SFXVolumeSlider()
     {
         AudioManager.audioManager.SFXVolume(_sfxSlider.value);
+    }
+
+    public void ToggleMusic()
+    {
+        AudioManager.audioManager.ToggleMusic();
+
+        if (AudioManager.audioManager.musicSource.mute)
+        {
+            musicButton.image.sprite = musicMuteSprite;
+        }
+        else
+        {
+            musicButton.image.sprite = musicSprite;
+        }
+    }
+
+    public void ToggleSFX()
+    {
+        AudioManager.audioManager.ToggleSFX();
+
+        if (AudioManager.audioManager.sfxSource.mute)
+        {
+            sfxButton.image.sprite = sfxMuteSprite;
+        }
+        else
+        {
+            sfxButton.image.sprite = sfxSprite;
+        }
     }
 
     // BUTTON
