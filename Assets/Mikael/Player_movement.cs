@@ -61,15 +61,15 @@ public class Player_movement : MonoBehaviour
 
         if (collision.gameObject.CompareTag("Damagetest"))
         {
-            //currentSpeed= 0;
+            /*currentSpeed= 0;
             if (armor != null && armor.activeSelf)
             {
                 TakeDamage(5);
             }
             else
-            {
+            {*/
                 TakeDamage(10);
-            }
+            /*}*/
         }
     }
     public void TakeDamage(float damageAmount) 
@@ -186,6 +186,7 @@ public class Player_movement : MonoBehaviour
         acceleration = Stattit.instance.acceleration;
         brakeForce = Stattit.instance.brakeForce;
         health = Stattit.instance.health;
+        currenthealth = health;
         currentNitrofuel = nitroFuelCapacity;
         
         if (Stattit.instance.activeModelPrefab != null) 
