@@ -216,4 +216,8 @@ public class Player_movement : MonoBehaviour
         offRoad=offroad;
         if(offroad)StartCoroutine(SlowDownSequence());
     }
+    public void AddSpikes()
+    {
+        spawnedModel.GetComponent<PlayerUpgradeVisual>().AddSpikes();
+    }
 }
