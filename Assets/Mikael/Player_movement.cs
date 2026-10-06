@@ -89,6 +89,7 @@ public class Player_movement : MonoBehaviour
         bool isMovingForward = currentSpeed > 0.05f;
         bool isMovingBackward = currentSpeed < -0.05f;
 
+        
         float healthPercent = currenthealth / health;
         float minAllowedspeed = maxSpeed/2;
         float healthAffectedMaxSpeed = Mathf.Lerp(minAllowedspeed, maxSpeed, healthPercent);
@@ -226,7 +227,11 @@ public class Player_movement : MonoBehaviour
         spawnedModel.GetComponent<PlayerUpgradeVisual>().AddArmor();
 
         float armorHealthIncrease = 50f;
-        Stattit.instance.health += armorHealthIncrease;
+        health += armorHealthIncrease;
         currenthealth += armorHealthIncrease;
+    }
+    public void AddAura()
+    {
+        spawnedModel.GetComponent<PlayerUpgradeVisual>().AddAura();
     }
 }
