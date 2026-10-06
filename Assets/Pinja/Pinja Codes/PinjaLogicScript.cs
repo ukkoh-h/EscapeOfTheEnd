@@ -61,6 +61,7 @@ public class PinjaLogicScript : MonoBehaviour
         Timer();
         PlayerDistanceDriven();
         ScoreCalculator();
+        Debug.Log(PauseManager.GameIsPaused);
 
     }
 

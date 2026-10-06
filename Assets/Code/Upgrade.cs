@@ -32,6 +32,7 @@ public class Upgrade : MonoBehaviour
     public void ArmorUpgrade()
     {
         //Armor.SetActive(true);
+        player.AddArmor();
     }
 
     public void NormalTyresUpgrade()
