@@ -49,14 +49,14 @@ public class Player_movement : MonoBehaviour
             
             collision.gameObject.GetComponent<NpcBehaviour>().collisionBehind(currentSpeed);
             currentSpeed *= 0.5f;
-            /*if(aura != null && aura.activeSelf)
+            if (aura != null && aura.activeSelf)
             {
                 currentSpeed *= 0.5f;
             }
             else
             {
                 currentSpeed *= 0.2f;
-            }*/
+            }
         }
 
         if (collision.gameObject.CompareTag("Damagetest"))
