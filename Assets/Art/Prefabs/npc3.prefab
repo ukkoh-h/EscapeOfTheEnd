@@ -53,6 +53,7 @@ MonoBehaviour:
   despawnPointFront: 70
   despawnPointBack: 30
   wayPoints: []
+  carBody: {fileID: 9104636925927462924}
   spawner: {fileID: 0}
   shutDown: 0
   collidedWithPlayer: 0
@@ -414,5 +415,10 @@ PrefabInstance:
 --- !u!4 &8240727477613284739 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 78b7af88f97471442844ad1808562ae4, type: 3}
+  m_PrefabInstance: {fileID: 8491053895186754152}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &9104636925927462924 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: -8391222552659086748, guid: 78b7af88f97471442844ad1808562ae4, type: 3}
   m_PrefabInstance: {fileID: 8491053895186754152}
   m_PrefabAsset: {fileID: 0}

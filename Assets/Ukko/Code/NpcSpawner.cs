@@ -17,6 +17,7 @@ public class NpcSpawner : MonoBehaviour
         public List<GameObject> npcOnRoute5;
         public List<GameObject> npcOnRoute6;
         public GameObject[] npcPrefabs;
+        public Material[] carColors;
         public float speedCheck = 20f;
         public int npcSpeed;
         private GameObject player;
@@ -190,6 +191,7 @@ public class NpcSpawner : MonoBehaviour
                 if(highSpeed)frontBack=60f;
                 if(speed==npcSpeed-3)frontBack=60f;
                 GameObject npc = Instantiate(npcPrefabs[Random.Range(0,npcPrefabs.Length)], new Vector3(spawnPose, 0, player.transform.position.z+frontBack), Quaternion.identity);
+                npc.GetComponent<NpcBehaviour>().SetColor(carColors[Random.Range(0,carColors.Length)]);
                 switch (route)
                 {
                         case 0:

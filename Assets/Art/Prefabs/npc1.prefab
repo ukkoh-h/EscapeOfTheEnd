@@ -53,6 +53,7 @@ MonoBehaviour:
   despawnPointFront: 70
   despawnPointBack: 30
   wayPoints: []
+  carBody: {fileID: 1289100012549342973}
   spawner: {fileID: 0}
   shutDown: 0
   collidedWithPlayer: 0

@@ -53,6 +53,7 @@ MonoBehaviour:
   despawnPointFront: 70
   despawnPointBack: 30
   wayPoints: []
+  carBody: {fileID: 2700846062717888986}
   spawner: {fileID: 0}
   shutDown: 0
   collidedWithPlayer: 0
@@ -145,6 +146,10 @@ PrefabInstance:
     - target: {fileID: 500092208475804643, guid: 2c0723a0e95c98946b7206f4ab22418e, type: 3}
       propertyPath: m_IsActive
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 500092208475804643, guid: 2c0723a0e95c98946b7206f4ab22418e, type: 3}
+      propertyPath: m_TagString
+      value: Untagged
       objectReference: {fileID: 0}
     - target: {fileID: 738764570734368624, guid: 2c0723a0e95c98946b7206f4ab22418e, type: 3}
       propertyPath: m_IsActive
@@ -268,6 +273,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 2c0723a0e95c98946b7206f4ab22418e, type: 3}
+--- !u!1 &2700846062717888986 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8995566781837233354, guid: 2c0723a0e95c98946b7206f4ab22418e, type: 3}
+  m_PrefabInstance: {fileID: 6462095355243242768}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &6059178674201947209 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 989524843941874009, guid: 2c0723a0e95c98946b7206f4ab22418e, type: 3}

@@ -37,8 +37,8 @@ public class ProceduralMapGen : MonoBehaviour
         zPos -= 750;
         placedTiles = new List<GameObject>();
         placedGasStationTiles = new List<GameObject>(); 
-        PlaceDesertTile();
-        PlaceDesertGasStationTile();
+        PlaceCityTile();
+        PlaceCityGasStationTile();
     }
 
     private void Update()
@@ -51,10 +51,10 @@ public class ProceduralMapGen : MonoBehaviour
     {
         if (Mathf.Abs(zPos - player.transform.position.z) < 750)
         {
-            if(biomeCount >= 20) city =! city;
+            //if(biomeCount >= 20) city =! city;
             DestroyTiles();
-            if(city)PlaceCityTile();else PlaceDesertTile();
-            if (tilesBeforeGastation <= 0) if(city) PlaceCityGasStationTile(); else PlaceDesertGasStationTile();
+            /*if(city)*/PlaceCityTile();//else PlaceDesertTile();
+            if (tilesBeforeGastation <= 0) /*if(city)*/ PlaceCityGasStationTile(); /*else PlaceDesertGasStationTile()*/;
             if (currentGasStationTileCount >= 3) DestroyGasStationTile();
         }
     }
@@ -65,6 +65,7 @@ public class ProceduralMapGen : MonoBehaviour
         {
             GameObject tileToRemove = placedTiles[0]; // Get the first tile in the list
             placedTiles.RemoveAt(0); // Remove it from the list
+            tileToRemove.GetComponent<ObstacleSpawner>().DespawnObstacles();
             Destroy(tileToRemove); // Destroy the GameObject
             currentTileCount--;
         }
@@ -88,12 +89,13 @@ public class ProceduralMapGen : MonoBehaviour
             GameObject tile = Instantiate(cityTilePrefabs[Random.Range(0,cityTilePrefabs.Length)], new Vector3(0, 0, zPos), Quaternion.identity);
             placedTiles.Add(tile);
             if(tile.GetComponent<TileWaypoints>()!=null)tile.GetComponent<TileWaypoints>().SetUp(npcSpawner);
+            if(tile.GetComponent<ObstacleSpawner>()!=null)tile.GetComponent<ObstacleSpawner>().SpawnObstacles();
             tilesBeforeGastation--;
             biomeCount++;
             currentTileCount++;
         }
     }
-    public void PlaceDesertTile()
+    /*public void PlaceDesertTile()
     {
         for(int i = currentTileCount; i < maxTileCount; i++)
         {
@@ -105,7 +107,7 @@ public class ProceduralMapGen : MonoBehaviour
             biomeCount++;
             currentTileCount++;
         }
-    }
+    }*/
     public void PlaceCityGasStationTile()
     {
         zPos += tileLength;
@@ -118,7 +120,7 @@ public class ProceduralMapGen : MonoBehaviour
         if(gasStationsSpawned<20)tilesBeforeGastation = gasStationsSpawned; else tilesBeforeGastation = 20;
         currentGasStationTileCount++;
     }
-    public void PlaceDesertGasStationTile()
+    /*public void PlaceDesertGasStationTile()
     {
         zPos += tileLength;
         GameObject gasStationTile = Instantiate(desertGasStationTilePrefab, new Vector3(0, 0, zPos), Quaternion.identity);
@@ -129,5 +131,5 @@ public class ProceduralMapGen : MonoBehaviour
         gasStationsSpawned++;
         if(gasStationsSpawned<20)tilesBeforeGastation = gasStationsSpawned; else tilesBeforeGastation = 20;
         currentGasStationTileCount++;
-    }
+    }*/
 }

@@ -22,6 +22,7 @@ public class NpcBehaviour: MonoBehaviour
     private int carNumb;
     //public float speed;
     public List<GameObject> wayPoints;
+    public GameObject carBody;
     private Vector3 target;
     public NpcSpawner spawner;
     private Transform player;
@@ -196,5 +197,10 @@ public class NpcBehaviour: MonoBehaviour
     {
         offRoad=offroad;
         if(offroad)StartCoroutine(SlowDownSequence());
+    }
+    public void SetColor(Material color)
+    {
+        //color = new Color(Random.Range(0f,1f), Random.Range(0f,1f), Random.Range(0f,1f));
+        carBody.GetComponent<MeshRenderer>().materials[0].color = color.color;
     }
 }
