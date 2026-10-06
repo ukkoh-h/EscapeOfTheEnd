@@ -13,6 +13,8 @@ public class UIManager : MonoBehaviour
     // Menus
     public GameObject GameOverMenu;
     public GameObject GasStationMenu;
+    public GameObject PauseMenu;
+    public GameObject SettingsMenu;
 
     // Doom HUD stuff
     public Slider _DoomDistanceSlider;
@@ -50,7 +52,6 @@ public class UIManager : MonoBehaviour
 
     // Settings Menu
     public Slider _musicSlider, _sfxSlider;
-    public GameObject settingsMenu;
     public Button musicButton;
     public Button sfxButton;
     public Sprite musicSprite;
@@ -74,6 +75,14 @@ public class UIManager : MonoBehaviour
     void Update()
     {
         HUDupdates();
+
+            if (Input.GetKey(KeyCode.P))
+            {
+                Debug.Log("Test");
+                PauseMenu.SetActive(true);
+                PauseManager.PauseGame();
+
+            }
     }
 
     public void HUDupdates()
@@ -81,19 +90,21 @@ public class UIManager : MonoBehaviour
         MaxSpeed.text = "Max Speed: " + player.maxSpeed.ToString(format: "F0");
         Accelaration.text = "Accelaration: " + player.acceleration.ToString(format: "F1");
         DistanceDrivenText.text = "Distance driven: " + PinjaLogicScript.LogicScript.distanceDriven.ToString(format: "F0");
-        doomDistance.text = "Time Left: " + PinjaLogicScript.LogicScript.TimeD.ToString(format: "F0");
+        doomDistance.text = "Time Left: " + PinjaLogicScript.LogicScript.TimeD.ToString(format: "F1");
         _DoomDistanceSlider.value = PinjaLogicScript.LogicScript.distance;
     }
 
     // BUTTON
     public void OnClickRestartGame()
     {
+        AudioManager.audioManager.PlaySFX("Button");
         PinjaLogicScript.LogicScript.RestartGame();
     }
 
     // BUTTON
     public void OnClickQuitGame()
     {
+        AudioManager.audioManager.PlaySFX("Button");
         PinjaLogicScript.LogicScript.QuitGame();
     }
 
@@ -108,6 +119,7 @@ public class UIManager : MonoBehaviour
     // BUTTON
     public void OnClickLeaveStation()
     {
+        AudioManager.audioManager.PlaySFX("Button");
         PauseManager.ResumeGame();
         GasStationMenu.SetActive(false);
         TyreUpgrades1.SetActive(false);
@@ -119,12 +131,14 @@ public class UIManager : MonoBehaviour
     // BUTTON
     public void OnClickRepairCar()
     {
+        AudioManager.audioManager.PlaySFX("Button");
         Debug.Log("Car Repaired");
     }
 
     // BUTTON
     public void OnClickBuySpeedUpgrade()
     {
+        AudioManager.audioManager.PlaySFX("Button");
         Upgrades.SpeedUp();
        // SpeedPriceText.text = 
     }
@@ -132,6 +146,7 @@ public class UIManager : MonoBehaviour
     // BUTTON
     public void OnClickBuyAccelarationUpgrade()
     {
+        AudioManager.audioManager.PlaySFX("Button");
         Upgrades.AccelerationUp();
        // AccelarationPriceText.text =
     }
@@ -139,6 +154,7 @@ public class UIManager : MonoBehaviour
     // BUTTON
     public void OnClickChangeToNormalTyres()
     {
+        AudioManager.audioManager.PlaySFX("Button");
         Upgrades.NormalTyresUpgrade();
         Debug.Log("Changed To Normal Tyres");
         normalTyres1Button.interactable = false;
@@ -152,6 +168,7 @@ public class UIManager : MonoBehaviour
     // BUTTON
     public void OnClickChangeToAirTyres()
     {
+        AudioManager.audioManager.PlaySFX("Button");
         Upgrades.AirTyresUpgrade();
         Debug.Log("Changed To Air Tyres");
         normalTyres1Button.interactable = false;
@@ -166,6 +183,7 @@ public class UIManager : MonoBehaviour
     // BUTTON
     public void OnClickChangeToOffRoadTyres()
     {
+        AudioManager.audioManager.PlaySFX("Button");
         Upgrades.OffRoadTyresUpgrade();
         Debug.Log("Changed To Off-Road Tyres");
         normalTyres1Button.interactable = false;
@@ -179,6 +197,7 @@ public class UIManager : MonoBehaviour
     // BUTTON
     public void OnClickBuyBoost()
     {
+        AudioManager.audioManager.PlaySFX("Button");
         boostButton.interactable = false;
        // PlayerPrefs.SetInt("buttonState", 1);
     }
@@ -186,6 +205,7 @@ public class UIManager : MonoBehaviour
     // BUTTON
     public void OnClickBuyBumper()
     {
+        AudioManager.audioManager.PlaySFX("Button");
         Upgrades.AuraBumperUpgrade();
         bumperButton.interactable = false;
     }
@@ -193,6 +213,7 @@ public class UIManager : MonoBehaviour
     // BUTTON
     public void OnClickBuyTyreSpikes()
     {
+        AudioManager.audioManager.PlaySFX("Button");
         Upgrades.SpikesUpgrade();
         spikesButton.interactable = false;
     }
@@ -200,9 +221,104 @@ public class UIManager : MonoBehaviour
     // BUTTON
     public void OnClickBuyArmor()
     {
+        AudioManager.audioManager.PlaySFX("Button");
         Upgrades.ArmorUpgrade();
         armorButton.interactable = false;
     }
 
 
+    public void OnClickResumeGame()
+    {
+        AudioManager.audioManager.PlaySFX("Button");
+        PauseManager.ResumeGame();
+        PauseMenu.SetActive(false);
+        
+    }
+
+    // BUTTON
+    public void OnClickOpenSettingsMenu()
+    {
+        AudioManager.audioManager.PlaySFX("Button");
+        SettingsMenu.SetActive(true);
+        PauseMenu.SetActive(false);
+
+        _musicSlider.value = AudioManager.audioManager.musicSource.volume;
+        _sfxSlider.value = AudioManager.audioManager.sfxSource.volume;
+
+        if (AudioManager.audioManager.musicSource.mute)
+        {
+            musicButton.image.sprite = musicMuteSprite;
+        }
+        else
+        {
+            musicButton.image.sprite = musicSprite;
+        }
+
+        if (AudioManager.audioManager.sfxSource.mute)
+        {
+            sfxButton.image.sprite = sfxMuteSprite;
+        }
+        else
+        {
+            sfxButton.image.sprite = sfxSprite;
+        }
+    }
+
+    // Music Slider Value
+    public void MusicVolumeSlider()
+    {
+        AudioManager.audioManager.MusicVolume(_musicSlider.value);
+
+    }
+
+    // Sound Slider Value
+    public void SFXVolumeSlider()
+    {
+        AudioManager.audioManager.SFXVolume(_sfxSlider.value);
+    }
+
+    public void ToggleMusic()
+    {
+        AudioManager.audioManager.ToggleMusic();
+        AudioManager.audioManager.PlaySFX("Button");
+
+        if (AudioManager.audioManager.musicSource.mute)
+        {
+            musicButton.image.sprite = musicMuteSprite;
+        }
+        else
+        {
+            musicButton.image.sprite = musicSprite;
+        }
+    }
+
+    public void ToggleSFX()
+    {
+        AudioManager.audioManager.ToggleSFX();
+        AudioManager.audioManager.PlaySFX("Button");
+
+        if (AudioManager.audioManager.sfxSource.mute)
+        {
+            sfxButton.image.sprite = sfxMuteSprite;
+        }
+        else
+        {
+            sfxButton.image.sprite = sfxSprite;
+        }
+    }
+
+    // BUTTON
+    public void OnClickCloseSettingsMenu()
+    {
+        AudioManager.audioManager.PlaySFX("Button");
+        SettingsMenu.SetActive(false);
+        PauseMenu.SetActive(true);
+    }
+
+    // BUTTON
+    public void OnClickBackToMainMenu()
+    {
+        AudioManager.audioManager.PlaySFX("Button");
+        SceneManager.LoadScene("MainMenu");
+    }
 }

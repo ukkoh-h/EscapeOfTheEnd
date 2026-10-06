@@ -8,14 +8,12 @@ public static class PauseManager
     {
         GameIsPaused = true;
         Time.timeScale = 0f;
-        AudioListener.pause = true;
     }
 
     public static void ResumeGame()
     {
         GameIsPaused = false;
         Time.timeScale = 1f;
-        AudioListener.pause = false;
         
     }
 
