@@ -26,17 +26,18 @@ public class Upgrade : MonoBehaviour
 
     public void AuraBumperUpgrade()
     {
-        Aura.SetActive(true);
+        //Aura.SetActive(true);
     }
 
     public void ArmorUpgrade()
     {
-        Armor.SetActive(true);
+        //Armor.SetActive(true);
+        player.AddArmor();
     }
 
     public void NormalTyresUpgrade()
     {
-        BetterTyres.SetActive(false);
+        //BetterTyres.SetActive(false);
         UsingNormalTyres = true;
         UsingAirTyres = false;
         UsingOffRoadTyres = false;
@@ -44,7 +45,7 @@ public class Upgrade : MonoBehaviour
 
     public void AirTyresUpgrade()
     {
-        BetterTyres.SetActive(true);
+        //BetterTyres.SetActive(true);
         UsingNormalTyres = false;
         UsingAirTyres = true;
         UsingOffRoadTyres = false;
@@ -52,7 +53,7 @@ public class Upgrade : MonoBehaviour
 
     public void OffRoadTyresUpgrade()
     {
-        BetterTyres.SetActive(true);
+        //BetterTyres.SetActive(true);
         UsingNormalTyres = false;
         UsingAirTyres = false;
         UsingOffRoadTyres = true;
@@ -61,6 +62,6 @@ public class Upgrade : MonoBehaviour
 
     public void SpikesUpgrade()
     {
-        Spikes.SetActive(true);
+        player.AddSpikes();
     }
 }

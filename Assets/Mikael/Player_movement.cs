@@ -61,15 +61,15 @@ public class Player_movement : MonoBehaviour
 
         if (collision.gameObject.CompareTag("Damagetest"))
         {
-            //currentSpeed= 0;
+            /*currentSpeed= 0;
             if (armor != null && armor.activeSelf)
             {
                 TakeDamage(5);
             }
             else
-            {
+            {*/
                 TakeDamage(10);
-            }
+            /*}*/
         }
     }
     public void TakeDamage(float damageAmount) 
@@ -185,7 +185,8 @@ public class Player_movement : MonoBehaviour
         maxSpeed = Stattit.instance.maxSpeed;
         acceleration = Stattit.instance.acceleration;
         brakeForce = Stattit.instance.brakeForce;
-        currenthealth = Stattit.instance.health;
+        health = Stattit.instance.health;
+        currenthealth = health;
         currentNitrofuel = nitroFuelCapacity;
         
         if (Stattit.instance.activeModelPrefab != null) 
@@ -215,5 +216,17 @@ public class Player_movement : MonoBehaviour
     {
         offRoad=offroad;
         if(offroad)StartCoroutine(SlowDownSequence());
+    }
+    public void AddSpikes()
+    {
+        spawnedModel.GetComponent<PlayerUpgradeVisual>().AddSpikes();
+    }
+    public void AddArmor()
+    {
+        spawnedModel.GetComponent<PlayerUpgradeVisual>().AddArmor();
+
+        float armorHealthIncrease = 50f;
+        Stattit.instance.health += armorHealthIncrease;
+        currenthealth += armorHealthIncrease;
     }
 }
