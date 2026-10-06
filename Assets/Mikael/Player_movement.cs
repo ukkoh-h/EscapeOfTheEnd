@@ -185,7 +185,7 @@ public class Player_movement : MonoBehaviour
         maxSpeed = Stattit.instance.maxSpeed;
         acceleration = Stattit.instance.acceleration;
         brakeForce = Stattit.instance.brakeForce;
-        currenthealth = Stattit.instance.health;
+        health = Stattit.instance.health;
         currentNitrofuel = nitroFuelCapacity;
         
         if (Stattit.instance.activeModelPrefab != null) 
@@ -219,5 +219,13 @@ public class Player_movement : MonoBehaviour
     public void AddSpikes()
     {
         spawnedModel.GetComponent<PlayerUpgradeVisual>().AddSpikes();
+    }
+    public void AddArmor()
+    {
+        spawnedModel.GetComponent<PlayerUpgradeVisual>().AddArmor();
+
+        float armorHealthIncrease = 50f;
+        Stattit.instance.health += armorHealthIncrease;
+        currenthealth += armorHealthIncrease;
     }
 }
