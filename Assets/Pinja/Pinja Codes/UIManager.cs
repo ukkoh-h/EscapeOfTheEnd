@@ -277,6 +277,7 @@ public class UIManager : MonoBehaviour
         AudioManager.audioManager.SFXVolume(_sfxSlider.value);
     }
 
+    //BUTTON
     public void ToggleMusic()
     {
         AudioManager.audioManager.ToggleMusic();
@@ -292,6 +293,7 @@ public class UIManager : MonoBehaviour
         }
     }
 
+    //BUTTON
     public void ToggleSFX()
     {
         AudioManager.audioManager.ToggleSFX();

@@ -7,9 +7,9 @@ using UnityEngine;
 public class ProceduralMapGen : MonoBehaviour
 {
     public GameObject[] cityTilePrefabs;
-    public GameObject[] desertTilePrefabs;
+    //public GameObject[] desertTilePrefabs;
     public GameObject cityGasStationTilePrefab;
-    public GameObject desertGasStationTilePrefab;
+    //public GameObject desertGasStationTilePrefab;
     private int maxTileCount = 3;
     private int currentTileCount = 0;
     private int currentGasStationTileCount = 0;
@@ -65,7 +65,7 @@ public class ProceduralMapGen : MonoBehaviour
         {
             GameObject tileToRemove = placedTiles[0]; // Get the first tile in the list
             placedTiles.RemoveAt(0); // Remove it from the list
-            tileToRemove.GetComponent<ObstacleSpawner>().DespawnObstacles();
+            //tileToRemove.GetComponent<ObstacleSpawner>().DespawnObstacles();
             Destroy(tileToRemove); // Destroy the GameObject
             currentTileCount--;
         }
@@ -89,7 +89,7 @@ public class ProceduralMapGen : MonoBehaviour
             GameObject tile = Instantiate(cityTilePrefabs[Random.Range(0,cityTilePrefabs.Length)], new Vector3(0, 0, zPos), Quaternion.identity);
             placedTiles.Add(tile);
             if(tile.GetComponent<TileWaypoints>()!=null)tile.GetComponent<TileWaypoints>().SetUp(npcSpawner);
-            if(tile.GetComponent<ObstacleSpawner>()!=null)tile.GetComponent<ObstacleSpawner>().SpawnObstacles();
+            //if(tile.GetComponent<ObstacleSpawner>()!=null)tile.GetComponent<ObstacleSpawner>().SpawnObstacles();
             tilesBeforeGastation--;
             biomeCount++;
             currentTileCount++;

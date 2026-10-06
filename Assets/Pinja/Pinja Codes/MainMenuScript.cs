@@ -8,6 +8,7 @@ public class MainMenuScript : MonoBehaviour
     public Slider _musicSlider, _sfxSlider;
 
     public GameObject MainMenu;
+    public GameObject CarSelection;
     public GameObject Settings;
     public GameObject Credits;
 
@@ -23,6 +24,8 @@ public class MainMenuScript : MonoBehaviour
     public Sprite sfxSprite;
     public Sprite sfxMuteSprite;
 
+    public Transform MenuCamera;
+
 
     void Start()
     {
@@ -31,6 +34,22 @@ public class MainMenuScript : MonoBehaviour
 
     // BUTTON
     public void OnClickMoveToCarSelection()
+    {
+        MoveCamera();
+        AudioManager.audioManager.PlaySFX("Button");
+        MainMenu.SetActive(false);
+        CarSelection.SetActive(true);
+    }
+
+    public void OnClickGoBack()
+    {
+        MoveCameraBack();
+        AudioManager.audioManager.PlaySFX("Button");
+        MainMenu.SetActive(true);
+        CarSelection.SetActive(false);
+    }
+
+    public void OnClickStartGame()
     {
         SceneManager.LoadScene("Car selection menu");
         AudioManager.audioManager.PlaySFX("Button");
@@ -94,6 +113,7 @@ public class MainMenuScript : MonoBehaviour
     public void ToggleMusic()
     {
         AudioManager.audioManager.ToggleMusic();
+        AudioManager.audioManager.PlaySFX("Button");
 
         if (AudioManager.audioManager.musicSource.mute)
         {
@@ -108,6 +128,7 @@ public class MainMenuScript : MonoBehaviour
     public void ToggleSFX()
     {
         AudioManager.audioManager.ToggleSFX();
+        AudioManager.audioManager.PlaySFX("Button");
 
         if (AudioManager.audioManager.sfxSource.mute)
         {
@@ -150,6 +171,16 @@ public class MainMenuScript : MonoBehaviour
         SettingsButton.interactable = true;
         CreditsButton.interactable = true;
         QuitButton.interactable = true;
+    }
+
+    public void MoveCamera()
+    {
+        MenuCamera.transform.Rotate(0, -90, 0);
+    }
+
+    public void MoveCameraBack()
+    {
+        MenuCamera.transform.Rotate(0, 90, 0);
     }
 
 
