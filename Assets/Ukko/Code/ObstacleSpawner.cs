@@ -4,7 +4,9 @@ using UnityEngine;
 
 public class ObstacleSpawner : MonoBehaviour
 {
-    public List<List<GameObject>> spawnPointRows;
+    // List gameobjectit vaan game objecteiksi ja random x positio
+    public GameObject[] obstaclePrefabs;
+    private List<List<GameObject>> spawnPointRows;
     public List<GameObject> spawnPointsRow1;
     public List<GameObject> spawnPointsRow2;
     public List<GameObject> spawnPointsRow3;
@@ -13,19 +15,25 @@ public class ObstacleSpawner : MonoBehaviour
     public List<GameObject> spawnPointsRow6;
     public List<GameObject> spawnPointsRow7;
     public List<GameObject> spawnPointsRow8;
-    public GameObject[] obstaclePrefabs;
+    public List<GameObject> spawnPointsRow9;
+    public List<GameObject> spawnPointsRow10;
     private List<GameObject> spawnedObstacles;
     private int maximumSpawns = 7;
     void Start()
     {
-        spawnPointRows.Add(spawnPointsRow1);
+        spawnPointRows = new List<List<GameObject>>();
+        spawnedObstacles = new List<GameObject>();
+        if(spawnPointsRow1!=null)spawnPointRows.Add(spawnPointsRow1);
         spawnPointRows.Add(spawnPointsRow2);
         spawnPointRows.Add(spawnPointsRow3);
         spawnPointRows.Add(spawnPointsRow4);
-        spawnPointRows.Add(spawnPointsRow5);
+        /*spawnPointRows.Add(spawnPointsRow5);
         spawnPointRows.Add(spawnPointsRow6);
         spawnPointRows.Add(spawnPointsRow7);
         spawnPointRows.Add(spawnPointsRow8);
+        spawnPointRows.Add(spawnPointsRow9);
+        spawnPointRows.Add(spawnPointsRow10);*/
+        SpawnObstacles();  
     }
     public void SpawnObstacles()
     {
@@ -41,12 +49,12 @@ public class ObstacleSpawner : MonoBehaviour
             spawnedObstacles.Add(obstacle);
         }
     }
-    public void DespawnObstacles()
+    /*public void DespawnObstacles()
     {
         foreach(GameObject i in spawnedObstacles)
         {
             spawnedObstacles.Remove(i);
             Destroy(i);
         }
-    }
+    }*/
 }
