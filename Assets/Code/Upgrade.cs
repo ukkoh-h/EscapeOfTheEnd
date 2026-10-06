@@ -27,6 +27,7 @@ public class Upgrade : MonoBehaviour
     public void AuraBumperUpgrade()
     {
         //Aura.SetActive(true);
+        player.AddAura();
     }
 
     public void ArmorUpgrade()
