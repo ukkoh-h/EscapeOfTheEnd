@@ -6,33 +6,34 @@ public class ObstacleSpawner : MonoBehaviour
 {
     // List gameobjectit vaan game objecteiksi ja random x positio
     public GameObject[] obstaclePrefabs;
-    private List<List<GameObject>> spawnPointRows;
-    public List<GameObject> spawnPointsRow1;
-    public List<GameObject> spawnPointsRow2;
-    public List<GameObject> spawnPointsRow3;
-    public List<GameObject> spawnPointsRow4;
-    public List<GameObject> spawnPointsRow5;
-    public List<GameObject> spawnPointsRow6;
-    public List<GameObject> spawnPointsRow7;
-    public List<GameObject> spawnPointsRow8;
-    public List<GameObject> spawnPointsRow9;
-    public List<GameObject> spawnPointsRow10;
+    public bool splitRoad;
+    private List<GameObject> spawnPointRows;
+    public GameObject spawnPoint1;
+    public GameObject spawnPoint2;
+    public GameObject spawnPoint3;
+    public GameObject spawnPoint4;
+    public GameObject spawnPoint5;
+    public GameObject spawnPoint6;
+    public GameObject spawnPoint7;
+    public GameObject spawnPoint8;
+    public GameObject spawnPoint9;
+    public GameObject spawnPoint10;
     private List<GameObject> spawnedObstacles;
     private int maximumSpawns = 7;
     void Start()
     {
-        spawnPointRows = new List<List<GameObject>>();
+        spawnPointRows = new List<GameObject>();
         spawnedObstacles = new List<GameObject>();
-        if(spawnPointsRow1!=null)spawnPointRows.Add(spawnPointsRow1);
-        spawnPointRows.Add(spawnPointsRow2);
-        spawnPointRows.Add(spawnPointsRow3);
-        spawnPointRows.Add(spawnPointsRow4);
-        /*spawnPointRows.Add(spawnPointsRow5);
-        spawnPointRows.Add(spawnPointsRow6);
-        spawnPointRows.Add(spawnPointsRow7);
-        spawnPointRows.Add(spawnPointsRow8);
-        spawnPointRows.Add(spawnPointsRow9);
-        spawnPointRows.Add(spawnPointsRow10);*/
+        spawnPointRows.Add(spawnPoint1);
+        spawnPointRows.Add(spawnPoint2);
+        spawnPointRows.Add(spawnPoint3);
+        spawnPointRows.Add(spawnPoint4);
+        spawnPointRows.Add(spawnPoint5);
+        spawnPointRows.Add(spawnPoint6);
+        spawnPointRows.Add(spawnPoint7);
+        spawnPointRows.Add(spawnPoint8);
+        spawnPointRows.Add(spawnPoint9);
+        spawnPointRows.Add(spawnPoint10);
         SpawnObstacles();  
     }
     public void SpawnObstacles()
@@ -41,11 +42,20 @@ public class ObstacleSpawner : MonoBehaviour
         int numberToSpawn = Random.Range(3,maximumSpawns);
         for (int i = 0; i < numberToSpawn; i++)
         {
-            List<GameObject> spawnPoints = spawnPointRows[Random.Range(0,spawnPointRows.Count)];
-            spawnPointRows.Remove(spawnPoints);
-            GameObject spawn = spawnPoints[Random.Range(0,spawnPoints.Count)];
-            //spawnPoints.Remove(spawn);
-            GameObject obstacle = Instantiate(obstaclePrefabs[Random.Range(0,obstaclePrefabs.Length)], spawn.transform.position, Quaternion.Euler(0, Random.Range(-180,180), 0));
+            GameObject spawnPoint = spawnPointRows[Random.Range(0,spawnPointRows.Count)];
+            spawnPointRows.Remove(spawnPoint);
+            float xPosition = spawnPoint.transform.position.x + Random.Range(-8.5f,8.5f);
+            float zPosition = Random.Range(-10f,10f);
+            float yRotation = Random.Range(-180,180);
+            int obstacleSelect = Random.Range(0,obstaclePrefabs.Length);
+            Debug.Log(obstacleSelect);
+            if (splitRoad)
+            {
+                if(Random.Range(0,2)>0) xPosition = spawnPoint.transform.position.x + Random.Range(-1.75f,1.75f);
+                else xPosition = spawnPoint.transform.position.x * -1 + Random.Range(-1.75f,1.75f);
+            }
+            if(obstacleSelect == 0) yRotation = Random.Range(75,105);
+            GameObject obstacle = Instantiate(obstaclePrefabs[obstacleSelect], new Vector3(spawnPoint.transform.position.x + xPosition, spawnPoint.transform.position.y+0.1f, spawnPoint.transform.position.z + zPosition), Quaternion.Euler(0, yRotation, 0));
             spawnedObstacles.Add(obstacle);
         }
     }
