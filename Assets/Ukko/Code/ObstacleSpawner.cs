@@ -56,7 +56,7 @@ public class ObstacleSpawner : MonoBehaviour
             if(obstacleSelect == 0) 
             {
                 yRotation = Random.Range(80f,100f);
-                Debug.Log(yRotation);
+                //Debug.Log(yRotation);
             }
             GameObject obstacle = Instantiate(obstaclePrefabs[obstacleSelect], new Vector3(spawnPoint.transform.position.x + xPosition, spawnPoint.transform.position.y+0.1f, spawnPoint.transform.position.z + zPosition), Quaternion.Euler(0, yRotation, 0));
             spawnedObstacles.Add(obstacle);

@@ -23,6 +23,7 @@ public class NpcBehaviour: MonoBehaviour
     //public float speed;
     public List<GameObject> wayPoints;
     public GameObject carBody;
+    public GameObject smoke;
     private Vector3 target;
     public NpcSpawner spawner;
     private Transform player;
@@ -70,6 +71,7 @@ public class NpcBehaviour: MonoBehaviour
                 maxSpeed = 0;
                 if(collidedWithPlayer)navAgent.speed = 1;else navAgent.speed = maxSpeed;
                 //currentSpeed = Mathf.MoveTowards(currentSpeed, 0f, 1000f * Time.fixedDeltaTime);
+                smoke.SetActive(true);
             }
 
             if (start)
@@ -186,7 +188,7 @@ public class NpcBehaviour: MonoBehaviour
     }
     private IEnumerator SlowDownSequence()
     {
-        Debug.Log("Geting Slowed");
+        //Debug.Log("Geting Slowed");
         while (offRoad)
         {
             if (currentSpeed>maxSpeed/5)currentSpeed /= 1.5f;
