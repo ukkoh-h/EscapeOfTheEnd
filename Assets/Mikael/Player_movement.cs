@@ -5,8 +5,8 @@ public class Player_movement : MonoBehaviour
 {
     public Rigidbody rb;
     public Transform modelSpawnPoint;
-    public GameObject armor;
-    public GameObject aura;
+    
+    
 
 
 
@@ -31,7 +31,7 @@ public class Player_movement : MonoBehaviour
     private bool StatsSet;
     private bool offRoad;
     private GameObject spawnedModel;
-
+    private bool hasAura = false;
 
 
     private void Start()
@@ -48,10 +48,11 @@ public class Player_movement : MonoBehaviour
         {
             
             collision.gameObject.GetComponent<NpcBehaviour>().collisionBehind(currentSpeed);
-            currentSpeed *= 0.5f;
-            if (aura != null && aura.activeSelf)
+            
+            if (hasAura)
             {
                 currentSpeed *= 0.5f;
+                
             }
             else
             {
@@ -189,7 +190,8 @@ public class Player_movement : MonoBehaviour
         health = Stattit.instance.health;
         currenthealth = health;
         currentNitrofuel = nitroFuelCapacity;
-        
+        hasAura = false;
+
         if (Stattit.instance.activeModelPrefab != null) 
         {
             if (spawnedModel != null) Destroy(spawnedModel);
@@ -233,5 +235,6 @@ public class Player_movement : MonoBehaviour
     public void AddAura()
     {
         spawnedModel.GetComponent<PlayerUpgradeVisual>().AddAura();
+        hasAura = true;
     }
 }
