@@ -24,6 +24,7 @@ public class NpcBehaviour: MonoBehaviour
     public List<GameObject> wayPoints;
     public GameObject carBody;
     public GameObject smoke;
+    //public GameObject dangerClose;
     private Vector3 target;
     public NpcSpawner spawner;
     private Transform player;
@@ -32,6 +33,7 @@ public class NpcBehaviour: MonoBehaviour
     private bool collisionSpeedBoost;
     private bool firstReact = true;
     private bool offRoad;
+    private bool checkingForDanger;
     private Rigidbody rb;
     private float roll;
 
@@ -174,6 +176,7 @@ public class NpcBehaviour: MonoBehaviour
             WaypointTrigger();
         }
         collisionSpeedBoost=true;
+        checkingForDanger = false;
     }
     private IEnumerator RollSequence()
     {
@@ -204,5 +207,10 @@ public class NpcBehaviour: MonoBehaviour
     {
         //color = new Color(Random.Range(0f,1f), Random.Range(0f,1f), Random.Range(0f,1f));
         carBody.GetComponent<MeshRenderer>().materials[0].color = color.color;
+    }
+    public void DangerCheck(bool entered)
+    {
+        if(entered)checkingForDanger = true;
+        else if (checkingForDanger) Debug.Log("exit without crash");
     }
 }
