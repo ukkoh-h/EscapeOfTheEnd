@@ -10,7 +10,7 @@ public class Stattit : MonoBehaviour
     public float maxSpeed;
     public float acceleration;
     public float brakeForce;
-
+    public Vector3 activeModelPositionOffset;
     public Vector3 activeModelRotationOffset;
     public void Awake()
     {
@@ -35,5 +35,6 @@ public class Stattit : MonoBehaviour
         brakeForce = selectedVehicle.brakeForce;
         activeModelPrefab = selectedVehicle.vehiclePrefab;
         activeModelRotationOffset = selectedVehicle.modelRotationOffset;
+        activeModelPositionOffset = selectedVehicle.modelPositionOffset;
     }
 }
