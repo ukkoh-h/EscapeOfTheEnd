@@ -70,6 +70,7 @@ public class UIManager : MonoBehaviour
         GameOverMenu.SetActive(false);
         GasStationMenu.SetActive(false);
         Upgrades.UsingNormalTyres = true;
+
     }
 
     
@@ -79,7 +80,6 @@ public class UIManager : MonoBehaviour
 
             if (Input.GetKey(KeyCode.P))
             {
-                Debug.Log("Test");
                 PauseMenu.SetActive(true);
                 PauseManager.PauseGame();
 
@@ -92,16 +92,9 @@ public class UIManager : MonoBehaviour
         Accelaration.text = "Accelaration: " + player.acceleration.ToString(format: "F1");
         DistanceDrivenText.text = "Distance driven: " + PinjaLogicScript.LogicScript.distanceDriven.ToString(format: "F0");
         _DoomDistanceSlider.value = PinjaLogicScript.LogicScript.distance;
-        doomDistance.text = "Time Left: " + PinjaLogicScript.LogicScript.TimeD.ToString(format: "F1");
 
-       /* if (PinjaLogicScript.LogicScript.TimeD >= 60)
-        {
-            doomDistance.text = "Time Left: " + PinjaLogicScript.LogicScript.TimeD.ToString(format: "F1") + "min";
-        }
-        else
-        {
-            doomDistance.text = "Time Left: " + PinjaLogicScript.LogicScript.TimeD.ToString(format: "F1" + "sec");
-        } */
+        doomDistance.text = "Distance: " + PinjaLogicScript.LogicScript.distance.ToString(format: "F0");
+    
     }
 
     // BUTTON

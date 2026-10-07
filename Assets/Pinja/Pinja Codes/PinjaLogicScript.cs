@@ -153,7 +153,7 @@ public class PinjaLogicScript : MonoBehaviour
     {
         if (PauseManager.GameIsPaused == false)
         {
-            TimeD = distance / DoomScript.baseSpeed + DoomScript.accelaration;
+            TimeD = distance / (DoomScript.baseSpeed + DoomScript.accelaration);
             //TimeD = distance / DoomScript.currentSpeed;
         }
     }

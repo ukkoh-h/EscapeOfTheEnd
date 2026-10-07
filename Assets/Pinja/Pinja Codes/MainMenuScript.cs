@@ -51,6 +51,8 @@ public class MainMenuScript : MonoBehaviour
     {
         SceneManager.LoadScene("Car selection menu");
         AudioManager.audioManager.PlaySFX("Button");
+        PauseManager.ResumeGame();
+
     }
 
     // BUTTON

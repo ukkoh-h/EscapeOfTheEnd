@@ -11,7 +11,13 @@ public class TheDoom : MonoBehaviour
     public GameObject DoomStartingPosition;
     public float baseSpeed = 10;
     public float accelaration;
-    public float currentSpeed;
+    // public float currentSpeed;
+    [SerializeField] AnimationCurve doomCurve;
+    public float doomCurrentTime;
+    public float doomPreEvaluatedPosition;
+    public float doomEvaluatedPosition;
+    public float doomTravelSpeed;
+    public float doomMaxDistance;
 
     public UIManager UIManager;
 
@@ -25,10 +31,13 @@ public class TheDoom : MonoBehaviour
     void Update()
     {
         // Makes The Doom move
-        DoomAccelaration();
+        //DoomAccelaration();
+        doomCurrentTime += Time.deltaTime;
+        doomPreEvaluatedPosition = doomCurrentTime * doomTravelSpeed;
+        doomEvaluatedPosition = doomCurve.Evaluate(doomPreEvaluatedPosition);
+        Vector3 doomNewPosition = new Vector3(0f, 0f, doomEvaluatedPosition * doomMaxDistance);
 
-        calculateCurrentSpeed();
-
+        theDoom.transform.position = doomNewPosition;
     }
 
     // When The Doom Collides with player = Game Over!
@@ -45,35 +54,19 @@ public class TheDoom : MonoBehaviour
     }
 
     // Calculates doom accelaration
-    private void DoomAccelaration()
+  /*  private void DoomAccelaration()
     {
         if(PauseManager.GameIsPaused == false)
         {
             float distance = Vector3.Distance(DoomStartingPosition.transform.position, theDoom.transform.position);
 
-            if (distance <= 200f)
-            {
-                accelaration = accelaration + 0.001f;
-            }
-            else if (distance >= 201f && distance <= 500f)
-            {
-                accelaration = accelaration + 0.002f;
-            }
-            else
-            {
-                accelaration = accelaration + 0.003f;
-            }
-
+            accelaration = accelaration + 0.001f;
+          
             doomRb.AddForce(0, 0, (baseSpeed + accelaration) * Time.deltaTime);
         }
         
-        
-    }
-
-    public void calculateCurrentSpeed()
-    {
-        currentSpeed = (baseSpeed + accelaration) * Time.deltaTime;
-    }
+      //  currentSpeed = (baseSpeed + accelaration) * Time.deltaTime;
+    } */
 
 
 }
