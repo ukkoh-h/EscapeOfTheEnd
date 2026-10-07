@@ -57,7 +57,7 @@ public class PinjaLogicScript : MonoBehaviour
 
         CheckIfExists();
         CalculateDoomDistance();
-        CalculateTimeUntilDoom();
+       // CalculateTimeUntilDoom();
         Timer();
         PlayerDistanceDriven();
         ScoreCalculator();
@@ -149,14 +149,14 @@ public class PinjaLogicScript : MonoBehaviour
     }
 
     // calculates time till doom reatches player
-    public void CalculateTimeUntilDoom()
+  /*  public void CalculateTimeUntilDoom()
     {
         if (PauseManager.GameIsPaused == false)
         {
             TimeD = distance / (DoomScript.baseSpeed + DoomScript.accelaration);
             //TimeD = distance / DoomScript.currentSpeed;
         }
-    }
+    } */
 
     public void MoveDoomByBuying()
     {

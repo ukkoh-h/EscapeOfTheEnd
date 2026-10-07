@@ -9,9 +9,6 @@ public class TheDoom : MonoBehaviour
     public Rigidbody doomRb;
     public GameObject theDoom;
     public GameObject DoomStartingPosition;
-    public float baseSpeed = 10;
-    public float accelaration;
-    // public float currentSpeed;
     [SerializeField] AnimationCurve doomCurve;
     public float doomCurrentTime;
     public float doomPreEvaluatedPosition;
@@ -31,7 +28,6 @@ public class TheDoom : MonoBehaviour
     void Update()
     {
         // Makes The Doom move
-        //DoomAccelaration();
         doomCurrentTime += Time.deltaTime;
         doomPreEvaluatedPosition = doomCurrentTime * doomTravelSpeed;
         doomEvaluatedPosition = doomCurve.Evaluate(doomPreEvaluatedPosition);
@@ -53,20 +49,6 @@ public class TheDoom : MonoBehaviour
         
     }
 
-    // Calculates doom accelaration
-  /*  private void DoomAccelaration()
-    {
-        if(PauseManager.GameIsPaused == false)
-        {
-            float distance = Vector3.Distance(DoomStartingPosition.transform.position, theDoom.transform.position);
-
-            accelaration = accelaration + 0.001f;
-          
-            doomRb.AddForce(0, 0, (baseSpeed + accelaration) * Time.deltaTime);
-        }
-        
-      //  currentSpeed = (baseSpeed + accelaration) * Time.deltaTime;
-    } */
 
 
 }

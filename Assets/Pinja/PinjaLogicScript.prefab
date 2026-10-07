@@ -1,5 +1,55 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &2137524357513306434
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8665810949943995172}
+  - component: {fileID: 1109304908728447792}
+  m_Layer: 0
+  m_Name: Store Price Script
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8665810949943995172
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2137524357513306434}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7373767886991110764}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1109304908728447792
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2137524357513306434}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9585e1fb873061e4d9078e2d157152d4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  maxSpeedPrice: 0
+  accelarationPrice: 0
+  tyrePrice: 0
+  bumperPrice: 0
+  spikesPrice: 3
+  armorPrice: 0
 --- !u!1 &2341346367239867652
 GameObject:
   m_ObjectHideFlags: 0
@@ -86,6 +136,7 @@ Transform:
   m_Children:
   - {fileID: 6990482433223107067}
   - {fileID: 8346882972858707511}
+  - {fileID: 8665810949943995172}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &5607822028651463975
@@ -102,13 +153,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PinjaLogicScript
   CurrentScore: 0
   HighScore: 0
+  PriceToPay: 0
   distanceDriven: 0
-  TheDoom: {fileID: 0}
+  theDoom: {fileID: 0}
   player: {fileID: 0}
   PlayerStartingPosition: {fileID: 3198312346162150672}
   distance: 0
   TimeT: 0
+  TimeD: 0
   UIManager: {fileID: 0}
+  DoomScript: {fileID: 0}
 --- !u!1 &3198312346162150672
 GameObject:
   m_ObjectHideFlags: 0
