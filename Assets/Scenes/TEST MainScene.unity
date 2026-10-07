@@ -207,6 +207,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5160958750464669493, guid: 889e1f2f00407cb49b5c59b1ea7efa39, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5632276175136257084, guid: 889e1f2f00407cb49b5c59b1ea7efa39, type: 3}
       propertyPath: player
       value: 
@@ -978,6 +982,9 @@ MonoBehaviour:
   Upgrades: {fileID: 0}
   GameOverMenu: {fileID: 0}
   GasStationMenu: {fileID: 0}
+  PauseMenu: {fileID: 0}
+  SettingsMenu: {fileID: 0}
+  HUD: {fileID: 0}
   _DoomDistanceSlider: {fileID: 0}
   doomDistance: {fileID: 0}
   DistanceDrivenText: {fileID: 0}
@@ -999,6 +1006,16 @@ MonoBehaviour:
   airTyres2Button: {fileID: 0}
   offRoadTyres1Button: {fileID: 0}
   offRoadTyres2Button: {fileID: 0}
+  _musicSlider: {fileID: 0}
+  _sfxSlider: {fileID: 0}
+  musicButton: {fileID: 0}
+  sfxButton: {fileID: 0}
+  musicSprite: {fileID: 0}
+  musicMuteSprite: {fileID: 0}
+  sfxSprite: {fileID: 0}
+  sfxMuteSprite: {fileID: 0}
+  SpeedPriceText: {fileID: 0}
+  AccelarationPriceText: {fileID: 0}
 --- !u!1 &1730207256 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 6544351407437730516, guid: 95bfdc19add5adc4fa24463746b4e9b9, type: 3}
