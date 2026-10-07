@@ -19,6 +19,8 @@ public class Player_movement : MonoBehaviour
     public float rotationSpeed = 60f;
     public float slowDownRate = 2;
 
+    public bool nitroAutoRegen = true;
+
     private float currentSpeed = 0f;
 
     private float nitroSpeedMultiplier = 1.5f;
@@ -48,10 +50,30 @@ public class Player_movement : MonoBehaviour
     {   
         if(collision.gameObject.CompareTag("movable"))
         {
-            
             collision.gameObject.GetComponent<NpcBehaviour>().collisionBehind(currentSpeed);
+            float slowDown = 0.2f;
+            float dmg = 5f;
+            if(collision.gameObject.transform.position.z-transform.position.z<=3)
+            {
+                slowDown*=2f;
+                dmg/=2;
+            }
+            else if(collision.gameObject.transform.position.z-transform.position.z<=4.5)
+            {
+                slowDown*=3/2;
+                dmg/=2;
+            }
+            if(collision.gameObject.transform.position.z-transform.position.z>4.5&&hasAura)
+            {
+                slowDown*=2;
+                dmg=1;
+            }
+            slowDown *= health/100;
+            if(slowDown>0.9f) slowDown = 0.9f;
+            currentSpeed*=slowDown;
+            TakeDamage(dmg);
             
-            if (hasAura)
+            /*if (hasAura)
             {
                 currentSpeed *= 0.5f;
                 
@@ -59,20 +81,15 @@ public class Player_movement : MonoBehaviour
             else
             {
                 currentSpeed *= 0.2f;
-            }
+            }*/
         }
 
         if (collision.gameObject.CompareTag("Damagetest"))
         {
-            /*currentSpeed= 0;
-            if (armor != null && armor.activeSelf)
-            {
-                TakeDamage(5);
-            }
-            else
-            {*/
-                TakeDamage(10);
-            /*}*/
+            float dmg = 10;
+            if(currentSpeed<15)dmg/=2;
+            currentSpeed= 0;
+            TakeDamage(dmg);
         }
     }
     public void TakeDamage(float damageAmount) 
@@ -106,7 +123,7 @@ public class Player_movement : MonoBehaviour
         else 
         {
             isBoosting= false;
-            if (currentNitrofuel < nitroFuelCapacity)
+            if (nitroAutoRegen&&currentNitrofuel < nitroFuelCapacity)
             {
                 currentNitrofuel += nitroFuelRegenrate * Time.fixedDeltaTime;
             }
@@ -211,11 +228,12 @@ public class Player_movement : MonoBehaviour
     }
     private IEnumerator SlowDownSequence()
     {
-        Debug.Log("Geting Slowed");
+        //Debug.Log("Geting Slowed");
         while (offRoad)
         {
-            if (currentSpeed>maxSpeed/5)currentSpeed /= slowDownRate;
-            yield return new WaitForSeconds(1f);
+            if (!hasOffRoadTyres&&currentSpeed>maxSpeed/4)currentSpeed /= 1.4f;
+            if (hasOffRoadTyres&&currentSpeed>maxSpeed/2)currentSpeed /= 1.2f;
+            yield return new WaitForSeconds(0.2f);
         }
     }
     public void EnteredExitedOffroad(bool offroad)
@@ -246,5 +264,10 @@ public class Player_movement : MonoBehaviour
         hasNormalTyres = !hasNormalTyres;
         hasOffRoadTyres = !hasOffRoadTyres;
         hasAirTyres = !hasAirTyres;
+    }
+    public void GainNitro(float nitro)
+    {
+        currentNitrofuel+=nitro;
+        if(currentNitrofuel > nitroFuelCapacity)currentNitrofuel = nitroFuelCapacity;
     }
 }

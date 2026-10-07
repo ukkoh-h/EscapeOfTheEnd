@@ -213,4 +213,8 @@ public class NpcBehaviour: MonoBehaviour
         if(entered)checkingForDanger = true;
         else if (checkingForDanger) Debug.Log("exit without crash");
     }
+    public float speedCheck()
+    {
+        return currentSpeed;
+    }
 }
