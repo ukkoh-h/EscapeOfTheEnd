@@ -9,7 +9,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8677528858142568227}
-  - component: {fileID: 7335548179364764880}
   m_Layer: 0
   m_Name: SM_TrafficBarrier
   m_TagString: Untagged
@@ -33,27 +32,6 @@ Transform:
   - {fileID: 7559900132412405356}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!65 &7335548179364764880
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5866062179602144752}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 0
-  serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &6709848092306188837
 GameObject:
   m_ObjectHideFlags: 0
@@ -66,9 +44,10 @@ GameObject:
   - component: {fileID: 7293175417321452007}
   - component: {fileID: 798549431887904418}
   - component: {fileID: 4634941616783718747}
+  - component: {fileID: 3180858952124059218}
   m_Layer: 0
   m_Name: SM_TrafficBarrier
-  m_TagString: Untagged
+  m_TagString: Damagetest
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -166,3 +145,19 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.6000003, y: 1, z: 3.0000007}
   m_Center: {x: 0, y: 0.5, z: 0}
+--- !u!208 &3180858952124059218
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6709848092306188837}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 0.3, y: 0.5, z: 1.5000001}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: 0, y: 0.5, z: 0}
+  m_TimeToStationary: 0.5

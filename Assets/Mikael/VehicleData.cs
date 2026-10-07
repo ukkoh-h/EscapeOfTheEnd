@@ -5,6 +5,7 @@ public class VehicleData : ScriptableObject
 {
   public GameObject vehiclePrefab;
     public Vector3 modelRotationOffset;
+    public Vector3 modelPositionOffset;
 
     public string vehicleName;
     public float health;

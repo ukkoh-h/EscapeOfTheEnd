@@ -23,6 +23,8 @@ public class NpcBehaviour: MonoBehaviour
     //public float speed;
     public List<GameObject> wayPoints;
     public GameObject carBody;
+    public GameObject smoke;
+    //public GameObject dangerClose;
     private Vector3 target;
     public NpcSpawner spawner;
     private Transform player;
@@ -31,6 +33,7 @@ public class NpcBehaviour: MonoBehaviour
     private bool collisionSpeedBoost;
     private bool firstReact = true;
     private bool offRoad;
+    private bool checkingForDanger;
     private Rigidbody rb;
     private float roll;
 
@@ -70,6 +73,7 @@ public class NpcBehaviour: MonoBehaviour
                 maxSpeed = 0;
                 if(collidedWithPlayer)navAgent.speed = 1;else navAgent.speed = maxSpeed;
                 //currentSpeed = Mathf.MoveTowards(currentSpeed, 0f, 1000f * Time.fixedDeltaTime);
+                smoke.SetActive(true);
             }
 
             if (start)
@@ -78,9 +82,9 @@ public class NpcBehaviour: MonoBehaviour
                 start = false;
             } else
             {
-                currentSpeed = Mathf.MoveTowards(currentSpeed, maxSpeed, acceleration * Time.fixedDeltaTime);
+                currentSpeed = Mathf.MoveTowards(currentSpeed, maxSpeed, acceleration * Time.deltaTime);
             }
-            rb.linearVelocity = transform.forward * currentSpeed/2;
+            //rb.linearVelocity = transform.forward * currentSpeed/2;
             navAgent.speed = currentSpeed*2;
             //transform.Translate(Vector3.forward * currentSpeed * Time.fixedDeltaTime);
             //rb.AddForce(Vector3.forward * currentSpeed * Time.fixedDeltaTime);
@@ -172,6 +176,7 @@ public class NpcBehaviour: MonoBehaviour
             WaypointTrigger();
         }
         collisionSpeedBoost=true;
+        checkingForDanger = false;
     }
     private IEnumerator RollSequence()
     {
@@ -186,7 +191,7 @@ public class NpcBehaviour: MonoBehaviour
     }
     private IEnumerator SlowDownSequence()
     {
-        Debug.Log("Geting Slowed");
+        //Debug.Log("Geting Slowed");
         while (offRoad)
         {
             if (currentSpeed>maxSpeed/5)currentSpeed /= 1.5f;
@@ -202,5 +207,10 @@ public class NpcBehaviour: MonoBehaviour
     {
         //color = new Color(Random.Range(0f,1f), Random.Range(0f,1f), Random.Range(0f,1f));
         carBody.GetComponent<MeshRenderer>().materials[0].color = color.color;
+    }
+    public void DangerCheck(bool entered)
+    {
+        if(entered)checkingForDanger = true;
+        else if (checkingForDanger) Debug.Log("exit without crash");
     }
 }

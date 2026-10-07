@@ -44,17 +44,20 @@ public class ObstacleSpawner : MonoBehaviour
         {
             GameObject spawnPoint = spawnPointRows[Random.Range(0,spawnPointRows.Count)];
             spawnPointRows.Remove(spawnPoint);
+            int obstacleSelect = Random.Range(0,obstaclePrefabs.Length);
             float xPosition = spawnPoint.transform.position.x + Random.Range(-8.5f,8.5f);
             float zPosition = Random.Range(-10f,10f);
-            float yRotation = Random.Range(-180,180);
-            int obstacleSelect = Random.Range(0,obstaclePrefabs.Length);
-            Debug.Log(obstacleSelect);
+            float yRotation = Random.Range(-180f,180f);
             if (splitRoad)
             {
                 if(Random.Range(0,2)>0) xPosition = spawnPoint.transform.position.x + Random.Range(-1.75f,1.75f);
                 else xPosition = spawnPoint.transform.position.x * -1 + Random.Range(-1.75f,1.75f);
             }
-            if(obstacleSelect == 0) yRotation = Random.Range(75,105);
+            if(obstacleSelect == 0) 
+            {
+                yRotation = Random.Range(80f,100f);
+                //Debug.Log(yRotation);
+            }
             GameObject obstacle = Instantiate(obstaclePrefabs[obstacleSelect], new Vector3(spawnPoint.transform.position.x + xPosition, spawnPoint.transform.position.y+0.1f, spawnPoint.transform.position.z + zPosition), Quaternion.Euler(0, yRotation, 0));
             spawnedObstacles.Add(obstacle);
         }

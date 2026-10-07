@@ -32,7 +32,9 @@ public class Player_movement : MonoBehaviour
     private bool offRoad;
     private GameObject spawnedModel;
     private bool hasAura = false;
-
+    private bool hasNormalTyres = true;
+    private bool hasOffRoadTyres = false;
+    private bool hasAirTyres = false;
 
     private void Start()
     {
@@ -197,8 +199,9 @@ public class Player_movement : MonoBehaviour
             if (spawnedModel != null) Destroy(spawnedModel);
             Transform spawnParent = modelSpawnPoint != null ? modelSpawnPoint : transform;
             spawnedModel = Instantiate(Stattit.instance.activeModelPrefab, spawnParent);
-            spawnedModel.transform.localPosition = Vector3.zero;
+            spawnedModel.transform.localPosition = Vector3.zero + Stattit.instance.activeModelPositionOffset;
             spawnedModel.transform.localRotation = Quaternion.Euler(Stattit.instance.activeModelRotationOffset);
+            
 
         }
     }
@@ -236,5 +239,12 @@ public class Player_movement : MonoBehaviour
     {
         spawnedModel.GetComponent<PlayerUpgradeVisual>().AddAura();
         hasAura = true;
+    }
+    public void SwitchTires()
+    {
+        spawnedModel.GetComponent<PlayerUpgradeVisual>().SwitchTires();
+        hasNormalTyres = !hasNormalTyres;
+        hasOffRoadTyres = !hasOffRoadTyres;
+        hasAirTyres = !hasAirTyres;
     }
 }
