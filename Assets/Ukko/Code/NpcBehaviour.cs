@@ -78,9 +78,9 @@ public class NpcBehaviour: MonoBehaviour
                 start = false;
             } else
             {
-                currentSpeed = Mathf.MoveTowards(currentSpeed, maxSpeed, acceleration * Time.fixedDeltaTime);
+                currentSpeed = Mathf.MoveTowards(currentSpeed, maxSpeed, acceleration * Time.deltaTime);
             }
-            rb.linearVelocity = transform.forward * currentSpeed/2;
+            //rb.linearVelocity = transform.forward * currentSpeed/2;
             navAgent.speed = currentSpeed*2;
             //transform.Translate(Vector3.forward * currentSpeed * Time.fixedDeltaTime);
             //rb.AddForce(Vector3.forward * currentSpeed * Time.fixedDeltaTime);
