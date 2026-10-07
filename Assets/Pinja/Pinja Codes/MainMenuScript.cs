@@ -35,7 +35,6 @@ public class MainMenuScript : MonoBehaviour
     // BUTTON
     public void OnClickMoveToCarSelection()
     {
-        MoveCamera();
         AudioManager.audioManager.PlaySFX("Button");
         MainMenu.SetActive(false);
         CarSelection.SetActive(true);
@@ -43,7 +42,6 @@ public class MainMenuScript : MonoBehaviour
 
     public void OnClickGoBack()
     {
-        MoveCameraBack();
         AudioManager.audioManager.PlaySFX("Button");
         MainMenu.SetActive(true);
         CarSelection.SetActive(false);
@@ -171,16 +169,6 @@ public class MainMenuScript : MonoBehaviour
         SettingsButton.interactable = true;
         CreditsButton.interactable = true;
         QuitButton.interactable = true;
-    }
-
-    public void MoveCamera()
-    {
-        MenuCamera.transform.Rotate(0, -90, 0);
-    }
-
-    public void MoveCameraBack()
-    {
-        MenuCamera.transform.Rotate(0, 90, 0);
     }
 
 

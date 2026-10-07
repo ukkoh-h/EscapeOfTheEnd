@@ -11,6 +11,7 @@ public class TheDoom : MonoBehaviour
     public GameObject DoomStartingPosition;
     public float baseSpeed = 10;
     public float accelaration;
+    public float currentSpeed;
 
     public UIManager UIManager;
 
@@ -25,6 +26,8 @@ public class TheDoom : MonoBehaviour
     {
         // Makes The Doom move
         DoomAccelaration();
+
+        calculateCurrentSpeed();
 
     }
 
@@ -64,7 +67,12 @@ public class TheDoom : MonoBehaviour
             doomRb.AddForce(0, 0, (baseSpeed + accelaration) * Time.deltaTime);
         }
         
+        
+    }
 
+    public void calculateCurrentSpeed()
+    {
+        currentSpeed = (baseSpeed + accelaration) * Time.deltaTime;
     }
 
 

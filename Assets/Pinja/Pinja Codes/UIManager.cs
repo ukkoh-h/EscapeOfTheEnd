@@ -15,6 +15,7 @@ public class UIManager : MonoBehaviour
     public GameObject GasStationMenu;
     public GameObject PauseMenu;
     public GameObject SettingsMenu;
+    public GameObject HUD;
 
     // Doom HUD stuff
     public Slider _DoomDistanceSlider;
@@ -90,8 +91,17 @@ public class UIManager : MonoBehaviour
         MaxSpeed.text = "Max Speed: " + player.maxSpeed.ToString(format: "F0");
         Accelaration.text = "Accelaration: " + player.acceleration.ToString(format: "F1");
         DistanceDrivenText.text = "Distance driven: " + PinjaLogicScript.LogicScript.distanceDriven.ToString(format: "F0");
-        doomDistance.text = "Time Left: " + PinjaLogicScript.LogicScript.TimeD.ToString(format: "F1");
         _DoomDistanceSlider.value = PinjaLogicScript.LogicScript.distance;
+        doomDistance.text = "Time Left: " + PinjaLogicScript.LogicScript.TimeD.ToString(format: "F1");
+
+       /* if (PinjaLogicScript.LogicScript.TimeD >= 60)
+        {
+            doomDistance.text = "Time Left: " + PinjaLogicScript.LogicScript.TimeD.ToString(format: "F1") + "min";
+        }
+        else
+        {
+            doomDistance.text = "Time Left: " + PinjaLogicScript.LogicScript.TimeD.ToString(format: "F1" + "sec");
+        } */
     }
 
     // BUTTON
@@ -122,6 +132,7 @@ public class UIManager : MonoBehaviour
         AudioManager.audioManager.PlaySFX("Button");
         PauseManager.ResumeGame();
         GasStationMenu.SetActive(false);
+        HUD.SetActive(true);
         TyreUpgrades1.SetActive(false);
         TyreUpgrades2.SetActive(false);
         TyreUpgrades3.SetActive(false);
