@@ -10,7 +10,7 @@ public class ProceduralMapGen : MonoBehaviour
     //public GameObject[] desertTilePrefabs;
     public GameObject cityGasStationTilePrefab;
     //public GameObject desertGasStationTilePrefab;
-    private int maxTileCount = 3;
+    private int maxTileCount = 4;
     private int currentTileCount = 0;
     private int currentGasStationTileCount = 0;
     private int tilesBeforeGastation = 3;
@@ -49,7 +49,7 @@ public class ProceduralMapGen : MonoBehaviour
 
     public void CheckDistance()
     {
-        if (Mathf.Abs(zPos - player.transform.position.z) < 750)
+        if ((zPos - player.transform.position.z) < 750)
         {
             //if(biomeCount >= 20) city =! city;
             DestroyTiles();
