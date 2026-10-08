@@ -87,4 +87,8 @@ public class Upgrade : MonoBehaviour
     {
         player.AddSpikes();
     }
+    public void NitroUpgrade() 
+    {
+        player.AddNitro();
+    }
 }
