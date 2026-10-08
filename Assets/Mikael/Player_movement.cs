@@ -254,7 +254,7 @@ public class Player_movement : MonoBehaviour
         spawnedModel.GetComponent<PlayerUpgradeVisual>().AddArmor();
 
         float armorHealthIncrease = 50f;
-        health += armorHealthIncrease;
+        Stattit.instance.health += armorHealthIncrease;
         currenthealth += armorHealthIncrease;
     }
     public void AddAura()
@@ -265,9 +265,29 @@ public class Player_movement : MonoBehaviour
     public void SwitchTires()
     {
         spawnedModel.GetComponent<PlayerUpgradeVisual>().SwitchTires();
-        hasNormalTyres = !hasNormalTyres;
-        hasOffRoadTyres = !hasOffRoadTyres;
-        hasAirTyres = !hasAirTyres;
+       
+
+    }
+    public void AddNormalTyres()
+    {
+        hasOffRoadTyres = false;
+        hasNormalTyres = true;
+        hasAirTyres = false;
+        SwitchTires();
+    }
+    public void AddOffroadTyres()
+    {
+        hasOffRoadTyres = true;
+        hasNormalTyres = false;
+        hasAirTyres = false;
+        SwitchTires();
+    }
+    public void AddAirTyres()
+    {
+        hasOffRoadTyres = false;
+        hasNormalTyres = false;
+        hasAirTyres = true;
+        SwitchTires();
     }
     public void GainNitro(float nitro)
     {

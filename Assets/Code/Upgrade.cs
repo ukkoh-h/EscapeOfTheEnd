@@ -37,7 +37,7 @@ public class Upgrade : MonoBehaviour
     }
 
     public void NormalTyresUpgrade()
-    {
+    {   player.AddNormalTyres();
         //BetterTyres.SetActive(false);
         UsingNormalTyres = true;
         UsingAirTyres = false;
@@ -45,7 +45,7 @@ public class Upgrade : MonoBehaviour
     }
 
     public void AirTyresUpgrade()
-    {
+    {   player.AddAirTyres();
         //BetterTyres.SetActive(true);
         UsingNormalTyres = false;
         UsingAirTyres = true;
@@ -53,7 +53,7 @@ public class Upgrade : MonoBehaviour
     }
 
     public void OffRoadTyresUpgrade()
-    {
+    {   player.AddOffroadTyres();
         //BetterTyres.SetActive(true);
         UsingNormalTyres = false;
         UsingAirTyres = false;
