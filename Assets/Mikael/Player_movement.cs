@@ -103,7 +103,7 @@ public class Player_movement : MonoBehaviour
     {
         bool isPressingForward = Input.GetKey("w");
         bool isPressingBackward = Input.GetKey("s");
-        bool ispressing = Input.GetKey("space");
+        bool ispressing = Input.GetKey("space")|| Input.GetKey(KeyCode.LeftShift)
 
         float targetSpeed = 0f;
         float currentRate = deceleration;
