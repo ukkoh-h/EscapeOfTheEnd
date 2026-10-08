@@ -23,6 +23,7 @@ public class UIManager : MonoBehaviour
     // Doom HUD stuff
     public Slider _DoomDistanceSlider;
     public Text doomDistance;
+    public Slider _HealthBar;
 
     // Timer HUD
    // public Text PlayedTime;
@@ -218,7 +219,7 @@ public class UIManager : MonoBehaviour
         AudioManager.audioManager.PlaySFX("Button");
         boostButton.interactable = false;
         blackBar1.SetActive(true);
-
+        Upgrades.NitroUpgrade();
     }
 
     // BUTTON
