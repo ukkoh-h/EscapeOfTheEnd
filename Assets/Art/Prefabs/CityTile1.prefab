@@ -477,9 +477,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ObstacleSpawner
   obstaclePrefabs:
   - {fileID: 8463754138235810735, guid: 9f697c223569f9443850e653d6f5ebf4, type: 3}
-  - {fileID: 2011609036359419568, guid: 617be984ec31e1445a50caf65df15382, type: 3}
+  - {fileID: 9066008763676387601, guid: 553bccb691de302469ec41f1b4a82ddf, type: 3}
   - {fileID: 6616606287936496374, guid: e93db5604279548499cf14e5279bbaf6, type: 3}
   - {fileID: 5866062179602144752, guid: 0d56991ef07adb14992fcd090f8dc87a, type: 3}
+  - {fileID: 6414753862233198967, guid: d6bd4792262ba8549b48f8eda824f585, type: 3}
+  - {fileID: 2973027798135053768, guid: 97821d6417618af46bcd56475c81b3b1, type: 3}
   splitRoad: 0
   spawnPoint1: {fileID: 3914873826603207703}
   spawnPoint2: {fileID: 2638114084889699036}
