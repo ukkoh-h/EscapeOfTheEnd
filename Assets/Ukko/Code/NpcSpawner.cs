@@ -27,6 +27,7 @@ public class NpcSpawner : MonoBehaviour
         private int maxCarCount = 12;
         private bool highSpeed;
         private bool notSpawning = true;
+        private bool hasAura;
 
         private void Start()
         {
@@ -49,6 +50,11 @@ public class NpcSpawner : MonoBehaviour
         {
                 if (wayPoints1.Count>0)CheckDistance();
                 if (carCount<maxCarCount&&notSpawning)SpawnNpc();
+                if (!hasAura&&player.GetComponent<Player_movement>().CheckAura())
+                {
+                        hasAura = true;
+                        AuraUpdate();
+                }
         }
 
         private void CheckDistance()
@@ -196,27 +202,27 @@ public class NpcSpawner : MonoBehaviour
                 {
                         case 0:
                                 npcOnRoute1.Add(npc);
-                                npc.GetComponent<NpcBehaviour>().StartUp(route, npcOnRoute1.Count-1, speed,wayPoints1, this, player.transform);
+                                npc.GetComponent<NpcBehaviour>().StartUp(route, npcOnRoute1.Count-1, speed,wayPoints1, this, player.transform, hasAura);
                         break;
                         case 1:
                                 npcOnRoute2.Add(npc);
-                                npc.GetComponent<NpcBehaviour>().StartUp(route, npcOnRoute2.Count-1, speed,wayPoints2,this, player.transform);
+                                npc.GetComponent<NpcBehaviour>().StartUp(route, npcOnRoute2.Count-1, speed,wayPoints2,this, player.transform, hasAura);
                         break;
                         case 2:
                                 npcOnRoute3.Add(npc);
-                                npc.GetComponent<NpcBehaviour>().StartUp(route, npcOnRoute3.Count-1, speed,wayPoints3,this, player.transform);
+                                npc.GetComponent<NpcBehaviour>().StartUp(route, npcOnRoute3.Count-1, speed,wayPoints3,this, player.transform, hasAura);
                         break;
                         case 3:
                                 npcOnRoute4.Add(npc);
-                                npc.GetComponent<NpcBehaviour>().StartUp(route, npcOnRoute4.Count-1, speed,wayPoints4,this,player.transform);
+                                npc.GetComponent<NpcBehaviour>().StartUp(route, npcOnRoute4.Count-1, speed,wayPoints4,this,player.transform, hasAura);
                         break;
                         case 4:
                                 npcOnRoute5.Add(npc);
-                                npc.GetComponent<NpcBehaviour>().StartUp(route, npcOnRoute5.Count-1, speed,wayPoints5,this, player.transform);
+                                npc.GetComponent<NpcBehaviour>().StartUp(route, npcOnRoute5.Count-1, speed,wayPoints5,this, player.transform, hasAura);
                         break;
                         case 5:
                                 npcOnRoute6.Add(npc);
-                                npc.GetComponent<NpcBehaviour>().StartUp(route, npcOnRoute6.Count-1, speed,wayPoints6,this, player.transform);
+                                npc.GetComponent<NpcBehaviour>().StartUp(route, npcOnRoute6.Count-1, speed,wayPoints6,this, player.transform, hasAura);
                         break;
 
                 }
@@ -372,5 +378,33 @@ public class NpcSpawner : MonoBehaviour
                         break;
 
                 }
+        }
+        private void AuraUpdate()
+        {
+             foreach (var npc in npcOnRoute1)
+             {
+                npc.GetComponent<NpcBehaviour>().UpdateAuraSitsuation();
+             }
+                foreach (var npc in npcOnRoute2)
+             {
+                npc.GetComponent<NpcBehaviour>().UpdateAuraSitsuation();
+             }
+             foreach (var npc in npcOnRoute3)
+             {
+                npc.GetComponent<NpcBehaviour>().UpdateAuraSitsuation();
+             }
+             foreach (var npc in npcOnRoute4)
+             {
+                npc.GetComponent<NpcBehaviour>().UpdateAuraSitsuation();
+             }
+             foreach (var npc in npcOnRoute5)
+             {
+                npc.GetComponent<NpcBehaviour>().UpdateAuraSitsuation();
+             }
+             foreach (var npc in npcOnRoute6)
+             {
+                npc.GetComponent<NpcBehaviour>().UpdateAuraSitsuation();
+             }   
+             
         }  
 }

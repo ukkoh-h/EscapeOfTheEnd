@@ -39,22 +39,23 @@ public class Prices : MonoBehaviour
 
     void CheckIfExists()
     {
-        if (!player_movement)
+        if (!player_movement && GameObject.FindGameObjectWithTag("Player"))
         {
             player_movement = GameObject.FindGameObjectWithTag("Player").GetComponent<Player_movement>();
         }
 
-        if (!RepairPriceText)
+        if (!RepairPriceText && GameObject.FindGameObjectWithTag("RepairPriceText"))
         {
-            RepairPriceText = GameObject.FindGameObjectWithTag("RepairPriceText").GetComponent<Text>();
+            
+           RepairPriceText = GameObject.FindGameObjectWithTag("RepairPriceText").GetComponent<Text>();
         }
 
-        if (!SpeedPriceText)
+        if (!SpeedPriceText && GameObject.FindGameObjectWithTag("SpeedPriceText"))
         {
             SpeedPriceText = GameObject.FindGameObjectWithTag("SpeedPriceText").GetComponent<Text>();
         }
 
-        if (!AccelarationPriceText)
+        if (!AccelarationPriceText && GameObject.FindGameObjectWithTag("AccelarationPriceText"))
         {
             AccelarationPriceText = GameObject.FindGameObjectWithTag("AccelarationPriceText").GetComponent<Text>();
         }

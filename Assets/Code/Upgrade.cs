@@ -25,12 +25,12 @@ public class Upgrade : MonoBehaviour
 
     void CheckIfExists()
     {
-        if (!player)
+        if (!player && GameObject.FindGameObjectWithTag("Player"))
         {
             player = GameObject.FindGameObjectWithTag("Player").GetComponent<Player_movement>();
         }
 
-        if (!storePrices)
+        if (!storePrices && GameObject.FindGameObjectWithTag("Prices"))
         {
             storePrices = GameObject.FindGameObjectWithTag("Prices").GetComponent<Prices>();
         }
