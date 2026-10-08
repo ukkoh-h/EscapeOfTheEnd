@@ -52,6 +52,9 @@ public class MainMenuScript : MonoBehaviour
         AudioManager.audioManager.PlaySFX("Button");
         MainMenu.SetActive(true);
         CarSelection.SetActive(false);
+        Car_1onScreen.SetActive(false);
+        Car_2onScreen.SetActive(false);
+        Car_3onScreen.SetActive(false);
     }
 
     public void OnClickStartGame()

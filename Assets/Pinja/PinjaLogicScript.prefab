@@ -44,12 +44,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9585e1fb873061e4d9078e2d157152d4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  maxSpeedPrice: 0
-  accelarationPrice: 0
-  tyrePrice: 0
-  bumperPrice: 0
-  spikesPrice: 3
-  armorPrice: 0
+  player_movement: {fileID: 0}
+  SpeedPriceMultp: 0.1
+  AccelarationPriceMultp: 0.1
+  maxSpeedPrice: 100
+  accelarationPrice: 100
+  repairPrice: 0
+  currentHealth: 0
+  tyrePrice: 300
+  bumperPrice: 500
+  spikesPrice: 500
+  armorPrice: 500
+  RepairPriceText: {fileID: 0}
+  SpeedPriceText: {fileID: 0}
+  AccelarationPriceText: {fileID: 0}
 --- !u!1 &2341346367239867652
 GameObject:
   m_ObjectHideFlags: 0
@@ -94,6 +102,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9a065c8706d8f9c4db693a3ca27fe27c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Upgrade
+  storePrices: {fileID: 0}
   speedMultiplier: 0.2
   accelerationMultiplier: 0.2
   player: {fileID: 0}

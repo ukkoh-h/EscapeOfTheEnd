@@ -2,6 +2,9 @@ using UnityEngine;
 
 public class Upgrade : MonoBehaviour
 {
+
+    public Prices storePrices;
+
     public float speedMultiplier = 0.1f;
     public float accelerationMultiplier = 0.1f;
     public Player_movement player;
@@ -15,13 +18,19 @@ public class Upgrade : MonoBehaviour
     public bool UsingAirTyres;
     public bool UsingOffRoadTyres;
 
+    void Start()
+    {
+        
+    }
     public void SpeedUp()
     {
         player.Speed(speedMultiplier);
+        storePrices.UpSpeedPrice();
     }
     public void AccelerationUp()
     {
         player.Acceleration(accelerationMultiplier);
+        storePrices.UpAccelarationPrice();
     }
 
     public void AuraBumperUpgrade()
