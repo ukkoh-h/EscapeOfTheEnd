@@ -31,6 +31,7 @@ public class Player_movement : MonoBehaviour
     private float nitroFuelRegenrate = 10f;
     private float currentNitrofuel;
     private float healthPercent;
+    private bool isNitroActive = false;
     private bool isBoosting = false;
     private bool StatsSet;
     private bool offRoad;
@@ -103,7 +104,7 @@ public class Player_movement : MonoBehaviour
     {
         bool isPressingForward = Input.GetKey("w");
         bool isPressingBackward = Input.GetKey("s");
-        bool ispressing = Input.GetKey("space");
+        bool ispressing = Input.GetKey("space") || Input.GetKey(KeyCode.LeftShift);
 
         float targetSpeed = 0f;
         float currentRate = deceleration;
@@ -117,7 +118,7 @@ public class Player_movement : MonoBehaviour
         float healthAffectedMaxSpeed = Mathf.Lerp(minAllowedspeed, maxSpeed, healthPercent);
 
         
-        if (ispressing && isPressingForward && currentNitrofuel > 0) 
+        if (isNitroActive && ispressing && isPressingForward && currentNitrofuel > 0) 
         {
             isBoosting = true;
             if(nitroTrail!=null)nitroTrail.SetActive(true);
@@ -245,6 +246,10 @@ public class Player_movement : MonoBehaviour
         offRoad=offroad;
         if(offroad)StartCoroutine(SlowDownSequence());
     }
+    public void AddNitro()
+    {
+        isNitroActive = true;
+    }
     public void AddSpikes()
     {
         spawnedModel.GetComponent<PlayerUpgradeVisual>().AddSpikes();
@@ -253,7 +258,7 @@ public class Player_movement : MonoBehaviour
     {
         spawnedModel.GetComponent<PlayerUpgradeVisual>().AddArmor();
 
-        float armorHealthIncrease = 50f;
+        float armorHealthIncrease = 20f;
         Stattit.instance.health += armorHealthIncrease;
         currenthealth += armorHealthIncrease;
     }

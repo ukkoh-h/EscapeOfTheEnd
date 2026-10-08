@@ -35,7 +35,10 @@ public class NpcBehaviour: MonoBehaviour
     private bool firstReact = true;
     private bool offRoad;
     private bool checkingForDanger;
-    private Rigidbody rb;
+    private bool dangerCooldown;
+    private bool drilled;
+    private bool hasAura;
+    //private Rigidbody rb;
     private float roll;
 
 
@@ -44,7 +47,7 @@ public class NpcBehaviour: MonoBehaviour
         if (wayPoints.Count>0)WaypointTrigger();
         navAgent = GetComponent<NavMeshAgent>();
         //navAgent.speed = maxSpeed;
-        rb = GetComponent<Rigidbody>();
+        //rb = GetComponent<Rigidbody>();
         //wayPoints = spawner.GetWaypoints(carRoute);
     }
 
@@ -59,6 +62,13 @@ public class NpcBehaviour: MonoBehaviour
         if (player != null)
         {
             if(player.position.z-transform.position.z>despawnPointBack||transform.position.z-player.position.z>despawnPointFront) Despawn();
+        }
+        if (drilled&&!shutDown)
+        {
+            player.GetComponent<Player_movement>().GainNitro(15);
+            //Debug.Log("drilled");
+            collidedWithPlayer = true;
+            shutDown = true;
         }
         if (wayPoints.Count>0) {
             //if (target==null)WaypointTrigger();
@@ -95,7 +105,21 @@ public class NpcBehaviour: MonoBehaviour
     }
     private void OnCollisionEnter(Collision collision)
     {
-        if(collision.gameObject.CompareTag("Player")) collidedWithPlayer=true;
+        if(collision.gameObject.CompareTag("Player")&&!collidedWithPlayer&&!shutDown) 
+        {
+            collidedWithPlayer=true;
+            player.GetComponent<Player_movement>().GainNitro(10);
+            //Debug.Log("nitro gained 10");
+        }
+        else if (collision.gameObject.CompareTag("movable")&&!collidedWithPlayer)
+        {
+            if(collision.gameObject.GetComponent<NpcBehaviour>().CollidedWithPlayerCheck())
+            {
+                player.GetComponent<Player_movement>().GainNitro(5);
+                collidedWithPlayer=true;
+                //Debug.Log("nitro gained 5");
+            }
+        }
         shutDown = true;
     }
     public void WaypointTrigger() 
@@ -107,10 +131,10 @@ public class NpcBehaviour: MonoBehaviour
 		                            wayPoints[0].transform.position /*+ wayPoints[0].transform.forward*/, 
 		                            Random.value);
         }
-        else
+        else if (!drilled)
         {
             float turnDir=0;
-            if (transform.position.z-player.position.z>=4.5)turnDir = (10f+Random.Range(0,20)) * (Random.Range(0,2)*2-1);
+            if (transform.position.z-player.position.z>=4.5&&!hasAura)turnDir = (10f+Random.Range(0,20)) * (Random.Range(0,2)*2-1);
             else if (transform.position.z-player.position.z>=3&&transform.position.x>player.position.x)turnDir =(10f+Random.Range(0,20))*-1;
             else if (transform.position.z-player.position.z>=3&&transform.position.x<player.position.x)turnDir =10f+Random.Range(0,20);
             else if (transform.position.x>player.position.x) turnDir =10f+Random.Range(0,20);
@@ -118,6 +142,10 @@ public class NpcBehaviour: MonoBehaviour
             //Debug.Log(turnDir);
             target = new Vector3(transform.position.x + turnDir, 0, transform.position.z + Random.Range(10,40));
             //Debug.Log(transform.position.z-player.position.z);
+        }
+        else
+        {
+            StartCoroutine(WaitedTurnSequence());
         }
         //Debug.Log("Waypoint"+wayPoints[0].transform.position);
 	}
@@ -156,7 +184,11 @@ public class NpcBehaviour: MonoBehaviour
         carRoute = numb;
         //Debug.Log(numb + "route");
     }
-    public void StartUp(int route, int numb, float speed, List<GameObject> way, NpcSpawner spawn, Transform playerPos)
+    public void UpdateAuraSitsuation()
+    {
+        hasAura = true;
+    }
+    public void StartUp(int route, int numb, float speed, List<GameObject> way, NpcSpawner spawn, Transform playerPos, bool aura)
     {
         carRoute = route;
         carNumb = numb;
@@ -164,6 +196,7 @@ public class NpcBehaviour: MonoBehaviour
         wayPoints = way;
         spawner = spawn;
         player = playerPos;
+        hasAura = aura;
     }
     private void RouteSwitch()
     {
@@ -191,6 +224,26 @@ public class NpcBehaviour: MonoBehaviour
             RouteSwitch();
         }
     }
+    private IEnumerator DangerCooldownSequence()
+    {
+        dangerCooldown = true;
+        yield return new WaitForSeconds(1);
+        dangerCooldown = false;
+    }
+    private IEnumerator DrillingSequence()
+    {
+        //Debug.Log("drilling started");
+        yield return new WaitForSeconds(0.5f);
+        drilled = true;
+    }
+    private IEnumerator WaitedTurnSequence()
+    {
+        yield return new WaitForSeconds(1);
+        float turnDir=0;
+        if (transform.position.z-player.position.z>=3&&transform.position.x>player.position.x)turnDir =10f+Random.Range(0,20);
+        else if (transform.position.z-player.position.z>=3&&transform.position.x<player.position.x)turnDir =(10f+Random.Range(0,20))*-1;
+        target = new Vector3(transform.position.x + turnDir, 0, transform.position.z + Random.Range(10,40));
+    }
     private IEnumerator SlowDownSequence()
     {
         //Debug.Log("Geting Slowed");
@@ -212,11 +265,35 @@ public class NpcBehaviour: MonoBehaviour
     }
     public void DangerCheck(bool entered)
     {
-        if(entered)checkingForDanger = true;
-        else if (checkingForDanger) Debug.Log("exit without crash");
+        if(entered&&!dangerCooldown)
+        {
+            checkingForDanger = true;
+        }
+        else if (checkingForDanger&&!dangerCooldown) 
+        {
+            player.GetComponent<Player_movement>().GainNitro(15);
+            StartCoroutine(DangerCooldownSequence());
+            //Debug.Log("nitro gained 15");
+        }
+    }
+    public void WheelSpikeCheck(bool entered)
+    {
+        if (entered&&!drilled&&!shutDown)
+        {
+            StartCoroutine(DrillingSequence());
+        }
+        else
+        {
+            StopCoroutine(DrillingSequence());
+            //Debug.Log("drill failed");
+        }
     }
     public float speedCheck()
     {
         return currentSpeed;
+    }
+    public bool CollidedWithPlayerCheck()
+    {
+        return collidedWithPlayer;
     }
 }

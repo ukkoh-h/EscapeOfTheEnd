@@ -9,6 +9,9 @@ using UnityEngine.UI;
 public class UIManager : MonoBehaviour
 {
     public Upgrade Upgrades;
+    public Prices storePrices;
+    public Player_movement playerMovement;
+    
 
     // Menus
     public GameObject GameOverMenu;
@@ -20,6 +23,7 @@ public class UIManager : MonoBehaviour
     // Doom HUD stuff
     public Slider _DoomDistanceSlider;
     public Text doomDistance;
+    public Slider _HealthBar;
 
     // Timer HUD
    // public Text PlayedTime;
@@ -38,6 +42,11 @@ public class UIManager : MonoBehaviour
     public GameObject TyreUpgrades1;
     public GameObject TyreUpgrades2;
     public GameObject TyreUpgrades3;
+
+    public GameObject blackBar1;
+    public GameObject blackBar2;
+    public GameObject blackBar3;
+    public GameObject blackBar4;
 
     // Buttons
     public Button boostButton;
@@ -84,6 +93,8 @@ public class UIManager : MonoBehaviour
                 PauseManager.PauseGame();
 
             }
+
+        storePrices.healthCheckForRepairPrice();
     }
 
     public void HUDupdates()
@@ -93,7 +104,7 @@ public class UIManager : MonoBehaviour
         DistanceDrivenText.text = "Distance driven: " + PinjaLogicScript.LogicScript.distanceDriven.ToString(format: "F0");
         _DoomDistanceSlider.value = PinjaLogicScript.LogicScript.distance;
 
-        doomDistance.text = "Distance: " + PinjaLogicScript.LogicScript.distance.ToString(format: "F0");
+        doomDistance.text = "Distance To The End: " + PinjaLogicScript.LogicScript.distance.ToString(format: "F0");
     
     }
 
@@ -137,6 +148,8 @@ public class UIManager : MonoBehaviour
     {
         AudioManager.audioManager.PlaySFX("Button");
         Debug.Log("Car Repaired");
+        playerMovement.Repair();
+
     }
 
     // BUTTON
@@ -144,7 +157,8 @@ public class UIManager : MonoBehaviour
     {
         AudioManager.audioManager.PlaySFX("Button");
         Upgrades.SpeedUp();
-       // SpeedPriceText.text = 
+        storePrices.UpSpeedPrice();
+        storePrices.priceToText();
     }
 
     // BUTTON
@@ -152,7 +166,8 @@ public class UIManager : MonoBehaviour
     {
         AudioManager.audioManager.PlaySFX("Button");
         Upgrades.AccelerationUp();
-       // AccelarationPriceText.text =
+        storePrices.UpAccelarationPrice();
+        storePrices.priceToText();
     }
 
     // BUTTON
@@ -203,7 +218,8 @@ public class UIManager : MonoBehaviour
     {
         AudioManager.audioManager.PlaySFX("Button");
         boostButton.interactable = false;
-       // PlayerPrefs.SetInt("buttonState", 1);
+        blackBar1.SetActive(true);
+        Upgrades.NitroUpgrade();
     }
 
     // BUTTON
@@ -212,6 +228,7 @@ public class UIManager : MonoBehaviour
         AudioManager.audioManager.PlaySFX("Button");
         Upgrades.AuraBumperUpgrade();
         bumperButton.interactable = false;
+        blackBar2.SetActive(true);
     }
 
     // BUTTON
@@ -220,6 +237,7 @@ public class UIManager : MonoBehaviour
         AudioManager.audioManager.PlaySFX("Button");
         Upgrades.SpikesUpgrade();
         spikesButton.interactable = false;
+        blackBar3.SetActive(true);
     }
 
     // BUTTON
@@ -228,6 +246,7 @@ public class UIManager : MonoBehaviour
         AudioManager.audioManager.PlaySFX("Button");
         Upgrades.ArmorUpgrade();
         armorButton.interactable = false;
+        blackBar4.SetActive(true);
     }
 
 
@@ -327,4 +346,5 @@ public class UIManager : MonoBehaviour
         AudioManager.audioManager.PlaySFX("Button");
         SceneManager.LoadScene("MainMenu");
     }
+
 }

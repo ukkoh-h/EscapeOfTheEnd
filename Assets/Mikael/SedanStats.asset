@@ -17,6 +17,6 @@ MonoBehaviour:
   modelPositionOffset: {x: 0, y: 0.5, z: 0}
   vehicleName: Sedan
   health: 80
-  maxSpeed: 25
-  acceleration: 30
+  maxSpeed: 30
+  acceleration: 35
   brakeForce: 45

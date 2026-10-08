@@ -16,6 +16,10 @@ public class MainMenuScript : MonoBehaviour
     public GameObject Car_2onScreen;
     public GameObject Car_3onScreen;
 
+    public GameObject Car_1;
+    public GameObject Car_2;
+    public GameObject Car_3;
+
     public Button StartButton;
     public Button SettingsButton;
     public Button CreditsButton;
@@ -44,6 +48,7 @@ public class MainMenuScript : MonoBehaviour
         MainMenu.SetActive(false);
         CarSelection.SetActive(true);
         Car_1onScreen.SetActive(true);
+        Car_1.SetActive(true);
         
     }
 
@@ -52,6 +57,12 @@ public class MainMenuScript : MonoBehaviour
         AudioManager.audioManager.PlaySFX("Button");
         MainMenu.SetActive(true);
         CarSelection.SetActive(false);
+        Car_1onScreen.SetActive(false);
+        Car_2onScreen.SetActive(false);
+        Car_3onScreen.SetActive(false);
+        Car_1.SetActive(false);
+        Car_2.SetActive(false);
+        Car_3.SetActive(false);
     }
 
     public void OnClickStartGame()
@@ -186,6 +197,9 @@ public class MainMenuScript : MonoBehaviour
         Car_1onScreen.SetActive(true);
         Car_2onScreen.SetActive(false);
         Car_3onScreen.SetActive(false);
+        Car_1.SetActive(true);
+        Car_2.SetActive(false);
+        Car_3.SetActive(false);
     }
     public void OnClickCar2()
     {
@@ -193,6 +207,9 @@ public class MainMenuScript : MonoBehaviour
         Car_1onScreen.SetActive(false);
         Car_2onScreen.SetActive(true);
         Car_3onScreen.SetActive(false);
+        Car_1.SetActive(false);
+        Car_2.SetActive(true);
+        Car_3.SetActive(false);
     }
     public void OnClickCar3()
     {
@@ -200,6 +217,9 @@ public class MainMenuScript : MonoBehaviour
         Car_1onScreen.SetActive(false);
         Car_2onScreen.SetActive(false);
         Car_3onScreen.SetActive(true);
+        Car_1.SetActive(false);
+        Car_2.SetActive(false);
+        Car_3.SetActive(true);
     }
 
 

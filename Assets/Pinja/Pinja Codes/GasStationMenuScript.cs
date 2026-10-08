@@ -6,7 +6,9 @@ public class GasStationMenuScript : MonoBehaviour
 {
     public UIManager UIManager;
     public Upgrade Upgrades;
-    
+    public Prices storePrices;
+
+
 
     private void OnTriggerEnter(Collider collision)
     {
@@ -15,6 +17,8 @@ public class GasStationMenuScript : MonoBehaviour
             PauseManager.PauseGame();
             UIManager.GasStationMenu.SetActive(true);
             UIManager.HUD.SetActive(false);
+            storePrices.priceToText();
+            
 
             if (Upgrades.UsingNormalTyres)
             {

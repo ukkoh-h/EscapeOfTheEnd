@@ -1,20 +1,90 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 public class Prices : MonoBehaviour
 {
-    public static Prices storePrices;
+
+    public Player_movement player_movement;
+
+    public float SpeedPriceMultp = 2f;
+    public float AccelarationPriceMultp = 2f;
 
     // changing
     public float maxSpeedPrice;
     public float accelarationPrice;
+    public float repairPrice;
+    public float currentHealth;
 
     // always same
-    public float tyrePrice = 0;
-    public float bumperPrice = 0;
-    public float spikesPrice = 0;
-    public float armorPrice = 0;
+    public float tyrePrice = 500;
+    public float bumperPrice = 500;
+    public float spikesPrice = 500;
+    public float armorPrice = 500;
+
+    public Text RepairPriceText;
+    public Text SpeedPriceText;
+    public Text AccelarationPriceText;
 
 
+    void Start()
+    {
+        maxSpeedPrice = 200f;
+        accelarationPrice = 200f;
 
+    }
+    void Update()
+    {
+        CheckIfExists();
+    }
+
+    void CheckIfExists()
+    {
+        if (!player_movement && GameObject.FindGameObjectWithTag("Player"))
+        {
+            player_movement = GameObject.FindGameObjectWithTag("Player").GetComponent<Player_movement>();
+        }
+
+        if (!RepairPriceText && GameObject.FindGameObjectWithTag("RepairPriceText"))
+        {
+            
+           RepairPriceText = GameObject.FindGameObjectWithTag("RepairPriceText").GetComponent<Text>();
+        }
+
+        if (!SpeedPriceText && GameObject.FindGameObjectWithTag("SpeedPriceText"))
+        {
+            SpeedPriceText = GameObject.FindGameObjectWithTag("SpeedPriceText").GetComponent<Text>();
+        }
+
+        if (!AccelarationPriceText && GameObject.FindGameObjectWithTag("AccelarationPriceText"))
+        {
+            AccelarationPriceText = GameObject.FindGameObjectWithTag("AccelarationPriceText").GetComponent<Text>();
+        }
+
+    }
+
+    public void priceToText()
+    {
+        SpeedPriceText.text = maxSpeedPrice.ToString();
+        AccelarationPriceText.text = accelarationPrice.ToString();
+        RepairPriceText.text = repairPrice.ToString();
+
+    }
+
+    public void UpSpeedPrice()
+    {
+        maxSpeedPrice = maxSpeedPrice * SpeedPriceMultp;
+    }
+
+    public void UpAccelarationPrice()
+    {
+        accelarationPrice = accelarationPrice * AccelarationPriceMultp;
+    }
+
+
+    public void healthCheckForRepairPrice()
+    {
+       currentHealth = player_movement.HealthPercentCheck();
+        repairPrice = 100 - currentHealth * 3;
+    }
 
 }

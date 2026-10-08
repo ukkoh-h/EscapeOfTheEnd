@@ -17,6 +17,6 @@ MonoBehaviour:
   modelPositionOffset: {x: 0, y: -0.2, z: 0}
   vehicleName: Auto2
   health: 120
-  maxSpeed: 14
-  acceleration: 20
+  maxSpeed: 20
+  acceleration: 25
   brakeForce: 45

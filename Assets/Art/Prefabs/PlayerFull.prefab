@@ -2229,7 +2229,7 @@ MonoBehaviour:
   rotationSpeed: 120
   slowDownRate: 2
   nitroTrail: {fileID: 775176905150919226}
-  nitroAutoRegen: 1
+  nitroAutoRegen: 0
 --- !u!114 &985314338274557674
 MonoBehaviour:
   m_ObjectHideFlags: 0
