@@ -37,6 +37,7 @@ public class NpcBehaviour: MonoBehaviour
     private bool checkingForDanger;
     private bool dangerCooldown;
     private bool drilled;
+    private bool hasAura;
     //private Rigidbody rb;
     private float roll;
 
@@ -133,7 +134,7 @@ public class NpcBehaviour: MonoBehaviour
         else if (!drilled)
         {
             float turnDir=0;
-            if (transform.position.z-player.position.z>=4.5)turnDir = (10f+Random.Range(0,20)) * (Random.Range(0,2)*2-1);
+            if (transform.position.z-player.position.z>=4.5&&!hasAura)turnDir = (10f+Random.Range(0,20)) * (Random.Range(0,2)*2-1);
             else if (transform.position.z-player.position.z>=3&&transform.position.x>player.position.x)turnDir =(10f+Random.Range(0,20))*-1;
             else if (transform.position.z-player.position.z>=3&&transform.position.x<player.position.x)turnDir =10f+Random.Range(0,20);
             else if (transform.position.x>player.position.x) turnDir =10f+Random.Range(0,20);
@@ -183,7 +184,11 @@ public class NpcBehaviour: MonoBehaviour
         carRoute = numb;
         //Debug.Log(numb + "route");
     }
-    public void StartUp(int route, int numb, float speed, List<GameObject> way, NpcSpawner spawn, Transform playerPos)
+    public void UpdateAuraSitsuation()
+    {
+        hasAura = true;
+    }
+    public void StartUp(int route, int numb, float speed, List<GameObject> way, NpcSpawner spawn, Transform playerPos, bool aura)
     {
         carRoute = route;
         carNumb = numb;
@@ -191,6 +196,7 @@ public class NpcBehaviour: MonoBehaviour
         wayPoints = way;
         spawner = spawn;
         player = playerPos;
+        hasAura = aura;
     }
     private void RouteSwitch()
     {
