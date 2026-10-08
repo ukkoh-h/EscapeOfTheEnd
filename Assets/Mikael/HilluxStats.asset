@@ -14,8 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::VehicleData
   vehiclePrefab: {fileID: 3526732188714280732, guid: d1141d0d7de8e0f48b2b98164aef8f97, type: 3}
   modelRotationOffset: {x: 0, y: -90, z: 0}
+  modelPositionOffset: {x: 0, y: 0, z: 0}
   vehicleName: Hillux
   health: 100
-  maxSpeed: 17
-  acceleration: 25
+  maxSpeed: 25
+  acceleration: 30
   brakeForce: 45

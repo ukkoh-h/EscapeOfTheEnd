@@ -258,7 +258,7 @@ public class Player_movement : MonoBehaviour
     {
         spawnedModel.GetComponent<PlayerUpgradeVisual>().AddArmor();
 
-        float armorHealthIncrease = 50f;
+        float armorHealthIncrease = 20f;
         Stattit.instance.health += armorHealthIncrease;
         currenthealth += armorHealthIncrease;
     }
