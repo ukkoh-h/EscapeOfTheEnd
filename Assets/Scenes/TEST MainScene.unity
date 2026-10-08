@@ -231,6 +231,10 @@ PrefabInstance:
       propertyPath: Upgrades
       value: 
       objectReference: {fileID: 805397279}
+    - target: {fileID: 5632276175136257084, guid: 889e1f2f00407cb49b5c59b1ea7efa39, type: 3}
+      propertyPath: storePrices
+      value: 
+      objectReference: {fileID: 1049564633}
     - target: {fileID: 5967570312028367382, guid: 889e1f2f00407cb49b5c59b1ea7efa39, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0
@@ -276,6 +280,39 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 889e1f2f00407cb49b5c59b1ea7efa39, type: 3}
+--- !u!114 &119618511 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7826475784158015356, guid: 889e1f2f00407cb49b5c59b1ea7efa39, type: 3}
+  m_PrefabInstance: {fileID: 119618510}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
+--- !u!114 &119618512 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2583856508325134372, guid: 889e1f2f00407cb49b5c59b1ea7efa39, type: 3}
+  m_PrefabInstance: {fileID: 119618510}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
+--- !u!114 &119618513 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3399220892847507025, guid: 889e1f2f00407cb49b5c59b1ea7efa39, type: 3}
+  m_PrefabInstance: {fileID: 119618510}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
 --- !u!1 &330585543
 GameObject:
   m_ObjectHideFlags: 0
@@ -694,6 +731,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 95bfdc19add5adc4fa24463746b4e9b9, type: 3}
+--- !u!114 &383193824 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 143723229359233841, guid: 95bfdc19add5adc4fa24463746b4e9b9, type: 3}
+  m_PrefabInstance: {fileID: 383193823}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1730207256}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 91f6fc0954bf51549ba6c99d5b927fd8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
 --- !u!1 &410087039
 GameObject:
   m_ObjectHideFlags: 0
@@ -1086,6 +1134,22 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1109304908728447792, guid: 1df4e57fcf299e649884ff2fb647f409, type: 3}
+      propertyPath: SpeedPriceText
+      value: 
+      objectReference: {fileID: 119618512}
+    - target: {fileID: 1109304908728447792, guid: 1df4e57fcf299e649884ff2fb647f409, type: 3}
+      propertyPath: RepairPriceText
+      value: 
+      objectReference: {fileID: 119618513}
+    - target: {fileID: 1109304908728447792, guid: 1df4e57fcf299e649884ff2fb647f409, type: 3}
+      propertyPath: player_movement
+      value: 
+      objectReference: {fileID: 490164600}
+    - target: {fileID: 1109304908728447792, guid: 1df4e57fcf299e649884ff2fb647f409, type: 3}
+      propertyPath: AccelarationPriceText
+      value: 
+      objectReference: {fileID: 119618511}
     - target: {fileID: 2581927427685966722, guid: 1df4e57fcf299e649884ff2fb647f409, type: 3}
       propertyPath: m_Name
       value: PinjaLogicScript
@@ -1127,9 +1191,17 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1730207256}
     - target: {fileID: 5607822028651463975, guid: 1df4e57fcf299e649884ff2fb647f409, type: 3}
+      propertyPath: theDoom
+      value: 
+      objectReference: {fileID: 1730207256}
+    - target: {fileID: 5607822028651463975, guid: 1df4e57fcf299e649884ff2fb647f409, type: 3}
       propertyPath: UIManager
       value: 
       objectReference: {fileID: 1401386626}
+    - target: {fileID: 5607822028651463975, guid: 1df4e57fcf299e649884ff2fb647f409, type: 3}
+      propertyPath: DoomScript
+      value: 
+      objectReference: {fileID: 383193824}
     - target: {fileID: 7373767886991110764, guid: 1df4e57fcf299e649884ff2fb647f409, type: 3}
       propertyPath: m_LocalPosition.x
       value: -36.38015
@@ -1187,6 +1259,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 1df4e57fcf299e649884ff2fb647f409, type: 3}
+--- !u!114 &1049564633 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1109304908728447792, guid: 1df4e57fcf299e649884ff2fb647f409, type: 3}
+  m_PrefabInstance: {fileID: 1049564632}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9585e1fb873061e4d9078e2d157152d4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
 --- !u!1001 &1225832845
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1257,6 +1340,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Upgrades: {fileID: 0}
+  storePrices: {fileID: 0}
   GameOverMenu: {fileID: 0}
   GasStationMenu: {fileID: 0}
   PauseMenu: {fileID: 0}
@@ -1273,6 +1357,10 @@ MonoBehaviour:
   TyreUpgrades1: {fileID: 0}
   TyreUpgrades2: {fileID: 0}
   TyreUpgrades3: {fileID: 0}
+  blackBar1: {fileID: 0}
+  blackBar2: {fileID: 0}
+  blackBar3: {fileID: 0}
+  blackBar4: {fileID: 0}
   boostButton: {fileID: 0}
   bumperButton: {fileID: 0}
   spikesButton: {fileID: 0}
