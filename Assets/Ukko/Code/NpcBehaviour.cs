@@ -35,6 +35,7 @@ public class NpcBehaviour: MonoBehaviour
     private bool firstReact = true;
     private bool offRoad;
     private bool checkingForDanger;
+    private bool dangerCooldown;
     private Rigidbody rb;
     private float roll;
 
@@ -95,7 +96,21 @@ public class NpcBehaviour: MonoBehaviour
     }
     private void OnCollisionEnter(Collision collision)
     {
-        if(collision.gameObject.CompareTag("Player")) collidedWithPlayer=true;
+        if(collision.gameObject.CompareTag("Player")&&!collidedWithPlayer&&!shutDown) 
+        {
+            collidedWithPlayer=true;
+            player.GetComponent<Player_movement>().GainNitro(10);
+            //Debug.Log("nitro gained 10");
+        }
+        else if (collision.gameObject.CompareTag("movable")&&!collidedWithPlayer)
+        {
+            if(collision.gameObject.GetComponent<NpcBehaviour>().CollidedWithPlayerCheck())
+            {
+                player.GetComponent<Player_movement>().GainNitro(5);
+                collidedWithPlayer=true;
+                //Debug.Log("nitro gained 5");
+            }
+        }
         shutDown = true;
     }
     public void WaypointTrigger() 
@@ -191,6 +206,12 @@ public class NpcBehaviour: MonoBehaviour
             RouteSwitch();
         }
     }
+    private IEnumerator DangerCooldownSequence()
+    {
+        dangerCooldown = true;
+        yield return new WaitForSeconds(1);
+        dangerCooldown = false;
+    }
     private IEnumerator SlowDownSequence()
     {
         //Debug.Log("Geting Slowed");
@@ -212,11 +233,19 @@ public class NpcBehaviour: MonoBehaviour
     }
     public void DangerCheck(bool entered)
     {
-        if(entered)checkingForDanger = true;
-        else if (checkingForDanger) Debug.Log("exit without crash");
+        if(entered&&!dangerCooldown)checkingForDanger = true;
+        else if (checkingForDanger&&!dangerCooldown) 
+        {
+            player.GetComponent<Player_movement>().GainNitro(15);
+            //Debug.Log("nitro gained 15");
+        }
     }
     public float speedCheck()
     {
         return currentSpeed;
+    }
+    public bool CollidedWithPlayerCheck()
+    {
+        return collidedWithPlayer;
     }
 }

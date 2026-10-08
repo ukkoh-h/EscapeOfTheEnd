@@ -24,7 +24,7 @@ public class NpcSpawner : MonoBehaviour
         public GetPlayer playerGetter;
         private List<GameObject> way;
         private int carCount;
-        private int maxCarCount = 8;
+        private int maxCarCount = 12;
         private bool highSpeed;
         private bool notSpawning = true;
 
@@ -188,7 +188,7 @@ public class NpcSpawner : MonoBehaviour
 
                 }
                 if(player.GetComponent<Player_movement>().GetCurrentSpeed()>speedCheck)highSpeed=true;
-                if(highSpeed)frontBack=60f;
+                if(highSpeed)frontBack=70f;
                 if(speed==npcSpeed-3)frontBack=60f;
                 GameObject npc = Instantiate(npcPrefabs[Random.Range(0,npcPrefabs.Length)], new Vector3(spawnPose, 1.483333f, player.transform.position.z+frontBack), Quaternion.identity);
                 npc.GetComponent<NpcBehaviour>().SetColor(carColors[Random.Range(0,carColors.Length)]);

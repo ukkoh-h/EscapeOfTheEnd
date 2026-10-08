@@ -426,38 +426,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 3b0b0625a3aacd94788722aa1206bdb9, type: 3}
---- !u!1 &1183621368
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1183621369}
-  m_Layer: 0
-  m_Name: RengasKasaObstacle
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1183621369
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1183621368}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -3.57672, y: 0, z: -7.39531}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 1734682834}
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1184930333
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -584,76 +552,6 @@ NavMeshObstacle:
   m_CarveOnlyStationary: 0
   m_Center: {x: 0, y: -0.28, z: 0}
   m_TimeToStationary: 0.5
---- !u!1001 &1734682833
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 1183621369}
-    m_Modifications:
-    - target: {fileID: 1198374688999021578, guid: 617be984ec31e1445a50caf65df15382, type: 3}
-      propertyPath: m_LocalScale.x
-      value: -1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1198374688999021578, guid: 617be984ec31e1445a50caf65df15382, type: 3}
-      propertyPath: m_LocalScale.y
-      value: -1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1198374688999021578, guid: 617be984ec31e1445a50caf65df15382, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1198374688999021578, guid: 617be984ec31e1445a50caf65df15382, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 1198374688999021578, guid: 617be984ec31e1445a50caf65df15382, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1198374688999021578, guid: 617be984ec31e1445a50caf65df15382, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0.62384015
-      objectReference: {fileID: 0}
-    - target: {fileID: 1198374688999021578, guid: 617be984ec31e1445a50caf65df15382, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0.07242573
-      objectReference: {fileID: 0}
-    - target: {fileID: 1198374688999021578, guid: 617be984ec31e1445a50caf65df15382, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0.7759459
-      objectReference: {fileID: 0}
-    - target: {fileID: 1198374688999021578, guid: 617be984ec31e1445a50caf65df15382, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0.05904265
-      objectReference: {fileID: 0}
-    - target: {fileID: 1198374688999021578, guid: 617be984ec31e1445a50caf65df15382, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1198374688999021578, guid: 617be984ec31e1445a50caf65df15382, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1198374688999021578, guid: 617be984ec31e1445a50caf65df15382, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2011609036359419568, guid: 617be984ec31e1445a50caf65df15382, type: 3}
-      propertyPath: m_Name
-      value: kasa
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 617be984ec31e1445a50caf65df15382, type: 3}
---- !u!4 &1734682834 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 1198374688999021578, guid: 617be984ec31e1445a50caf65df15382, type: 3}
-  m_PrefabInstance: {fileID: 1734682833}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1856396465
 GameObject:
   m_ObjectHideFlags: 0
@@ -1315,6 +1213,63 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f6a40538027aad043aea8c2880df15c2, type: 3}
+--- !u!1001 &4471456239212301547
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 86075536739928743, guid: 553bccb691de302469ec41f1b4a82ddf, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -3.57672
+      objectReference: {fileID: 0}
+    - target: {fileID: 86075536739928743, guid: 553bccb691de302469ec41f1b4a82ddf, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 86075536739928743, guid: 553bccb691de302469ec41f1b4a82ddf, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -7.39531
+      objectReference: {fileID: 0}
+    - target: {fileID: 86075536739928743, guid: 553bccb691de302469ec41f1b4a82ddf, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 86075536739928743, guid: 553bccb691de302469ec41f1b4a82ddf, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 86075536739928743, guid: 553bccb691de302469ec41f1b4a82ddf, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 86075536739928743, guid: 553bccb691de302469ec41f1b4a82ddf, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 86075536739928743, guid: 553bccb691de302469ec41f1b4a82ddf, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 86075536739928743, guid: 553bccb691de302469ec41f1b4a82ddf, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 86075536739928743, guid: 553bccb691de302469ec41f1b4a82ddf, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9066008763676387601, guid: 553bccb691de302469ec41f1b4a82ddf, type: 3}
+      propertyPath: m_Name
+      value: RengasKasaObstacle
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 553bccb691de302469ec41f1b4a82ddf, type: 3}
 --- !u!23 &6103905277863693560
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -1881,4 +1836,4 @@ SceneRoots:
   - {fileID: 4427230525265143260}
   - {fileID: 6912071291580539487}
   - {fileID: 7693935404222515543}
-  - {fileID: 1183621369}
+  - {fileID: 4471456239212301547}
