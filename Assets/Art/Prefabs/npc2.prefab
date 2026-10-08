@@ -57,6 +57,7 @@ MonoBehaviour:
   wayPoints: []
   carBody: {fileID: 2700846062717888986}
   smoke: {fileID: 7409420902232748421}
+  exhaust: {fileID: 2799242871227023849}
   spawner: {fileID: 0}
   shutDown: 0
   collidedWithPlayer: 0
@@ -456,6 +457,11 @@ PrefabInstance:
 --- !u!1 &2700846062717888986 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8995566781837233354, guid: 2c0723a0e95c98946b7206f4ab22418e, type: 3}
+  m_PrefabInstance: {fileID: 6462095355243242768}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &2799242871227023849 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 9184266753057858809, guid: 2c0723a0e95c98946b7206f4ab22418e, type: 3}
   m_PrefabInstance: {fileID: 6462095355243242768}
   m_PrefabAsset: {fileID: 0}
 --- !u!4 &6059178674201947209 stripped

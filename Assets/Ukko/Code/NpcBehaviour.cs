@@ -24,6 +24,7 @@ public class NpcBehaviour: MonoBehaviour
     public List<GameObject> wayPoints;
     public GameObject carBody;
     public GameObject smoke;
+    public GameObject exhaust;
     //public GameObject dangerClose;
     private Vector3 target;
     public NpcSpawner spawner;
@@ -74,6 +75,7 @@ public class NpcBehaviour: MonoBehaviour
                 if(collidedWithPlayer)navAgent.speed = 1;else navAgent.speed = maxSpeed;
                 //currentSpeed = Mathf.MoveTowards(currentSpeed, 0f, 1000f * Time.fixedDeltaTime);
                 smoke.SetActive(true);
+                exhaust.SetActive(false);
             }
 
             if (start)
