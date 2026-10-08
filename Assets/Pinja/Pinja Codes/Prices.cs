@@ -30,13 +30,43 @@ public class Prices : MonoBehaviour
     {
         maxSpeedPrice = 200f;
         accelarationPrice = 200f;
-        
+
+    }
+    void Update()
+    {
+        CheckIfExists();
+    }
+
+    void CheckIfExists()
+    {
+        if (!player_movement)
+        {
+            player_movement = GameObject.FindGameObjectWithTag("Player").GetComponent<Player_movement>();
+        }
+
+        if (!RepairPriceText)
+        {
+            RepairPriceText = GameObject.FindGameObjectWithTag("RepairPriceText").GetComponent<Text>();
+        }
+
+        if (!SpeedPriceText)
+        {
+            SpeedPriceText = GameObject.FindGameObjectWithTag("SpeedPriceText").GetComponent<Text>();
+        }
+
+        if (!AccelarationPriceText)
+        {
+            AccelarationPriceText = GameObject.FindGameObjectWithTag("AccelarationPriceText").GetComponent<Text>();
+        }
+
     }
 
     public void priceToText()
     {
         SpeedPriceText.text = maxSpeedPrice.ToString();
         AccelarationPriceText.text = accelarationPrice.ToString();
+        RepairPriceText.text = repairPrice.ToString();
+
     }
 
     public void UpSpeedPrice()
@@ -50,13 +80,10 @@ public class Prices : MonoBehaviour
     }
 
 
-    public void healthCheckForPrice()
+    public void healthCheckForRepairPrice()
     {
        currentHealth = player_movement.HealthPercentCheck();
+        repairPrice = 100 - currentHealth * 3;
     }
 
-    public void setRepairPrice()
-    {
-        RepairPriceText.text = currentHealth.ToString();
-    }
 }

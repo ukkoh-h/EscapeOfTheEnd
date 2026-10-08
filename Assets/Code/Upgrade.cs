@@ -9,11 +9,6 @@ public class Upgrade : MonoBehaviour
     public float accelerationMultiplier = 0.1f;
     public Player_movement player;
 
-    public GameObject Aura;
-    public GameObject Armor;
-    public GameObject BetterTyres;
-    public GameObject Spikes;
-
     public bool UsingNormalTyres;
     public bool UsingAirTyres;
     public bool UsingOffRoadTyres;
@@ -22,6 +17,26 @@ public class Upgrade : MonoBehaviour
     {
         
     }
+
+    void Update()
+    {
+        CheckIfExists();
+    }
+
+    void CheckIfExists()
+    {
+        if (!player)
+        {
+            player = GameObject.FindGameObjectWithTag("Player").GetComponent<Player_movement>();
+        }
+
+        if (!storePrices)
+        {
+            storePrices = GameObject.FindGameObjectWithTag("Prices").GetComponent<Prices>();
+        }
+
+    }
+
     public void SpeedUp()
     {
         player.Speed(speedMultiplier);
@@ -35,35 +50,33 @@ public class Upgrade : MonoBehaviour
 
     public void AuraBumperUpgrade()
     {
-        //Aura.SetActive(true);
         player.AddAura();
     }
 
     public void ArmorUpgrade()
     {
-        //Armor.SetActive(true);
         player.AddArmor();
     }
 
     public void NormalTyresUpgrade()
-    {   player.AddNormalTyres();
-        //BetterTyres.SetActive(false);
+    {   
+        player.AddNormalTyres();
         UsingNormalTyres = true;
         UsingAirTyres = false;
         UsingOffRoadTyres = false;
     }
 
     public void AirTyresUpgrade()
-    {   player.AddAirTyres();
-        //BetterTyres.SetActive(true);
+    {   
+        player.AddAirTyres();
         UsingNormalTyres = false;
         UsingAirTyres = true;
         UsingOffRoadTyres = false;
     }
 
     public void OffRoadTyresUpgrade()
-    {   player.AddOffroadTyres();
-        //BetterTyres.SetActive(true);
+    {   
+        player.AddOffroadTyres();
         UsingNormalTyres = false;
         UsingAirTyres = false;
         UsingOffRoadTyres = true;

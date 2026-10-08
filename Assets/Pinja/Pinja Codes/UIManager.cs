@@ -10,6 +10,7 @@ public class UIManager : MonoBehaviour
 {
     public Upgrade Upgrades;
     public Prices storePrices;
+    public Player_movement playerMovement;
     
 
     // Menus
@@ -91,6 +92,8 @@ public class UIManager : MonoBehaviour
                 PauseManager.PauseGame();
 
             }
+
+        storePrices.healthCheckForRepairPrice();
     }
 
     public void HUDupdates()
@@ -144,6 +147,7 @@ public class UIManager : MonoBehaviour
     {
         AudioManager.audioManager.PlaySFX("Button");
         Debug.Log("Car Repaired");
+        playerMovement.Repair();
 
     }
 

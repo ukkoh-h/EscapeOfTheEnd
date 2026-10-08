@@ -13,6 +13,10 @@ TagManager:
   - NpcSpawner
   - movable
   - Traps
+  - Prices
+  - RepairPriceText
+  - SpeedPriceText
+  - AccelarationPriceText
   layers:
   - Default
   - TransparentFX
