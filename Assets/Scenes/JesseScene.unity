@@ -6508,6 +6508,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3403093901974736094, guid: 889e1f2f00407cb49b5c59b1ea7efa39, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3403093901974736094, guid: 889e1f2f00407cb49b5c59b1ea7efa39, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3403093901974736094, guid: 889e1f2f00407cb49b5c59b1ea7efa39, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5160958750464669493, guid: 889e1f2f00407cb49b5c59b1ea7efa39, type: 3}
       propertyPath: m_IsActive
       value: 0
@@ -6575,6 +6587,18 @@ PrefabInstance:
     - target: {fileID: 7359468649604594896, guid: 889e1f2f00407cb49b5c59b1ea7efa39, type: 3}
       propertyPath: m_Name
       value: Canvas (UI Manager)
+      objectReference: {fileID: 0}
+    - target: {fileID: 7652690129433705848, guid: 889e1f2f00407cb49b5c59b1ea7efa39, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7652690129433705848, guid: 889e1f2f00407cb49b5c59b1ea7efa39, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7652690129433705848, guid: 889e1f2f00407cb49b5c59b1ea7efa39, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7731775068279833061, guid: 889e1f2f00407cb49b5c59b1ea7efa39, type: 3}
       propertyPath: m_AnchorMax.x
@@ -8248,13 +8272,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2037907926}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.15156242, y: 0.29434052, z: -0.20331424, w: -0.9214423}
+  m_LocalRotation: {x: -0.15002118, y: 0.3454335, z: -0.36675128, w: -0.85068375}
   m_LocalPosition: {x: 0, y: 3, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 425024324}
-  m_LocalEulerAnglesHint: {x: 23.516, y: -391.625, z: 18.139}
+  m_LocalEulerAnglesHint: {x: 30.572, y: -393.69598, z: 37.182}
 --- !u!114 &2037907928
 MonoBehaviour:
   m_ObjectHideFlags: 0
