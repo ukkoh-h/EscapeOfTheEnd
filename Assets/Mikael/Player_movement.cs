@@ -18,6 +18,7 @@ public class Player_movement : MonoBehaviour
     public float brakeForce = 45f;
     public float rotationSpeed = 60f;
     public float slowDownRate = 2;
+    public GameObject nitroTrail;
 
     public bool nitroAutoRegen = true;
 
@@ -29,6 +30,7 @@ public class Player_movement : MonoBehaviour
     private float nitroFuelBurnout = 25f;
     private float nitroFuelRegenrate = 10f;
     private float currentNitrofuel;
+    private float healthPercent;
     private bool isBoosting = false;
     private bool StatsSet;
     private bool offRoad;
@@ -110,7 +112,7 @@ public class Player_movement : MonoBehaviour
         bool isMovingBackward = currentSpeed < -0.05f;
 
         
-        float healthPercent = currenthealth / health;
+        healthPercent = currenthealth / health;
         float minAllowedspeed = maxSpeed/2;
         float healthAffectedMaxSpeed = Mathf.Lerp(minAllowedspeed, maxSpeed, healthPercent);
 
@@ -118,11 +120,13 @@ public class Player_movement : MonoBehaviour
         if (ispressing && isPressingForward && currentNitrofuel > 0) 
         {
             isBoosting = true;
+            if(nitroTrail!=null)nitroTrail.SetActive(true);
             currentNitrofuel -= nitroFuelBurnout * Time.fixedDeltaTime;
         }
         else 
         {
             isBoosting= false;
+            if(nitroTrail!=null)nitroTrail.SetActive(false);
             if (nitroAutoRegen&&currentNitrofuel < nitroFuelCapacity)
             {
                 currentNitrofuel += nitroFuelRegenrate * Time.fixedDeltaTime;
@@ -269,5 +273,17 @@ public class Player_movement : MonoBehaviour
     {
         currentNitrofuel+=nitro;
         if(currentNitrofuel > nitroFuelCapacity)currentNitrofuel = nitroFuelCapacity;
+    }
+    public float HealthPercentCheck()
+    {
+        return healthPercent;
+    }
+    public void Repair()
+    {
+        currenthealth = health;
+    }
+    public bool CheckAura()
+    {
+        return hasAura;
     }
 }
