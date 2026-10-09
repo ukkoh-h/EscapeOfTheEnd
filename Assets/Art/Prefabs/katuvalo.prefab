@@ -50,7 +50,7 @@ Light:
   m_InnerSpotAngle: 127.94498
   m_CookieSize2D: {x: 0.5, y: 0.5}
   m_Shadows:
-    m_Type: 1
+    m_Type: 0
     m_Resolution: -1
     m_CustomResolution: -1
     m_Strength: 1
@@ -149,15 +149,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 3925c8e82e82b3d4ba896802c641b2b3, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 11.228998
+      value: 5.8601794
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 3925c8e82e82b3d4ba896802c641b2b3, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.16
+      value: 2.0122676
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 3925c8e82e82b3d4ba896802c641b2b3, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -106.44
+      value: -124.845146
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 3925c8e82e82b3d4ba896802c641b2b3, type: 3}
       propertyPath: m_LocalRotation.w
