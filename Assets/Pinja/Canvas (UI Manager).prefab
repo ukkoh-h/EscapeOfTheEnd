@@ -10156,6 +10156,7 @@ MonoBehaviour:
   blackBar2: {fileID: 6841007345040866073}
   blackBar3: {fileID: 1523151811793715619}
   blackBar4: {fileID: 5018528023425947107}
+  repairButton: {fileID: 3994086751097479412}
   boostButton: {fileID: 6432263112219491097}
   bumperButton: {fileID: 256839745807735658}
   spikesButton: {fileID: 7470508018453978013}

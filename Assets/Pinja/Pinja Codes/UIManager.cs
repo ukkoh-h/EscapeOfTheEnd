@@ -51,6 +51,7 @@ public class UIManager : MonoBehaviour
     public GameObject blackBar4;
 
     // Buttons
+    public Button repairButton;
     public Button boostButton;
     public Button bumperButton;
     public Button spikesButton;
@@ -140,7 +141,7 @@ public class UIManager : MonoBehaviour
         AudioManager.audioManager.PlaySFX("Button");
         PauseManager.ResumeGame();
         GasStationMenu.SetActive(false);
-        HUD.SetActive(true);
+       // HUD.SetActive(true);
         TyreUpgrades1.SetActive(false);
         TyreUpgrades2.SetActive(false);
         TyreUpgrades3.SetActive(false);
