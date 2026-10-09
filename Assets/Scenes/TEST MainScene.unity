@@ -857,6 +857,9 @@ MonoBehaviour:
   HUD: {fileID: 0}
   _DoomDistanceSlider: {fileID: 0}
   doomDistance: {fileID: 0}
+  _HealthBar: {fileID: 0}
+  _BoostBar: {fileID: 0}
+  BoostBar: {fileID: 0}
   DistanceDrivenText: {fileID: 0}
   currentScore: {fileID: 0}
   highScore: {fileID: 0}
@@ -1345,6 +1348,30 @@ PrefabInstance:
       propertyPath: playerMovement
       value: 
       objectReference: {fileID: 490164600}
+    - target: {fileID: 6963098416864129848, guid: 889e1f2f00407cb49b5c59b1ea7efa39, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6963098416864129848, guid: 889e1f2f00407cb49b5c59b1ea7efa39, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6963098416864129848, guid: 889e1f2f00407cb49b5c59b1ea7efa39, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7181410073286954150, guid: 889e1f2f00407cb49b5c59b1ea7efa39, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7181410073286954150, guid: 889e1f2f00407cb49b5c59b1ea7efa39, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7181410073286954150, guid: 889e1f2f00407cb49b5c59b1ea7efa39, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7359468649604594896, guid: 889e1f2f00407cb49b5c59b1ea7efa39, type: 3}
       propertyPath: m_Name
       value: Canvas (UI Manager)
