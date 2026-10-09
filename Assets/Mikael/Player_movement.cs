@@ -29,7 +29,7 @@ public class Player_movement : MonoBehaviour
     private float nitroFuelCapacity = 100;
     private float nitroFuelBurnout = 25f;
     private float nitroFuelRegenrate = 10f;
-    private float currentNitrofuel;
+    public float currentNitrofuel;
     private float healthPercent;
     private bool isNitroActive = false;
     private bool isBoosting = false;
