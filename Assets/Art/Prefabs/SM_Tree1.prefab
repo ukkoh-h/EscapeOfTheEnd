@@ -11,9 +11,10 @@ GameObject:
   - component: {fileID: 1267841840531616301}
   - component: {fileID: 8447493253429174717}
   - component: {fileID: 2798762086150192996}
+  - component: {fileID: 2914211803985026048}
   m_Layer: 0
   m_Name: SM_Tree1
-  m_TagString: Untagged
+  m_TagString: Damagetest
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -90,3 +91,26 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!136 &2914211803985026048
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3963546551497233780}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 1.9685128
+  m_Height: 11.7571335
+  m_Direction: 1
+  m_Center: {x: 0.0009543896, y: 3.310051, z: 0.0034071207}
