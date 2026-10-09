@@ -23,20 +23,13 @@ public class GasStationMenuScript : MonoBehaviour
             if (Upgrades.UsingNormalTyres)
             {
                 UIManager.TyreUpgrades1.SetActive(true);
-                UIManager.airTyres1Button.interactable = true;
-                UIManager.offRoadTyres1Button.interactable = true;
+                UIManager.offRoadTyresButton.interactable = true;
             }
-            else if (Upgrades.UsingAirTyres)
-            {
-                UIManager.TyreUpgrades2.SetActive(true);
-                UIManager.normalTyres1Button.interactable = true;
-                UIManager.offRoadTyres2Button.interactable = true;
-            }
+   
             else if (Upgrades.UsingOffRoadTyres)
             {
-                UIManager.TyreUpgrades3.SetActive(true);
-                UIManager.airTyres2Button.interactable = true;
-                UIManager.normalTyres2Button.interactable = true;
+                UIManager.TyreUpgrades2.SetActive(true);
+                UIManager.normalTyresButton.interactable = true;
             }
         }
         

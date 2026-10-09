@@ -45,8 +45,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   player_movement: {fileID: 0}
-  SpeedPriceMultp: 1.5
-  AccelarationPriceMultp: 1.5
+  SpeedPriceMultp: 1.1
+  AccelarationPriceMultp: 1.1
   maxSpeedPrice: 200
   accelarationPrice: 200
   repairPrice: 0
@@ -54,7 +54,7 @@ MonoBehaviour:
   tyrePrice: 300
   bumperPrice: 500
   spikesPrice: 500
-  armorPrice: 500
+  armorPrice: 200
   RepairPriceText: {fileID: 0}
   SpeedPriceText: {fileID: 0}
   AccelarationPriceText: {fileID: 0}
@@ -107,7 +107,6 @@ MonoBehaviour:
   accelerationMultiplier: 0.05
   player: {fileID: 0}
   UsingNormalTyres: 0
-  UsingAirTyres: 0
   UsingOffRoadTyres: 0
 --- !u!1 &2581927427685966722
 GameObject:

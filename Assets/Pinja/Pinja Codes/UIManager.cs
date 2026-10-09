@@ -56,12 +56,8 @@ public class UIManager : MonoBehaviour
     public Button bumperButton;
     public Button spikesButton;
     public Button armorButton;
-    public Button normalTyres1Button;
-    public Button normalTyres2Button;
-    public Button airTyres1Button;
-    public Button airTyres2Button;
-    public Button offRoadTyres1Button;
-    public Button offRoadTyres2Button;
+    public Button normalTyresButton;
+    public Button offRoadTyresButton;
 
     // Settings Menu
     public Slider _musicSlider, _sfxSlider;
@@ -181,27 +177,8 @@ public class UIManager : MonoBehaviour
         AudioManager.audioManager.PlaySFX("Button");
         Upgrades.NormalTyresUpgrade();
         Debug.Log("Changed To Normal Tyres");
-        normalTyres1Button.interactable = false;
-        normalTyres2Button.interactable = false;
-        airTyres1Button.interactable = false;
-        airTyres2Button.interactable = false;
-        offRoadTyres1Button.interactable = false;
-        offRoadTyres2Button.interactable = false;
-    }
-
-    // BUTTON
-    public void OnClickChangeToAirTyres()
-    {
-        AudioManager.audioManager.PlaySFX("Button");
-        Upgrades.AirTyresUpgrade();
-        Debug.Log("Changed To Air Tyres");
-        normalTyres1Button.interactable = false;
-        normalTyres2Button.interactable = false;
-        airTyres1Button.interactable = false;
-        airTyres2Button.interactable = false;
-        offRoadTyres1Button.interactable = false;
-        offRoadTyres2Button.interactable = false;
-
+        normalTyresButton.interactable = false;
+        offRoadTyresButton.interactable = false;
     }
 
     // BUTTON
@@ -210,12 +187,8 @@ public class UIManager : MonoBehaviour
         AudioManager.audioManager.PlaySFX("Button");
         Upgrades.OffRoadTyresUpgrade();
         Debug.Log("Changed To Off-Road Tyres");
-        normalTyres1Button.interactable = false;
-        normalTyres2Button.interactable = false;
-        airTyres1Button.interactable = false;
-        airTyres2Button.interactable = false;
-        offRoadTyres1Button.interactable = false;
-        offRoadTyres2Button.interactable = false;
+        normalTyresButton.interactable = false;
+        offRoadTyresButton.interactable = false;
     }
 
     // BUTTON
@@ -255,7 +228,7 @@ public class UIManager : MonoBehaviour
         blackBar4.SetActive(true);
     }
 
-
+    // BUTTON
     public void OnClickResumeGame()
     {
         AudioManager.audioManager.PlaySFX("Button");

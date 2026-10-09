@@ -10,7 +10,6 @@ public class Upgrade : MonoBehaviour
     public Player_movement player;
 
     public bool UsingNormalTyres;
-    public bool UsingAirTyres;
     public bool UsingOffRoadTyres;
 
     void Start()
@@ -62,15 +61,6 @@ public class Upgrade : MonoBehaviour
     {   
         player.AddNormalTyres();
         UsingNormalTyres = true;
-        UsingAirTyres = false;
-        UsingOffRoadTyres = false;
-    }
-
-    public void AirTyresUpgrade()
-    {   
-        player.AddAirTyres();
-        UsingNormalTyres = false;
-        UsingAirTyres = true;
         UsingOffRoadTyres = false;
     }
 
@@ -78,7 +68,6 @@ public class Upgrade : MonoBehaviour
     {   
         player.AddOffroadTyres();
         UsingNormalTyres = false;
-        UsingAirTyres = false;
         UsingOffRoadTyres = true;
     }
 
