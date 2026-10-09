@@ -164,8 +164,8 @@ MonoBehaviour:
   - {fileID: 2100000, guid: 0a78b2dc45507dd4d93bd41911d35b0e, type: 2}
   - {fileID: 2100000, guid: c67229c114fdf1a46b8e7770d5f0ee22, type: 2}
   - {fileID: 2100000, guid: 32e2fb5306e90164bb5b69b51f8bfa58, type: 2}
-  speedCheck: 20
-  npcSpeed: 12
+  speedCheck: 24
+  npcSpeed: 16
   playerGetter: {fileID: 4609573205512621511}
 --- !u!1001 &5828131121935180207
 PrefabInstance:
