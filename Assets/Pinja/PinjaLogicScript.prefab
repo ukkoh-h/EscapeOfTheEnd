@@ -45,8 +45,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   player_movement: {fileID: 0}
-  SpeedPriceMultp: 2
-  AccelarationPriceMultp: 2
+  SpeedPriceMultp: 1.5
+  AccelarationPriceMultp: 1.5
   maxSpeedPrice: 200
   accelarationPrice: 200
   repairPrice: 0
@@ -135,7 +135,7 @@ Transform:
   m_GameObject: {fileID: 2581927427685966722}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -36.38015, y: 2.92739, z: 80.01105}
+  m_LocalPosition: {x: 276.74408, y: 218.45435, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:

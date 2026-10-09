@@ -24,6 +24,8 @@ public class UIManager : MonoBehaviour
     public Slider _DoomDistanceSlider;
     public Text doomDistance;
     public Slider _HealthBar;
+    public Slider _BoostBar;
+    public GameObject BoostBar;
 
     // Timer HUD
    // public Text PlayedTime;
@@ -79,6 +81,8 @@ public class UIManager : MonoBehaviour
         GameOverMenu.SetActive(false);
         GasStationMenu.SetActive(false);
         Upgrades.UsingNormalTyres = true;
+        BoostBar.SetActive(false);
+        
 
     }
 
@@ -220,6 +224,7 @@ public class UIManager : MonoBehaviour
         boostButton.interactable = false;
         blackBar1.SetActive(true);
         Upgrades.NitroUpgrade();
+        BoostBar.SetActive(true);
     }
 
     // BUTTON
