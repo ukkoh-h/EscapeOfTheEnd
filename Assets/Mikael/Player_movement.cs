@@ -18,7 +18,7 @@ public class Player_movement : MonoBehaviour
     public float brakeForce = 45f;
     public float rotationSpeed = 60f;
     public float slowDownRate = 2;
-    public GameObject nitroTrail;
+    //public GameObject nitroTrail;
 
     public bool nitroAutoRegen = true;
 
@@ -90,8 +90,9 @@ public class Player_movement : MonoBehaviour
         if (collision.gameObject.CompareTag("Damagetest"))
         {
             float dmg = 10;
-            if(currentSpeed<15)dmg/=2;
-            currentSpeed= 0;
+            if(currentSpeed<10)dmg/=10;
+            else if (currentSpeed<15)dmg/=2;
+            currentSpeed= 1;
             TakeDamage(dmg);
         }
     }
@@ -121,18 +122,22 @@ public class Player_movement : MonoBehaviour
         if (isNitroActive && ispressing && isPressingForward && currentNitrofuel > 0) 
         {
             isBoosting = true;
-            if(nitroTrail!=null)nitroTrail.SetActive(true);
+            spawnedModel.GetComponent<PlayerUpgradeVisual>().OnOffNitro(true);
             currentNitrofuel -= nitroFuelBurnout * Time.fixedDeltaTime;
         }
         else 
         {
             isBoosting= false;
-            if(nitroTrail!=null)nitroTrail.SetActive(false);
+            spawnedModel.GetComponent<PlayerUpgradeVisual>().OnOffNitro(false);
             if (nitroAutoRegen&&currentNitrofuel < nitroFuelCapacity)
             {
                 currentNitrofuel += nitroFuelRegenrate * Time.fixedDeltaTime;
             }
         }
+        /*if (targetSpeed>healthAffectedMaxSpeed)
+        {
+            spawnedModel.GetComponent<PlayerUpgradeVisual>().nitro1.
+        }*/
             
 
         if (isPressingForward)

@@ -2117,6 +2117,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 5458706471235153434}
   - {fileID: 1680698892431933985}
   - {fileID: 886556213616895415}
   - {fileID: 8148684663063449352}
@@ -2230,6 +2231,7 @@ MonoBehaviour:
   slowDownRate: 2
   nitroTrail: {fileID: 775176905150919226}
   nitroAutoRegen: 0
+  currentNitrofuel: 0
 --- !u!114 &985314338274557674
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2244,6 +2246,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GasStationMenuScript
   UIManager: {fileID: 0}
   Upgrades: {fileID: 0}
+  storePrices: {fileID: 0}
 --- !u!208 &3135166185852316371
 NavMeshObstacle:
   m_ObjectHideFlags: 0
@@ -2292,7 +2295,6 @@ Transform:
   - {fileID: 7331411329761584314}
   - {fileID: 8219639820990821625}
   - {fileID: 3746750186141292398}
-  - {fileID: 5458706471235153434}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &8950163020154119653
@@ -2419,7 +2421,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 989524843941874009, guid: 2c0723a0e95c98946b7206f4ab22418e, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.8
+      value: -0.1
       objectReference: {fileID: 0}
     - target: {fileID: 989524843941874009, guid: 2c0723a0e95c98946b7206f4ab22418e, type: 3}
       propertyPath: m_LocalPosition.z
@@ -2569,7 +2571,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4122981051881443562, guid: 64d53094abf68ac4aa9abe5a63dd0c94, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.15
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 4122981051881443562, guid: 64d53094abf68ac4aa9abe5a63dd0c94, type: 3}
       propertyPath: m_LocalPosition.z
@@ -2623,7 +2625,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 3126933348951318077}
+    m_TransformParent: {fileID: 7331411329761584314}
     m_Modifications:
     - target: {fileID: 2842624676949887149, guid: b9d2ca6f94a2de44a8df06834c0c6189, type: 3}
       propertyPath: m_LocalPosition.x
@@ -2659,15 +2661,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8329975179413877056, guid: b9d2ca6f94a2de44a8df06834c0c6189, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.8
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 8329975179413877056, guid: b9d2ca6f94a2de44a8df06834c0c6189, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0
+      value: 0.4
       objectReference: {fileID: 0}
     - target: {fileID: 8329975179413877056, guid: b9d2ca6f94a2de44a8df06834c0c6189, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 1.0000001
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8329975179413877056, guid: b9d2ca6f94a2de44a8df06834c0c6189, type: 3}
       propertyPath: m_LocalRotation.x

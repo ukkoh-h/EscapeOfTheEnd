@@ -562,6 +562,8 @@ MonoBehaviour:
   - {fileID: 6257320514321314238}
   - {fileID: 0}
   aura: {fileID: 433873415799487403}
+  nitro1: {fileID: 406768075723420518}
+  nitro2: {fileID: 2828962102366050190}
 --- !u!1 &3823220502109098875 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -8380157826906577798, guid: 78b7af88f97471442844ad1808562ae4, type: 3}
@@ -635,6 +637,14 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3646446331176381792, guid: b9d2ca6f94a2de44a8df06834c0c6189, type: 3}
       propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4650657590901420396, guid: b9d2ca6f94a2de44a8df06834c0c6189, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7092372351001793924, guid: b9d2ca6f94a2de44a8df06834c0c6189, type: 3}
+      propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7979486586882325152, guid: b9d2ca6f94a2de44a8df06834c0c6189, type: 3}
@@ -686,6 +696,16 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: b9d2ca6f94a2de44a8df06834c0c6189, type: 3}
+--- !u!1 &406768075723420518 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4650657590901420396, guid: b9d2ca6f94a2de44a8df06834c0c6189, type: 3}
+  m_PrefabInstance: {fileID: 4985296877022970378}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &2828962102366050190 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7092372351001793924, guid: b9d2ca6f94a2de44a8df06834c0c6189, type: 3}
+  m_PrefabInstance: {fileID: 4985296877022970378}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &3942146461631345482 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8329975179413877056, guid: b9d2ca6f94a2de44a8df06834c0c6189, type: 3}

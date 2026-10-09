@@ -9,6 +9,8 @@ public class PlayerUpgradeVisual : MonoBehaviour
     public List<GameObject> roadAirlessWheels;
     public List<GameObject> armor;
     public GameObject aura;
+    public GameObject nitro1;
+    public GameObject nitro2;
     private bool offroad;
     
     public void AddSpikes()
@@ -54,5 +56,10 @@ public class PlayerUpgradeVisual : MonoBehaviour
     public void AddAura()
     {
         aura.SetActive(true);
+    }
+    public void OnOffNitro(bool onOff)
+    {
+        nitro1.SetActive(onOff);
+        nitro2.SetActive(onOff);
     }
 }
