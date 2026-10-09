@@ -199,16 +199,49 @@ PrefabInstance:
       propertyPath: m_Name
       value: katuvalo
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 3925c8e82e82b3d4ba896802c641b2b3, type: 3}
+      propertyPath: m_TagString
+      value: Damagetest
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 3925c8e82e82b3d4ba896802c641b2b3, type: 3}
       insertIndex: -1
       addedObject: {fileID: 3496511301378029260}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 3925c8e82e82b3d4ba896802c641b2b3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2601698095640691064}
   m_SourcePrefab: {fileID: 100100000, guid: 3925c8e82e82b3d4ba896802c641b2b3, type: 3}
 --- !u!4 &7192812218891590893 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 3925c8e82e82b3d4ba896802c641b2b3, type: 3}
   m_PrefabInstance: {fileID: 7230733607384529670}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &7537284381756294743 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 3925c8e82e82b3d4ba896802c641b2b3, type: 3}
+  m_PrefabInstance: {fileID: 7230733607384529670}
+  m_PrefabAsset: {fileID: 0}
+--- !u!65 &2601698095640691064
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7537284381756294743}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 4.573913, y: 0.2448568, z: 0.30360904}
+  m_Center: {x: 1.2869569, y: -0.048493482, z: -0.00000013836794}
