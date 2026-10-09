@@ -618,7 +618,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5963267990128298744, guid: 288a333a49080e54a854525c2c62d8a2, type: 3}
       propertyPath: field of view
-      value: 73.321075
+      value: 60
       objectReference: {fileID: 0}
     - target: {fileID: 6663996924885381050, guid: 288a333a49080e54a854525c2c62d8a2, type: 3}
       propertyPath: m_Constraints
@@ -670,11 +670,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8219639820990821625, guid: 288a333a49080e54a854525c2c62d8a2, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.80229294
+      value: 0.78529394
       objectReference: {fileID: 0}
     - target: {fileID: 8219639820990821625, guid: 288a333a49080e54a854525c2c62d8a2, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0.5969305
+      value: 0.6191232
       objectReference: {fileID: 0}
     - target: {fileID: 8219639820990821625, guid: 288a333a49080e54a854525c2c62d8a2, type: 3}
       propertyPath: m_LocalRotation.y
@@ -890,7 +890,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineFollow
   TrackerSettings:
     BindingMode: 4
-    PositionDamping: {x: 0, y: 1, z: 0}
+    PositionDamping: {x: 0, y: 0.5, z: 0}
     AngularDampingMode: 0
     RotationDamping: {x: 1, y: 1, z: 1}
     QuaternionDamping: 1
@@ -919,7 +919,7 @@ MonoBehaviour:
     LookAtTarget: {fileID: 0}
     CustomLookAtTarget: 0
   Lens:
-    FieldOfView: 73.321075
+    FieldOfView: 60
     OrthographicSize: 5
     NearClipPlane: 0.3
     FarClipPlane: 1000
@@ -946,7 +946,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1142881640}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.5969305, y: 0, z: 0, w: 0.80229294}
+  m_LocalRotation: {x: 0.6191232, y: 0, z: 0, w: 0.78529394}
   m_LocalPosition: {x: 0, y: 30, z: 43.997}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -979,7 +979,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1e8b78ac948f05a46a6d8339a503172b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineHardLookAt
-  LookAtOffset: {x: 0, y: 10, z: 0}
+  LookAtOffset: {x: 0, y: 5, z: 0}
 --- !u!114 &1142881647
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1088,6 +1088,7 @@ MonoBehaviour:
   blackBar2: {fileID: 0}
   blackBar3: {fileID: 0}
   blackBar4: {fileID: 0}
+  repairButton: {fileID: 0}
   boostButton: {fileID: 0}
   bumperButton: {fileID: 0}
   spikesButton: {fileID: 0}
