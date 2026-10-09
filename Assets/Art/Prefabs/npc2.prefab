@@ -54,8 +54,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NpcBehaviour
   acceleration: 1
   steering: 2
-  despawnPointFront: 90
-  despawnPointBack: 30
+  despawnPointFront: 100
+  despawnPointBack: 70
   wayPoints: []
   carBody: {fileID: 2700846062717888986}
   smoke: {fileID: 7409420902232748421}
