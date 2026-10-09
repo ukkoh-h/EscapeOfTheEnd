@@ -104,7 +104,7 @@ public class UIManager : MonoBehaviour
     public void HUDupdates()
     {
         MaxSpeed.text = "Max Speed: " + player.maxSpeed.ToString(format: "F0");
-        Accelaration.text = "Accelaration: " + player.acceleration.ToString(format: "F1");
+        Accelaration.text = "Accelaration: " + player.acceleration.ToString(format: "F0");
         DistanceDrivenText.text = "Distance driven: " + PinjaLogicScript.LogicScript.distanceDriven.ToString(format: "F0");
         _DoomDistanceSlider.value = PinjaLogicScript.LogicScript.distance;
 

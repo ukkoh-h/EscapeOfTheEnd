@@ -6934,8 +6934,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -769.19867, y: -488}
-  m_SizeDelta: {x: 350.8229, y: 93.8403}
+  m_AnchoredPosition: {x: -738.6895, y: -488}
+  m_SizeDelta: {x: 411.8412, y: 93.8403}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &4539830344704913590
 CanvasRenderer:
@@ -6975,10 +6975,12 @@ MonoBehaviour:
     m_Alignment: 1
     m_AlignByGeometry: 0
     m_RichText: 1
-    m_HorizontalOverflow: 1
+    m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 2
-  m_Text: 'Time Left:'
+  m_Text: 'Distance To The End:
+
+'
 --- !u!1 &4911407547908615515
 GameObject:
   m_ObjectHideFlags: 0
