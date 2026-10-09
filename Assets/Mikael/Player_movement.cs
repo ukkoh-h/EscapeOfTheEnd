@@ -241,9 +241,9 @@ public class Player_movement : MonoBehaviour
         //Debug.Log("Geting Slowed");
         while (offRoad)
         {
-            if (!hasOffRoadTyres&&currentSpeed>maxSpeed/4)currentSpeed /= 1.4f;
-            if (hasOffRoadTyres&&currentSpeed>maxSpeed/2)currentSpeed /= 1.2f;
-            yield return new WaitForSeconds(0.2f);
+            if (!hasOffRoadTyres&&currentSpeed>maxSpeed/4)currentSpeed /= 1.2f;
+            if (hasOffRoadTyres&&currentSpeed>maxSpeed/2)currentSpeed /= 1.1f;
+            yield return new WaitForSeconds(0.1f);
         }
     }
     public void EnteredExitedOffroad(bool offroad)
