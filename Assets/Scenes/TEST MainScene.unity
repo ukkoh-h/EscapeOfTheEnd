@@ -666,7 +666,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8219639820990821625, guid: 288a333a49080e54a854525c2c62d8a2, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 43.997
+      value: 48.997
       objectReference: {fileID: 0}
     - target: {fileID: 8219639820990821625, guid: 288a333a49080e54a854525c2c62d8a2, type: 3}
       propertyPath: m_LocalRotation.w
@@ -947,7 +947,7 @@ Transform:
   m_GameObject: {fileID: 1142881640}
   serializedVersion: 2
   m_LocalRotation: {x: 0.6191232, y: 0, z: 0, w: 0.78529394}
-  m_LocalPosition: {x: 0, y: 30, z: 43.997}
+  m_LocalPosition: {x: 0, y: 30, z: 48.997}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -992,7 +992,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 91bf4c64b3bddf940ae32cd89c3326ee, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CinemachineLockX
-  m_XPosition: 0
+  m_AbsoluteXPosition: 0
+  m_ZOffset: -1
 --- !u!1001 &1225832845
 PrefabInstance:
   m_ObjectHideFlags: 0
