@@ -881,7 +881,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ObstacleSpawner
   obstaclePrefabs:
-  - {fileID: 8463754138235810735, guid: 9f697c223569f9443850e653d6f5ebf4, type: 3}
+  - {fileID: 216700227255839345, guid: 741732efcbd2f45479f9d0b7edabe47d, type: 3}
   - {fileID: 9066008763676387601, guid: 553bccb691de302469ec41f1b4a82ddf, type: 3}
   - {fileID: 6616606287936496374, guid: e93db5604279548499cf14e5279bbaf6, type: 3}
   - {fileID: 5866062179602144752, guid: 0d56991ef07adb14992fcd090f8dc87a, type: 3}

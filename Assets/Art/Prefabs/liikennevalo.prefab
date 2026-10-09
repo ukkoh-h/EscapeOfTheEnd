@@ -68,6 +68,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: liikennevalo
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 4d20dfa03a107cc438a958f4f67572ea, type: 3}
+      propertyPath: m_TagString
+      value: Damagetest
+      objectReference: {fileID: 0}
     - target: {fileID: 3616844112969948802, guid: 4d20dfa03a107cc438a958f4f67572ea, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -75,5 +79,34 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 4d20dfa03a107cc438a958f4f67572ea, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7753097037243104893}
   m_SourcePrefab: {fileID: 100100000, guid: 4d20dfa03a107cc438a958f4f67572ea, type: 3}
+--- !u!1 &5709442772714980341 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 4d20dfa03a107cc438a958f4f67572ea, type: 3}
+  m_PrefabInstance: {fileID: 4899188665136463524}
+  m_PrefabAsset: {fileID: 0}
+--- !u!65 &7753097037243104893
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5709442772714980341}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.19512844, y: 5.126821, z: 0.22968483}
+  m_Center: {x: -0.0038819313, y: 0.84183717, z: -0.016140938}

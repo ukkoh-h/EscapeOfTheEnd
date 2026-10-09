@@ -14,32 +14,45 @@ public class CinemachinePermanentLockX : CinemachineExtension
     [Tooltip("Voit muuttaa tätä Z-arvoa itse lennosta vapaasti.")]
     public float m_ZOffset = -5f;
 
+    [Header("Rotation Lock")]
+    [Tooltip("Kiinteä maailmankoordinaatin Y-akselin pyörintä (Yaw / sivusuunta).")]
+    public float m_TargetRotationY = 0f;
+    [Tooltip("Kiinteä maailmankoordinaatin Z-akselin pyörintä (Roll / kallistus).")]
+    public float m_TargetRotationZ = 0f;
+
     protected override void PostPipelineStageCallback(
         CinemachineVirtualCameraBase vcam,
         CinemachineCore.Stage stage, ref CameraState state, float deltaTime)
     {
         if (enabled && stage == CinemachineCore.Stage.Finalize)
         {
-            // Haetaan Cinemachinen laskema nykyinen sijainti (säilyttää esim. Y-akselin liikkeen)
+            // --- SIJAINTI (POSITION) ---
             Vector3 pos = state.GetCorrectedPosition();
-
-            // 1. Pakotetaan X-akseli pysymään TÄYSIN kiinteässä arvossa (ei seuraa kohdetta)
             pos.x = m_AbsoluteXPosition;
 
-            // 2. Jos kameralle on asetettu kohde, lasketaan Z sen mukaan + sinun oma offsetisi
             if (vcam.Follow != null)
             {
                 pos.z = vcam.Follow.position.z + m_ZOffset;
             }
             else
             {
-                // Jos kohdetta ei ole, Z-akseli tottelee suoraan offsetia maailmassa
                 pos.z = m_ZOffset;
             }
 
-            // Syötetään lopullinen sijainti kameralle ja nollataan Cinemachinen omat korjaukset
             state.RawPosition = pos;
             state.PositionCorrection = Vector3.zero;
+
+            // --- ROTAATIO (ROTATION) ---
+            // Haetaan nykyinen orientaatio ja erotetaan siitä X-akselin pyörintä (pitch)
+            Quaternion currentRotation = state.GetCorrectedOrientation();
+            float currentEulerX = currentRotation.eulerAngles.x;
+
+            // Luodaan uusi rotaatio, jossa Y ja Z on lukittu, mutta nykyinen X säilytetään
+            Quaternion lockedRotation = Quaternion.Euler(currentEulerX, m_TargetRotationY, m_TargetRotationZ);
+
+            // Syötetään uusi rotaatio kameralle ja nollataan korjaukset
+            state.RawOrientation = lockedRotation;
+            state.OrientationCorrection = Quaternion.identity;
         }
     }
 }
