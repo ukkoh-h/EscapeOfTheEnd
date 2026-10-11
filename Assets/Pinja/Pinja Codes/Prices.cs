@@ -64,9 +64,9 @@ public class Prices : MonoBehaviour
 
     public void priceToText()
     {
-        SpeedPriceText.text = maxSpeedPrice.ToString();
-        AccelarationPriceText.text = accelarationPrice.ToString();
-        RepairPriceText.text = repairPrice.ToString();
+        SpeedPriceText.text = maxSpeedPrice.ToString(format: "F0");
+        AccelarationPriceText.text = accelarationPrice.ToString(format: "F0");
+        RepairPriceText.text = repairPrice.ToString(format:"F0");
 
     }
 

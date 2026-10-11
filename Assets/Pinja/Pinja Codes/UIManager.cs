@@ -43,7 +43,6 @@ public class UIManager : MonoBehaviour
     // Tyre Changing
     public GameObject TyreUpgrades1;
     public GameObject TyreUpgrades2;
-    public GameObject TyreUpgrades3;
 
     public GameObject blackBar1;
     public GameObject blackBar2;
@@ -140,7 +139,6 @@ public class UIManager : MonoBehaviour
        // HUD.SetActive(true);
         TyreUpgrades1.SetActive(false);
         TyreUpgrades2.SetActive(false);
-        TyreUpgrades3.SetActive(false);
 
     }
 

@@ -7,17 +7,20 @@ public class GasStationMenuScript : MonoBehaviour
     public UIManager UIManager;
     public Upgrade Upgrades;
     public Prices storePrices;
+    float lastEntranceTime;
 
 
 
     private void OnTriggerEnter(Collider collision)
     {
-        if (collision.gameObject.name == "PlayerStoreCollider")
+        if (collision.gameObject.name == "PlayerStoreCollider" && Time.time - lastEntranceTime > 10)
         {
             PauseManager.PauseGame();
             UIManager.GasStationMenu.SetActive(true);
            // UIManager.HUD.SetActive(false);
             storePrices.priceToText();
+
+            lastEntranceTime = Time.time;
             
 
             if (Upgrades.UsingNormalTyres)

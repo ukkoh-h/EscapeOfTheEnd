@@ -994,6 +994,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CinemachineLockX
   m_AbsoluteXPosition: 0
   m_ZOffset: -1
+  m_TargetRotationY: 0
+  m_TargetRotationZ: 0
 --- !u!1001 &1225832845
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1084,7 +1086,6 @@ MonoBehaviour:
   player: {fileID: 0}
   TyreUpgrades1: {fileID: 0}
   TyreUpgrades2: {fileID: 0}
-  TyreUpgrades3: {fileID: 0}
   blackBar1: {fileID: 0}
   blackBar2: {fileID: 0}
   blackBar3: {fileID: 0}
@@ -1094,12 +1095,8 @@ MonoBehaviour:
   bumperButton: {fileID: 0}
   spikesButton: {fileID: 0}
   armorButton: {fileID: 0}
-  normalTyres1Button: {fileID: 0}
-  normalTyres2Button: {fileID: 0}
-  airTyres1Button: {fileID: 0}
-  airTyres2Button: {fileID: 0}
-  offRoadTyres1Button: {fileID: 0}
-  offRoadTyres2Button: {fileID: 0}
+  normalTyresButton: {fileID: 0}
+  offRoadTyresButton: {fileID: 0}
   _musicSlider: {fileID: 0}
   _sfxSlider: {fileID: 0}
   musicButton: {fileID: 0}
@@ -1242,6 +1239,17 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 6544351407437730516, guid: 95bfdc19add5adc4fa24463746b4e9b9, type: 3}
   m_PrefabInstance: {fileID: 383193823}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1787189746 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3994086751097479412, guid: 889e1f2f00407cb49b5c59b1ea7efa39, type: 3}
+  m_PrefabInstance: {fileID: 3928078660491238612}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
 --- !u!1001 &1884083317
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1469,6 +1477,26 @@ PrefabInstance:
       propertyPath: m_AnchorMin.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 553793510718227968, guid: 889e1f2f00407cb49b5c59b1ea7efa39, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 553793510718227968, guid: 889e1f2f00407cb49b5c59b1ea7efa39, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1258586383756054312, guid: 889e1f2f00407cb49b5c59b1ea7efa39, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1258586383756054312, guid: 889e1f2f00407cb49b5c59b1ea7efa39, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1258586383756054312, guid: 889e1f2f00407cb49b5c59b1ea7efa39, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2292246364141467399, guid: 889e1f2f00407cb49b5c59b1ea7efa39, type: 3}
       propertyPath: m_IsActive
       value: 1
@@ -1593,6 +1621,18 @@ PrefabInstance:
       propertyPath: m_AnchorMin.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4518875820579666233, guid: 889e1f2f00407cb49b5c59b1ea7efa39, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4518875820579666233, guid: 889e1f2f00407cb49b5c59b1ea7efa39, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4518875820579666233, guid: 889e1f2f00407cb49b5c59b1ea7efa39, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5632276175136257084, guid: 889e1f2f00407cb49b5c59b1ea7efa39, type: 3}
       propertyPath: player
       value: 
@@ -1606,9 +1646,21 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1109304908434384616}
     - target: {fileID: 5632276175136257084, guid: 889e1f2f00407cb49b5c59b1ea7efa39, type: 3}
+      propertyPath: repairButton
+      value: 
+      objectReference: {fileID: 1787189746}
+    - target: {fileID: 5632276175136257084, guid: 889e1f2f00407cb49b5c59b1ea7efa39, type: 3}
       propertyPath: playerMovement
       value: 
       objectReference: {fileID: 490164600}
+    - target: {fileID: 6325670585866748257, guid: 889e1f2f00407cb49b5c59b1ea7efa39, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6325670585866748257, guid: 889e1f2f00407cb49b5c59b1ea7efa39, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6551920964253559756, guid: 889e1f2f00407cb49b5c59b1ea7efa39, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0
