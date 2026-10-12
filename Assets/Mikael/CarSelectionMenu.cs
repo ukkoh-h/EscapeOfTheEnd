@@ -45,8 +45,13 @@ public class CarSelectionMenu : MonoBehaviour
 
             Stattit.instance.LoadVehicleStats(selectedVehicle);
 
-            
+
             SceneManager.LoadScene(gameplaySceneName);
+
+
+            AudioManager.audioManager.PlaySFX("Button");
+
+            Physics.gravity = new Vector3(0, -9.81f, 0);
         }
     }
     }

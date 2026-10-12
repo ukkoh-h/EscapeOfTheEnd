@@ -701,6 +701,124 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2512294765856540058, guid: 569850b1b3556394d89dc2f895b23d27, type: 3}
   m_PrefabInstance: {fileID: 1147371967824850327}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1882204283
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1882204288}
+  - component: {fileID: 1882204287}
+  - component: {fileID: 1882204286}
+  - component: {fileID: 1882204285}
+  - component: {fileID: 1882204284}
+  m_Layer: 5
+  m_Name: Bullshit
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!114 &1882204284
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1882204283}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7f6bb15b2b9a7d344b05731c80993ad1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BullshitStuff
+--- !u!114 &1882204285
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1882204283}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc42784cf147c0c48a680349fa168899, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.GraphicRaycaster
+  m_IgnoreReversedGraphics: 1
+  m_BlockingObjects: 0
+  m_BlockingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+--- !u!114 &1882204286
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1882204283}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.CanvasScaler
+  m_UiScaleMode: 0
+  m_ReferencePixelsPerUnit: 100
+  m_ScaleFactor: 1
+  m_ReferenceResolution: {x: 800, y: 600}
+  m_ScreenMatchMode: 0
+  m_MatchWidthOrHeight: 0
+  m_PhysicalUnit: 3
+  m_FallbackScreenDPI: 96
+  m_DefaultSpriteDPI: 96
+  m_DynamicPixelsPerUnit: 1
+  m_PresetInfoIsWorld: 0
+--- !u!223 &1882204287
+Canvas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1882204283}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_RenderMode: 0
+  m_Camera: {fileID: 0}
+  m_PlaneDistance: 100
+  m_PixelPerfect: 0
+  m_ReceivesEvents: 1
+  m_OverrideSorting: 0
+  m_OverridePixelPerfect: 0
+  m_SortingBucketNormalizedSize: 0
+  m_VertexColorAlwaysGammaSpace: 0
+  m_AdditionalShaderChannelsFlag: 0
+  m_UpdateRectTransformForStandalone: 0
+  m_SortingLayerID: 0
+  m_SortingOrder: 0
+  m_TargetDisplay: 0
+--- !u!224 &1882204288
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1882204283}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 0, y: 0, z: 0}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 2784518291912924560}
+  - {fileID: 928146135254089584}
+  - {fileID: 4294164696427266920}
+  - {fileID: 3939347298471195914}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0, y: 0}
 --- !u!1 &33382039542856511
 GameObject:
   m_ObjectHideFlags: 0
@@ -1499,13 +1617,10 @@ RectTransform:
   m_Children:
   - {fileID: 784637752706158762}
   - {fileID: 1277766460209124347}
-  - {fileID: 928146135254089584}
   - {fileID: 2321970109114278795}
   - {fileID: 1693914241033160237}
-  - {fileID: 4294164696427266920}
   - {fileID: 6839420517350736223}
   - {fileID: 2311750565880393508}
-  - {fileID: 3939347298471195914}
   - {fileID: 4567387302309390755}
   m_Father: {fileID: 5744140881459974867}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -1588,14 +1703,14 @@ RectTransform:
   m_GameObject: {fileID: 1928044753076122915}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.34, y: 0.34, z: 0.34}
+  m_LocalScale: {x: 0.59801483, y: 0.59801483, z: 0.59801483}
   m_ConstrainProportionsScale: 1
   m_Children: []
-  m_Father: {fileID: 792074953879848210}
+  m_Father: {fileID: 1882204288}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 135.98, y: 52.20002}
+  m_AnchoredPosition: {x: -62.216415, y: 170.79004}
   m_SizeDelta: {x: 144.57, y: 117.65}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &934929947739389374
@@ -4205,15 +4320,15 @@ RectTransform:
   m_GameObject: {fileID: 8456952977115350347}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.22, y: 0.22, z: 0.22}
+  m_LocalScale: {x: 0.38695076, y: 0.38695076, z: 0.38695076}
   m_ConstrainProportionsScale: 1
   m_Children: []
-  m_Father: {fileID: 5744140881459974867}
+  m_Father: {fileID: 1882204288}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 243, y: -167}
-  m_SizeDelta: {x: 622.2, y: 106.438}
+  m_AnchoredPosition: {x: 424.88318, y: -293.7308}
+  m_SizeDelta: {x: -1197.8, y: -873.562}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!4 &2814749874046791911
 Transform:
@@ -5252,14 +5367,14 @@ RectTransform:
   m_GameObject: {fileID: 4228353211253770854}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.34, y: 0.34, z: 0.34}
+  m_LocalScale: {x: 0.59801483, y: 0.59801483, z: 0.59801483}
   m_ConstrainProportionsScale: 1
   m_Children: []
-  m_Father: {fileID: 792074953879848210}
+  m_Father: {fileID: 1882204288}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 136.521, y: -49.702293}
+  m_AnchoredPosition: {x: -61.264893, y: -8.442558}
   m_SizeDelta: {x: 144.57, y: 117.65}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &3977138235720590258
@@ -5724,14 +5839,14 @@ RectTransform:
   m_GameObject: {fileID: 4585422299595830815}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.34, y: 0.34, z: 0.34}
+  m_LocalScale: {x: 0.59801483, y: 0.59801483, z: 0.59801483}
   m_ConstrainProportionsScale: 1
   m_Children: []
-  m_Father: {fileID: 792074953879848210}
+  m_Father: {fileID: 1882204288}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 135.98, y: 0.1000061}
+  m_AnchoredPosition: {x: -62.216415, y: 79.153046}
   m_SizeDelta: {x: 144.57, y: 113.04}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &4311105231475157837
@@ -7670,7 +7785,6 @@ RectTransform:
   - {fileID: 8475792822873502782}
   - {fileID: 1060508149523667679}
   - {fileID: 5295944354161246385}
-  - {fileID: 2784518291912924560}
   - {fileID: 792074953879848210}
   - {fileID: 5519805170173331667}
   - {fileID: 1963967267881022981}
@@ -7717,6 +7831,7 @@ MonoBehaviour:
   RepairPriceText: {fileID: 1324560120224694848}
   SpeedPriceText: {fileID: 2203965288924988469}
   AccelarationPriceText: {fileID: 5895360687261625197}
+  ArmorPriceText: {fileID: 4540213785578401413}
 --- !u!1 &5804711604841402824
 GameObject:
   m_ObjectHideFlags: 0
@@ -10668,7 +10783,6 @@ MonoBehaviour:
   player: {fileID: 1237759306}
   TyreUpgrades1: {fileID: 6583277366702950782}
   TyreUpgrades2: {fileID: 4722597060181238054}
-  TyreUpgrades3: {fileID: 0}
   blackBar1: {fileID: 940441461036948109}
   blackBar2: {fileID: 4559800571661025121}
   blackBar3: {fileID: 163073063781560963}
@@ -11571,3 +11685,4 @@ SceneRoots:
   - {fileID: 4109473013981899183}
   - {fileID: 5129717587575323171}
   - {fileID: 746714308}
+  - {fileID: 1882204288}

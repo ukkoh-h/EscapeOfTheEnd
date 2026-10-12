@@ -24,10 +24,12 @@ public class Prices : MonoBehaviour
     public Text RepairPriceText;
     public Text SpeedPriceText;
     public Text AccelarationPriceText;
+    public Text ArmorPriceText;
 
 
     void Start()
     {
+
         maxSpeedPrice = 200f;
         accelarationPrice = 200f;
 
@@ -58,6 +60,11 @@ public class Prices : MonoBehaviour
         if (!AccelarationPriceText && GameObject.FindGameObjectWithTag("AccelarationPriceText"))
         {
             AccelarationPriceText = GameObject.FindGameObjectWithTag("AccelarationPriceText").GetComponent<Text>();
+        }
+
+        if (!ArmorPriceText && GameObject.FindGameObjectWithTag("ArmorPriceText"))
+        {
+            ArmorPriceText = GameObject.FindGameObjectWithTag("ArmorPriceText").GetComponent<Text>();
         }
 
     }
