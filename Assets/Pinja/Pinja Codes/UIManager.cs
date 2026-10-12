@@ -19,6 +19,7 @@ public class UIManager : MonoBehaviour
     public GameObject PauseMenu;
     public GameObject SettingsMenu;
     public GameObject HUD;
+    public GameObject BullshitMenu;
 
     // Doom HUD stuff
     public Slider _DoomDistanceSlider;
@@ -31,13 +32,14 @@ public class UIManager : MonoBehaviour
    // public Text PlayedTime;
 
     //Score HUD
-    public Text DistanceDrivenText;
+   // public Text DistanceDrivenText;
     public Text currentScore;
     public Text highScore;
 
     //Stats
     public Text MaxSpeed;
     public Text Accelaration;
+    public Text ArmorAmount;
     public Player_movement player;
 
     // Tyre Changing
@@ -67,10 +69,6 @@ public class UIManager : MonoBehaviour
     public Sprite sfxSprite;
     public Sprite sfxMuteSprite;
 
-    // Price
-    public Text SpeedPriceText;
-    public Text AccelarationPriceText;
-
 
     void Start()
     {
@@ -99,12 +97,13 @@ public class UIManager : MonoBehaviour
 
     public void HUDupdates()
     {
-        MaxSpeed.text = "Max Speed: " + player.maxSpeed.ToString(format: "F0");
-        Accelaration.text = "Accelaration: " + player.acceleration.ToString(format: "F0");
-        DistanceDrivenText.text = "Distance driven: " + PinjaLogicScript.LogicScript.distanceDriven.ToString(format: "F0");
+        MaxSpeed.text = "Max Speed = " + player.maxSpeed.ToString(format: "F0");
+        Accelaration.text = "Accelaration = " + player.acceleration.ToString(format: "F0");
+        ArmorAmount.text = "Armor = " + player.health.ToString(format: "F0");
+       // DistanceDrivenText.text = "Distance driven: " + PinjaLogicScript.LogicScript.distanceDriven.ToString(format: "F0");
         _DoomDistanceSlider.value = PinjaLogicScript.LogicScript.distance;
 
-        doomDistance.text = "Distance To The End: " + PinjaLogicScript.LogicScript.distance.ToString(format: "F0");
+        doomDistance.text = "Amount: " + PinjaLogicScript.LogicScript.distance.ToString(format: "F0");
     
     }
 

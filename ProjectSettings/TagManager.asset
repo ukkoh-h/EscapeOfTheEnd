@@ -17,6 +17,7 @@ TagManager:
   - RepairPriceText
   - SpeedPriceText
   - AccelarationPriceText
+  - ArmorPriceText
   layers:
   - Default
   - TransparentFX

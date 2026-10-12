@@ -58,6 +58,7 @@ MonoBehaviour:
   RepairPriceText: {fileID: 0}
   SpeedPriceText: {fileID: 0}
   AccelarationPriceText: {fileID: 0}
+  ArmorPriceText: {fileID: 0}
 --- !u!1 &2341346367239867652
 GameObject:
   m_ObjectHideFlags: 0
