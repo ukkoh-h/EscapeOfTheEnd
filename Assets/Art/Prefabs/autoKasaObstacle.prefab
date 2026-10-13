@@ -44,6 +44,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: autokasa
       objectReference: {fileID: 0}
+    - target: {fileID: 3850043548178691527, guid: a1c5aeea6ebe4294c9f0ae0277135726, type: 3}
+      propertyPath: m_TagString
+      value: Damagetest
+      objectReference: {fileID: 0}
     - target: {fileID: 4478208167000010621, guid: a1c5aeea6ebe4294c9f0ae0277135726, type: 3}
       propertyPath: m_LocalScale.x
       value: 1.4

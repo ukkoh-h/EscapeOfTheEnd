@@ -228,7 +228,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: 
+  m_Text: Switch between road and off road tires
 --- !u!1 &114017043291353660
 GameObject:
   m_ObjectHideFlags: 0
@@ -1145,7 +1145,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: 
+  m_Text: Enables boost used by pressing Sift/Space. Gain boost by driving dangerously
 --- !u!1 &533790384927915007
 GameObject:
   m_ObjectHideFlags: 0
@@ -12881,7 +12881,8 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: 
+  m_Text: Gain more powerfull bumper, that keeps more speed through crashes and takes
+    less dmg
 --- !u!1 &6953966804078108882
 GameObject:
   m_ObjectHideFlags: 0
@@ -16840,7 +16841,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: 
+  m_Text: Gain side spikes on tires. Break cars by driving next to them
 --- !u!1 &8909658642407276047
 GameObject:
   m_ObjectHideFlags: 0

@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 8278716753247028098}
   m_Layer: 0
   m_Name: SM_Building2
-  m_TagString: Untagged
+  m_TagString: Damagetest
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
