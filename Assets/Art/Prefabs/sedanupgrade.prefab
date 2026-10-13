@@ -518,6 +518,11 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: -5725220539455594999, guid: 78b7af88f97471442844ad1808562ae4, type: 3}
   m_PrefabInstance: {fileID: 4520906015212975873}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1485247337453104880 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: -6187430745404958223, guid: 78b7af88f97471442844ad1808562ae4, type: 3}
+  m_PrefabInstance: {fileID: 4520906015212975873}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &2032124865024446487 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -6733177361254619370, guid: 78b7af88f97471442844ad1808562ae4, type: 3}
@@ -591,7 +596,7 @@ MonoBehaviour:
   - {fileID: 6005548511822431400}
   - {fileID: 7543764230877513727}
   - {fileID: 6257320514321314238}
-  - {fileID: 0}
+  - {fileID: 1485247337453104880}
   aura: {fileID: 433873415799487403}
   nitro1: {fileID: 406768075723420518}
   nitro2: {fileID: 2828962102366050190}
