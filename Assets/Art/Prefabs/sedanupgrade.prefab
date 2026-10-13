@@ -1,5 +1,58 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &4778423576238289878
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 9032306785916406260}
+  - component: {fileID: 734903795309830277}
+  m_Layer: 0
+  m_Name: AuraCollision
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &9032306785916406260
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4778423576238289878}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0.38268343, w: 0.92387956}
+  m_LocalPosition: {x: 1.86, y: 0, z: 0.769}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5796168299861146052}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 45}
+--- !u!65 &734903795309830277
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4778423576238289878}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 1, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &5283199051642404367
 GameObject:
   m_ObjectHideFlags: 0
@@ -439,6 +492,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 78b7af88f97471442844ad1808562ae4, type: 3}
       insertIndex: -1
       addedObject: {fileID: 815682073694817204}
+    - targetCorrespondingSourceObject: {fileID: 7984139189713653445, guid: 78b7af88f97471442844ad1808562ae4, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 9032306785916406260}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 78b7af88f97471442844ad1808562ae4, type: 3}
       insertIndex: -1
@@ -446,37 +502,12 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 78b7af88f97471442844ad1808562ae4, type: 3}
       insertIndex: -1
       addedObject: {fileID: -6756747780323017262}
-    - targetCorrespondingSourceObject: {fileID: 4087035919423802538, guid: 78b7af88f97471442844ad1808562ae4, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1366037208086857762}
   m_SourcePrefab: {fileID: 100100000, guid: 78b7af88f97471442844ad1808562ae4, type: 3}
 --- !u!1 &433873415799487403 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4087035919423802538, guid: 78b7af88f97471442844ad1808562ae4, type: 3}
   m_PrefabInstance: {fileID: 4520906015212975873}
   m_PrefabAsset: {fileID: 0}
---- !u!64 &1366037208086857762
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 433873415799487403}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 1
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 451033419144182936, guid: 78b7af88f97471442844ad1808562ae4, type: 3}
 --- !u!1 &909393427026355112 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -5610450969431567191, guid: 78b7af88f97471442844ad1808562ae4, type: 3}
@@ -582,6 +613,11 @@ GameObject:
 --- !u!1 &5231548633978918450 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8513859187771203891, guid: 78b7af88f97471442844ad1808562ae4, type: 3}
+  m_PrefabInstance: {fileID: 4520906015212975873}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &5796168299861146052 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7984139189713653445, guid: 78b7af88f97471442844ad1808562ae4, type: 3}
   m_PrefabInstance: {fileID: 4520906015212975873}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &5852982023580689221 stripped
