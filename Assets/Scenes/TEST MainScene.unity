@@ -1123,7 +1123,7 @@ PrefabInstance:
     - target: {fileID: 7888683725820371016, guid: 60a2018ba3774fb44bd7432360121ca7, type: 3}
       propertyPath: musicSounds.Array.data[0].clip
       value: 
-      objectReference: {fileID: 8300000, guid: 60268c73e39a35248868a9807e307156, type: 3}
+      objectReference: {fileID: 8300000, guid: 38faab7923ac72046882bf2824a48b59, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
