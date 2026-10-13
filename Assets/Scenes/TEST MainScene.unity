@@ -1422,6 +1422,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1335873906276221958, guid: 889e1f2f00407cb49b5c59b1ea7efa39, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3006555905006333687, guid: 889e1f2f00407cb49b5c59b1ea7efa39, type: 3}
       propertyPath: m_IsActive
       value: 1
@@ -1518,6 +1522,10 @@ PrefabInstance:
       propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4500671923699639450, guid: 889e1f2f00407cb49b5c59b1ea7efa39, type: 3}
+      propertyPath: m_ScreenMatchMode
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5160958750464669493, guid: 889e1f2f00407cb49b5c59b1ea7efa39, type: 3}
       propertyPath: m_IsActive
       value: 0
@@ -1550,6 +1558,14 @@ PrefabInstance:
       propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5973479294404411062, guid: 889e1f2f00407cb49b5c59b1ea7efa39, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5973479294404411062, guid: 889e1f2f00407cb49b5c59b1ea7efa39, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6154537079937384160, guid: 889e1f2f00407cb49b5c59b1ea7efa39, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0
@@ -1565,6 +1581,10 @@ PrefabInstance:
     - target: {fileID: 7359468649604594896, guid: 889e1f2f00407cb49b5c59b1ea7efa39, type: 3}
       propertyPath: m_Name
       value: Canvas (UI Manager)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8063218184164759463, guid: 889e1f2f00407cb49b5c59b1ea7efa39, type: 3}
+      propertyPath: m_PixelPerfect
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8799525071095025329, guid: 889e1f2f00407cb49b5c59b1ea7efa39, type: 3}
       propertyPath: player
