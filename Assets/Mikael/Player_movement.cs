@@ -115,7 +115,7 @@ public class Player_movement : MonoBehaviour
 
         
         healthPercent = currenthealth / health;
-        float minAllowedspeed = maxSpeed/3;
+        float minAllowedspeed = maxSpeed/5;
         float healthAffectedMaxSpeed = Mathf.Lerp(minAllowedspeed, maxSpeed, healthPercent);
 
         

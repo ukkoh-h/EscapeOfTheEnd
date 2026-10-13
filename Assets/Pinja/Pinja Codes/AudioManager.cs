@@ -28,7 +28,7 @@ public class AudioManager : MonoBehaviour
 
     void Start()
     {
-       // PlayMusic("Music");
+        PlayMusic("Music");
     }
 
     public void PlayMusic(string name)
@@ -42,7 +42,7 @@ public class AudioManager : MonoBehaviour
         else
         {
             musicSource.clip = s.clip;
-           // musicSource.Play();
+           musicSource.Play();
         }
     }
 
