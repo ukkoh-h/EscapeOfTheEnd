@@ -35,15 +35,6 @@ public class MainMenuScript : MonoBehaviour
     public Sprite sfxSprite;
     public Sprite sfxMuteSprite;
 
-    public float NPCspeed;
-    public GameObject NPC0;
-    public GameObject NPC1;
-    public GameObject NPC2;
-    public GameObject NPC3;
-    public GameObject NPC4;
-    public GameObject NPC5;
-    public GameObject NPC6;
-
 
     void Start()
     {
@@ -59,8 +50,6 @@ public class MainMenuScript : MonoBehaviour
         AudioManager.audioManager.PlaySFX("Button");
 
         Physics.gravity = new Vector3(0, -50f, 0);
-
-        NPCcarsMove();
 
         MainMenu.SetActive(false);
         CarSelection.SetActive(true);
@@ -84,13 +73,6 @@ public class MainMenuScript : MonoBehaviour
         Physics.gravity = new Vector3(0, -9.81f, 0);
     }
 
-   /* public void OnClickStartGame()
-    {
-        SceneManager.LoadScene("Car selection menu");
-        AudioManager.audioManager.PlaySFX("Button");
-        PauseManager.ResumeGame();
-
-    } */
 
     // BUTTON
     public void OnClickQuitGame()
@@ -249,16 +231,6 @@ public class MainMenuScript : MonoBehaviour
         FallingCar.SetActive(false);
     }
 
-    void NPCcarsMove()
-    {
-        NPC0.transform.position = new Vector3(0f, 0f, 0f);
-        NPC1.transform.position = new Vector3(0f, 0f, 0f);
-        NPC2.transform.position = new Vector3(0f, 0f, 0f);
-        NPC3.transform.position = new Vector3(0f, 0f, 0f);
-        NPC4.transform.position = new Vector3(0f, 0f, 0f);
-        NPC5.transform.position = new Vector3(0f, 0f, 0f);
-        NPC6.transform.position = new Vector3(0f, 0f, 0f);
-    }
 
 
 }

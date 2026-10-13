@@ -6,9 +6,9 @@ public class Prices : MonoBehaviour
 
     public Player_movement player_movement;
 
-    public float SpeedPriceMultp = 1.2f;
-    public float AccelarationPriceMultp = 1.2f;
-    public float ArmorPriceMult = 1.2f;
+    public float SpeedPriceMultp = 1.1f;
+    public float AccelarationPriceMultp = 1.1f;
+    public float ArmorPriceMult = 1.1f;
 
     // changing
     public float maxSpeedPrice;
@@ -17,10 +17,10 @@ public class Prices : MonoBehaviour
     public float currentHealth;
 
     // always same
-    public float tyrePrice = 300;
-    public float bumperPrice = 500;
-    public float spikesPrice = 500;
-    public float armorPrice = 500;
+    public float tyrePrice = 10;
+    public float bumperPrice = 20;
+    public float spikesPrice = 20;
+    public float armorPrice = 10;
 
     public Text RepairPriceText;
     public Text SpeedPriceText;
@@ -31,9 +31,9 @@ public class Prices : MonoBehaviour
     void Start()
     {
 
-        maxSpeedPrice = 200f;
-        accelarationPrice = 200f;
-        armorPrice = 200f;
+        maxSpeedPrice = 5f;
+        accelarationPrice = 5f;
+        armorPrice = 10f;
 
     }
     void Update()

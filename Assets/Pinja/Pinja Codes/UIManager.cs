@@ -77,8 +77,7 @@ public class UIManager : MonoBehaviour
     public GameObject BoostInfo;
     public GameObject BumperInfo;
     public GameObject SpikesInfo;
-    public GameObject OffRoadTyresInfo;
-    public GameObject NormalTyresInfo;
+    public GameObject TyresInfo;
 
 
     void Start()
@@ -168,6 +167,13 @@ public class UIManager : MonoBehaviour
         TyreUpgrades2.SetActive(false);
         tyreBar.SetActive(false);
         tyreBar2.SetActive(false);
+        SpeedInfo.SetActive(false);
+        AccelarationInfo.SetActive(false);
+        ArmorInfo.SetActive(false);
+        BoostInfo.SetActive(false);
+        BumperInfo.SetActive(false);
+        SpikesInfo.SetActive(false);
+        TyresInfo.SetActive(false);
 
     }
 
@@ -361,6 +367,95 @@ public class UIManager : MonoBehaviour
         AudioManager.audioManager.PlaySFX("Button");
         SceneManager.LoadScene("MainMenu");
         PauseManager.ResumeGame();
+    }
+
+    public void OnClickCloseInfo()
+    {
+        SpeedInfo.SetActive(false);
+        AccelarationInfo.SetActive(false);
+        ArmorInfo.SetActive(false);
+        BoostInfo.SetActive(false);
+        BumperInfo.SetActive(false);
+        SpikesInfo.SetActive(false);
+        TyresInfo.SetActive(false);
+
+    }
+    public void OnClickOpenInfoSpeed()
+    {
+        SpeedInfo.SetActive(true);
+        AccelarationInfo.SetActive(false);
+        ArmorInfo.SetActive(false);
+        BoostInfo.SetActive(false);
+        BumperInfo.SetActive(false);
+        SpikesInfo.SetActive(false);
+        TyresInfo.SetActive(false);
+
+    }
+
+    public void OnClickOpenInfoAccelaration()
+    {
+        AccelarationInfo.SetActive(true);
+        SpeedInfo.SetActive(false);
+        ArmorInfo.SetActive(false);
+        BoostInfo.SetActive(false);
+        BumperInfo.SetActive(false);
+        SpikesInfo.SetActive(false);
+        TyresInfo.SetActive(false);
+
+    }
+    public void OnClickOpenInfoArmor()
+    {
+        ArmorInfo.SetActive(true);
+        SpeedInfo.SetActive(false);
+        AccelarationInfo.SetActive(false);
+        BoostInfo.SetActive(false);
+        BumperInfo.SetActive(false);
+        SpikesInfo.SetActive(false);
+        TyresInfo.SetActive(false);
+
+    }
+    public void OnClickOpenInfoBoost()
+    {
+        BoostInfo.SetActive(true);
+        SpeedInfo.SetActive(false);
+        AccelarationInfo.SetActive(false);
+        ArmorInfo.SetActive(false);
+        BumperInfo.SetActive(false);
+        SpikesInfo.SetActive(false);
+        TyresInfo.SetActive(false);
+    }
+    public void OnClickOpenInfoBumper()
+    {
+        BumperInfo.SetActive(true);
+        SpeedInfo.SetActive(false);
+        AccelarationInfo.SetActive(false);
+        ArmorInfo.SetActive(false);
+        BoostInfo.SetActive(false);
+        SpikesInfo.SetActive(false);
+        TyresInfo.SetActive(false);
+    }
+    public void OnClickOpenInfoSpikes()
+    {
+        SpikesInfo.SetActive(true);
+        SpeedInfo.SetActive(false);
+        AccelarationInfo.SetActive(false);
+        ArmorInfo.SetActive(false);
+        BoostInfo.SetActive(false);
+        BumperInfo.SetActive(false);
+        TyresInfo.SetActive(false);
+
+    }
+
+    public void OnClickOpenInfoTyres()
+    {
+        TyresInfo.SetActive(true);
+        SpeedInfo.SetActive(false);
+        AccelarationInfo.SetActive(false);
+        ArmorInfo.SetActive(false);
+        BoostInfo.SetActive(false);
+        BumperInfo.SetActive(false);
+        SpikesInfo.SetActive(false);
+
     }
 
 }

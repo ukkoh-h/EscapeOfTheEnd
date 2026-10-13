@@ -45,17 +45,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   player_movement: {fileID: 0}
-  SpeedPriceMultp: 1.2
-  AccelarationPriceMultp: 1.2
-  ArmorPriceMult: 1.2
-  maxSpeedPrice: 200
-  accelarationPrice: 200
+  SpeedPriceMultp: 1.1
+  AccelarationPriceMultp: 1.1
+  ArmorPriceMult: 1.1
+  maxSpeedPrice: 5
+  accelarationPrice: 5
   repairPrice: 0
   currentHealth: 0
-  tyrePrice: 300
-  bumperPrice: 500
-  spikesPrice: 500
-  armorPrice: 200
+  tyrePrice: 10
+  bumperPrice: 20
+  spikesPrice: 20
+  armorPrice: 10
   RepairPriceText: {fileID: 0}
   SpeedPriceText: {fileID: 0}
   AccelarationPriceText: {fileID: 0}
