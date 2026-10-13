@@ -187,6 +187,7 @@ public class UIManager : MonoBehaviour
         Upgrades.SpeedUp();
         storePrices.UpSpeedPrice();
         storePrices.priceToText();
+        Doom.MoveDoom(storePrices.maxSpeedPrice);
     }
 
     // BUTTON
@@ -196,6 +197,7 @@ public class UIManager : MonoBehaviour
         Upgrades.AccelerationUp();
         storePrices.UpAccelarationPrice();
         storePrices.priceToText();
+        Doom.MoveDoom(storePrices.accelarationPrice);
     }
 
     // BUTTON
@@ -205,6 +207,7 @@ public class UIManager : MonoBehaviour
         Upgrades.ArmorUpgrade();
         storePrices.UpArmorPrice();
         storePrices.priceToText();
+        Doom.MoveDoom(storePrices.armorPrice);
     }
 
     // BUTTON
@@ -216,6 +219,7 @@ public class UIManager : MonoBehaviour
         normalTyresButton.interactable = false;
         offRoadTyresButton.interactable = false;
         tyreBar2.SetActive(true);
+        Doom.MoveDoom(storePrices.tyrePrice);
     }
 
     // BUTTON
@@ -227,6 +231,7 @@ public class UIManager : MonoBehaviour
         normalTyresButton.interactable = false;
         offRoadTyresButton.interactable = false;
         tyreBar.SetActive(true);
+        Doom.MoveDoom(storePrices.tyrePrice);
     }
 
     // BUTTON
@@ -246,6 +251,7 @@ public class UIManager : MonoBehaviour
         Upgrades.AuraBumperUpgrade();
         bumperButton.interactable = false;
         blackBar2.SetActive(true);
+        Doom.MoveDoom(storePrices.bumperPrice);
     }
 
     // BUTTON
@@ -255,6 +261,7 @@ public class UIManager : MonoBehaviour
         Upgrades.SpikesUpgrade();
         spikesButton.interactable = false;
         blackBar3.SetActive(true);
+        Doom.MoveDoom(storePrices.spikesPrice);
     }
 
     // BUTTON
