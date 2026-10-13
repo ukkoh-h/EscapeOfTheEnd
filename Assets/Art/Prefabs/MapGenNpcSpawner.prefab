@@ -197,12 +197,16 @@ PrefabInstance:
       objectReference: {fileID: 4609573205512621511}
     - target: {fileID: 3669536283624079968, guid: d0a0fc21f417fd74ba15848b6037792c, type: 3}
       propertyPath: cityTilePrefabs.Array.size
-      value: 2
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 3669536283624079968, guid: d0a0fc21f417fd74ba15848b6037792c, type: 3}
       propertyPath: desertTilePrefabs.Array.size
       value: 2
       objectReference: {fileID: 0}
+    - target: {fileID: 3669536283624079968, guid: d0a0fc21f417fd74ba15848b6037792c, type: 3}
+      propertyPath: 'cityTilePrefabs.Array.data[2]'
+      value: 
+      objectReference: {fileID: 8950036071941538929, guid: 3cb9218f607659442ad25047c9e6d171, type: 3}
     - target: {fileID: 3676199112286202471, guid: d0a0fc21f417fd74ba15848b6037792c, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
