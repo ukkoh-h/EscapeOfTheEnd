@@ -88,6 +88,7 @@ public class UIManager : MonoBehaviour
         Upgrades.UsingNormalTyres = true;
         BoostBar.SetActive(false);
         TutorialMenu.SetActive(false);
+        HUD.SetActive(true);
 
 
     }
