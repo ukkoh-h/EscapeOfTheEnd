@@ -306,7 +306,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 143723229359233841, guid: 95bfdc19add5adc4fa24463746b4e9b9, type: 3}
       propertyPath: curve.m_Curve.Array.data[1].time
-      value: 3.0444336
+      value: 3.1170654
       objectReference: {fileID: 0}
     - target: {fileID: 143723229359233841, guid: 95bfdc19add5adc4fa24463746b4e9b9, type: 3}
       propertyPath: curve.m_Curve.Array.data[0].value
@@ -314,7 +314,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 143723229359233841, guid: 95bfdc19add5adc4fa24463746b4e9b9, type: 3}
       propertyPath: curve.m_Curve.Array.data[1].value
-      value: 0.97323227
+      value: 0.6186981
       objectReference: {fileID: 0}
     - target: {fileID: 143723229359233841, guid: 95bfdc19add5adc4fa24463746b4e9b9, type: 3}
       propertyPath: curve.m_Curve.Array.data[0].inSlope

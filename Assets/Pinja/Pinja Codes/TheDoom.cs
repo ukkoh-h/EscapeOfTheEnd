@@ -109,7 +109,7 @@ public class TheDoom : MonoBehaviour
 	}
     public void MoveDoom(float move)
     {
-        currentTime += move;
+        currentTime += move*timeMultiplier;
     }
     public bool CheckMove(float move)
     {
@@ -129,15 +129,16 @@ public class TheDoom : MonoBehaviour
     }
     public float GetSpendableTime()
     {
+        float positionInTime = currentTime;
         float time = 0f;
-        bool hundreds = true;
-        bool tens = true;
+        /*bool hundreds = true;
+        bool tens = true;*/
         bool ones = true;
         bool added = false;
 
-        while (hundreds)
+        /*while (hundreds)
         {
-            if(player.position.z - transform.position.z > 10)
+            if(player.position.z - transform.position.z > 10f)
             {
                 currentTime += 100;
                 time += 100;
@@ -155,9 +156,10 @@ public class TheDoom : MonoBehaviour
                 hundreds = false;
             }
         }
+        Debug.Log(time + "," + tens);
         while (tens)
         {
-            if(player.position.z - transform.position.z > 10)
+            if(player.position.z - transform.position.z > 10f)
             {
                 currentTime += 10;
                 time += 10;
@@ -174,12 +176,12 @@ public class TheDoom : MonoBehaviour
                 added = false;
                 tens = false;
             }
-        }
+        }*/
         while (ones)
         {
-            if(player.position.z - transform.position.z > 10)
+            if(player.position.z - transform.position.z > 10f)
             {
-                currentTime += 1;
+                currentTime += 1*timeMultiplier;
                 time += 1;
                 added = true;
                 StoppedUpdate();
@@ -195,6 +197,7 @@ public class TheDoom : MonoBehaviour
                 ones = false;
             }
         }
+        currentTime = positionInTime;
         return time;
     }
     private void StoppedUpdate()
