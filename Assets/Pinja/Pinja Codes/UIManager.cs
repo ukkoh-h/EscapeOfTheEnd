@@ -20,7 +20,6 @@ public class UIManager : MonoBehaviour
     public GameObject PauseMenu;
     public GameObject SettingsMenu;
     public GameObject HUD;
-  //  public GameObject BullshitMenu;
 
     // Doom HUD stuff
     public Slider _DoomDistanceSlider;
@@ -70,6 +69,16 @@ public class UIManager : MonoBehaviour
     public Sprite musicMuteSprite;
     public Sprite sfxSprite;
     public Sprite sfxMuteSprite;
+
+    // INFORMATION
+    public GameObject SpeedInfo;
+    public GameObject AccelarationInfo;
+    public GameObject ArmorInfo;
+    public GameObject BoostInfo;
+    public GameObject BumperInfo;
+    public GameObject SpikesInfo;
+    public GameObject OffRoadTyresInfo;
+    public GameObject NormalTyresInfo;
 
 
     void Start()
@@ -125,10 +134,6 @@ public class UIManager : MonoBehaviour
         {
             storePrices = GameObject.FindGameObjectWithTag("Prices").GetComponent<Prices>();
         }
-      /*  if (!BullshitMenu && GameObject.FindGameObjectWithTag("Bullshit"))
-        {
-            BullshitMenu = GameObject.FindGameObjectWithTag("Bullshit").GetComponent<GameObject>();
-        } */
     }
 
     // BUTTON
@@ -161,7 +166,6 @@ public class UIManager : MonoBehaviour
         GasStationMenu.SetActive(false);
         TyreUpgrades1.SetActive(false);
         TyreUpgrades2.SetActive(false);
-       // BullshitMenu.SetActive(false);
         tyreBar.SetActive(false);
         tyreBar2.SetActive(false);
 
@@ -199,6 +203,8 @@ public class UIManager : MonoBehaviour
     {
         AudioManager.audioManager.PlaySFX("Button");
         Upgrades.ArmorUpgrade();
+        storePrices.UpArmorPrice();
+        storePrices.priceToText();
     }
 
     // BUTTON
