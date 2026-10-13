@@ -182,7 +182,8 @@ public class UIManager : MonoBehaviour
     // BUTTON
     public void OnClickRepairCar()
     {
-        AudioManager.audioManager.PlaySFX("Button");
+       // AudioManager.audioManager.PlaySFX("Button");
+        AudioManager.audioManager.PlaySFX("Repair");
         Debug.Log("Car Repaired");
         if(storePrices.canBuy(storePrices.repairPrice))playerMovement.Repair();
         repairButton.interactable = false;
@@ -341,12 +342,14 @@ public class UIManager : MonoBehaviour
 
     public void OnClickOpenTutorial()
     {
+        AudioManager.audioManager.PlaySFX("Button");
         TutorialMenu.SetActive(true);
         HUD.SetActive(false);
     }
 
     public void OnClickCloseTutorial()
     {
+        AudioManager.audioManager.PlaySFX("Button");
         TutorialMenu.SetActive(false);
         HUD.SetActive(true);
     }
@@ -414,6 +417,7 @@ public class UIManager : MonoBehaviour
 
     public void OnClickCloseInfo()
     {
+        AudioManager.audioManager.PlaySFX("Button");
         SpeedInfo.SetActive(false);
         AccelarationInfo.SetActive(false);
         ArmorInfo.SetActive(false);
@@ -425,6 +429,7 @@ public class UIManager : MonoBehaviour
     }
     public void OnClickOpenInfoSpeed()
     {
+        AudioManager.audioManager.PlaySFX("Button");
         SpeedInfo.SetActive(true);
         AccelarationInfo.SetActive(false);
         ArmorInfo.SetActive(false);
@@ -437,6 +442,7 @@ public class UIManager : MonoBehaviour
 
     public void OnClickOpenInfoAccelaration()
     {
+        AudioManager.audioManager.PlaySFX("Button");
         AccelarationInfo.SetActive(true);
         SpeedInfo.SetActive(false);
         ArmorInfo.SetActive(false);
@@ -448,6 +454,7 @@ public class UIManager : MonoBehaviour
     }
     public void OnClickOpenInfoArmor()
     {
+        AudioManager.audioManager.PlaySFX("Button");
         ArmorInfo.SetActive(true);
         SpeedInfo.SetActive(false);
         AccelarationInfo.SetActive(false);
@@ -459,6 +466,7 @@ public class UIManager : MonoBehaviour
     }
     public void OnClickOpenInfoBoost()
     {
+        AudioManager.audioManager.PlaySFX("Button");
         BoostInfo.SetActive(true);
         SpeedInfo.SetActive(false);
         AccelarationInfo.SetActive(false);
@@ -469,6 +477,7 @@ public class UIManager : MonoBehaviour
     }
     public void OnClickOpenInfoBumper()
     {
+        AudioManager.audioManager.PlaySFX("Button");
         BumperInfo.SetActive(true);
         SpeedInfo.SetActive(false);
         AccelarationInfo.SetActive(false);
@@ -479,6 +488,7 @@ public class UIManager : MonoBehaviour
     }
     public void OnClickOpenInfoSpikes()
     {
+        AudioManager.audioManager.PlaySFX("Button");
         SpikesInfo.SetActive(true);
         SpeedInfo.SetActive(false);
         AccelarationInfo.SetActive(false);
@@ -491,6 +501,7 @@ public class UIManager : MonoBehaviour
 
     public void OnClickOpenInfoTyres()
     {
+        AudioManager.audioManager.PlaySFX("Button");
         TyresInfo.SetActive(true);
         SpeedInfo.SetActive(false);
         AccelarationInfo.SetActive(false);
