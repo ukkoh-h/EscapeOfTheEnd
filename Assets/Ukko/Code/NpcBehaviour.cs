@@ -120,6 +120,7 @@ public class NpcBehaviour: MonoBehaviour
                 //Debug.Log("nitro gained 5");
             }
         }
+        else if (collision.gameObject.CompareTag("DamageTest")) navAgent.Stop();
         shutDown = true;
     }
     public void WaypointTrigger() 
