@@ -18,6 +18,8 @@ TagManager:
   - SpeedPriceText
   - AccelarationPriceText
   - ArmorPriceText
+  - Bullshit
+  - Upgrades
   layers:
   - Default
   - TransparentFX

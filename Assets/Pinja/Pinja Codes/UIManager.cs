@@ -93,6 +93,7 @@ public class UIManager : MonoBehaviour
             }
 
         storePrices.healthCheckForRepairPrice();
+        checkIfExists();
     }
 
     public void HUDupdates()
@@ -105,6 +106,22 @@ public class UIManager : MonoBehaviour
 
         doomDistance.text = "Amount: " + PinjaLogicScript.LogicScript.distance.ToString(format: "F0");
     
+    }
+
+    public void checkIfExists()
+    {
+        if (!Upgrades && GameObject.FindGameObjectWithTag("Upgrades"))
+        {
+            Upgrades = GameObject.FindGameObjectWithTag("Upgrades").GetComponent<Upgrade>();
+        }
+        if (!storePrices && GameObject.FindGameObjectWithTag("Prices"))
+        {
+            storePrices = GameObject.FindGameObjectWithTag("Prices").GetComponent<Prices>();
+        }
+        if (!BullshitMenu && GameObject.FindGameObjectWithTag("Bullshit"))
+        {
+            BullshitMenu = GameObject.FindGameObjectWithTag("Bullshit").GetComponent<GameObject>();
+        }
     }
 
     // BUTTON
@@ -135,9 +152,9 @@ public class UIManager : MonoBehaviour
         AudioManager.audioManager.PlaySFX("Button");
         PauseManager.ResumeGame();
         GasStationMenu.SetActive(false);
-       // HUD.SetActive(true);
         TyreUpgrades1.SetActive(false);
         TyreUpgrades2.SetActive(false);
+        BullshitMenu.SetActive(false);
 
     }
 

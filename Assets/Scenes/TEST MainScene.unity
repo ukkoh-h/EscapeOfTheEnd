@@ -885,6 +885,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5531961955854046820, guid: 85c59b9b4582c4e40a16ed6463c667a7, type: 3}
+      propertyPath: m_TagString
+      value: Bullshit
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1552,6 +1556,10 @@ PrefabInstance:
       propertyPath: AccelarationPriceText
       value: 
       objectReference: {fileID: 621589295}
+    - target: {fileID: 2341346367239867652, guid: 1df4e57fcf299e649884ff2fb647f409, type: 3}
+      propertyPath: m_TagString
+      value: Upgrades
+      objectReference: {fileID: 0}
     - target: {fileID: 2581927427685966722, guid: 1df4e57fcf299e649884ff2fb647f409, type: 3}
       propertyPath: m_Name
       value: PinjaLogicScript
