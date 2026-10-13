@@ -6,8 +6,9 @@ public class Prices : MonoBehaviour
 
     public Player_movement player_movement;
 
-    public float SpeedPriceMultp = 2f;
-    public float AccelarationPriceMultp = 2f;
+    public float SpeedPriceMultp = 1.2f;
+    public float AccelarationPriceMultp = 1.2f;
+    public float ArmorPriceMult = 1.2f;
 
     // changing
     public float maxSpeedPrice;
@@ -32,6 +33,7 @@ public class Prices : MonoBehaviour
 
         maxSpeedPrice = 200f;
         accelarationPrice = 200f;
+        armorPrice = 200f;
 
     }
     void Update()
@@ -73,6 +75,7 @@ public class Prices : MonoBehaviour
     {
         SpeedPriceText.text = maxSpeedPrice.ToString(format: "F0");
         AccelarationPriceText.text = accelarationPrice.ToString(format: "F0");
+        ArmorPriceText.text = armorPrice.ToString(format: "F0");
         RepairPriceText.text = repairPrice.ToString(format:"F0");
 
     }
@@ -87,11 +90,16 @@ public class Prices : MonoBehaviour
         accelarationPrice = accelarationPrice * AccelarationPriceMultp;
     }
 
+    public void UpArmorPrice()
+    {
+        armorPrice = armorPrice * ArmorPriceMult;
+    }
+
 
     public void healthCheckForRepairPrice()
     {
        currentHealth = player_movement.HealthPercentCheck();
-        repairPrice = 100 - currentHealth * 3;
+        repairPrice = 100 - currentHealth * 10;
     }
 
 }
