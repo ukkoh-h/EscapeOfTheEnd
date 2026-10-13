@@ -250,5 +250,18 @@ public class MainMenuScript : MonoBehaviour
     }
 
 
+    // BUTTON
+    public void OnClickCloseTutorialMenu()
+    {
+        AudioManager.audioManager.PlaySFX("Button");
+        TutorialMenu.SetActive(false);
+        StartButton.interactable = true;
+        SettingsButton.interactable = true;
+        CreditsButton.interactable = true;
+        QuitButton.interactable = true;
+        TutorialButton.interactable = true;
+    }
+
+
 
 }
