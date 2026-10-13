@@ -21,6 +21,7 @@ public class Prices : MonoBehaviour
     public float bumperPrice = 20;
     public float spikesPrice = 20;
     public float armorPrice = 10;
+    public float usableTime;
 
     public Text RepairPriceText;
     public Text SpeedPriceText;
@@ -98,8 +99,20 @@ public class Prices : MonoBehaviour
 
     public void healthCheckForRepairPrice()
     {
-       currentHealth = player_movement.HealthPercentCheck();
+        currentHealth = player_movement.HealthPercentCheck();
         repairPrice = 100 - currentHealth * 10;
+    }
+    public void UsableTimeCheck(float timeToSpend)
+    {
+        usableTime = timeToSpend;
+    }
+    public bool canBuy(float tryingToSpend)
+    {
+        if(usableTime>tryingToSpend) 
+        {
+            usableTime-=tryingToSpend;return true;
+        }
+        else return false;
     }
 
 }

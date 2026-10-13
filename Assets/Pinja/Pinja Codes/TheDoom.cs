@@ -110,6 +110,7 @@ public class TheDoom : MonoBehaviour
     public void MoveDoom(float move)
     {
         currentTime += move*timeMultiplier;
+        StoppedUpdate();
     }
     public bool CheckMove(float move)
     {
