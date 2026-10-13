@@ -116,13 +116,12 @@ public class UIManager : MonoBehaviour
 
         _DoomDistanceSlider.value = PinjaLogicScript.LogicScript.distance;
 
-        
-    
     }
 
     public void DoomCurrencyCheck()
     {
-        doomDistance.text = " " + Doom.GetSpendableTime().ToString(format: "F0");
+        storePrices.UsableTimeCheck(Doom.GetSpendableTime());
+        doomDistance.text = " " + storePrices.usableTime.ToString(format: "F0");
     }
 
     public void checkIfExists()
@@ -184,62 +183,83 @@ public class UIManager : MonoBehaviour
     {
         AudioManager.audioManager.PlaySFX("Button");
         Debug.Log("Car Repaired");
-        playerMovement.Repair();
+        if(storePrices.canBuy(storePrices.repairPrice))playerMovement.Repair();
         repairButton.interactable = false;
+        DoomCurrencyCheck();
     }
 
     // BUTTON
     public void OnClickBuySpeedUpgrade()
     {
         AudioManager.audioManager.PlaySFX("Button");
-        Upgrades.SpeedUp();
-        storePrices.UpSpeedPrice();
-        storePrices.priceToText();
-        Doom.MoveDoom(storePrices.maxSpeedPrice);
+        if(storePrices.canBuy(storePrices.maxSpeedPrice))
+        {
+            Upgrades.SpeedUp();
+            storePrices.UpSpeedPrice();
+            storePrices.priceToText();
+            Doom.MoveDoom(storePrices.maxSpeedPrice);
+            DoomCurrencyCheck();
+        }
     }
 
     // BUTTON
     public void OnClickBuyAccelarationUpgrade()
     {
         AudioManager.audioManager.PlaySFX("Button");
-        Upgrades.AccelerationUp();
-        storePrices.UpAccelarationPrice();
-        storePrices.priceToText();
-        Doom.MoveDoom(storePrices.accelarationPrice);
+        if(storePrices.canBuy(storePrices.accelarationPrice))
+        {
+            Upgrades.AccelerationUp();
+            storePrices.UpAccelarationPrice();
+            storePrices.priceToText();
+            Doom.MoveDoom(storePrices.accelarationPrice);
+            DoomCurrencyCheck();
+        }
     }
 
     // BUTTON
     public void OnClickBuyArmor()
     {
         AudioManager.audioManager.PlaySFX("Button");
-        Upgrades.ArmorUpgrade();
-        storePrices.UpArmorPrice();
-        storePrices.priceToText();
-        Doom.MoveDoom(storePrices.armorPrice);
+        if(storePrices.canBuy(storePrices.armorPrice))
+        {
+            Upgrades.ArmorUpgrade();
+            storePrices.UpArmorPrice();
+            storePrices.priceToText();
+            Doom.MoveDoom(storePrices.armorPrice);
+            DoomCurrencyCheck();
+        }
     }
 
     // BUTTON
     public void OnClickChangeToNormalTyres()
     {
         AudioManager.audioManager.PlaySFX("Button");
-        Upgrades.NormalTyresUpgrade();
-        Debug.Log("Changed To Normal Tyres");
-        normalTyresButton.interactable = false;
-        offRoadTyresButton.interactable = false;
-        tyreBar2.SetActive(true);
-        Doom.MoveDoom(storePrices.tyrePrice);
+        if(storePrices.canBuy(storePrices.tyrePrice))
+        {
+            Upgrades.NormalTyresUpgrade();
+            Debug.Log("Changed To Normal Tyres");
+            normalTyresButton.interactable = false;
+            offRoadTyresButton.interactable = false;
+            tyreBar2.SetActive(true);
+            Doom.MoveDoom(storePrices.tyrePrice);
+            DoomCurrencyCheck();
+        }
     }
 
     // BUTTON
     public void OnClickChangeToOffRoadTyres()
     {
         AudioManager.audioManager.PlaySFX("Button");
-        Upgrades.OffRoadTyresUpgrade();
-        Debug.Log("Changed To Off-Road Tyres");
-        normalTyresButton.interactable = false;
-        offRoadTyresButton.interactable = false;
-        tyreBar.SetActive(true);
-        Doom.MoveDoom(storePrices.tyrePrice);
+        if(storePrices.canBuy(storePrices.tyrePrice))
+        {
+            Upgrades.OffRoadTyresUpgrade();
+            Debug.Log("Changed To Off-Road Tyres");
+            normalTyresButton.interactable = false;
+            offRoadTyresButton.interactable = false;
+            tyreBar.SetActive(true);
+            Doom.MoveDoom(storePrices.tyrePrice);
+            DoomCurrencyCheck();
+        }
     }
 
     // BUTTON
@@ -256,20 +276,28 @@ public class UIManager : MonoBehaviour
     public void OnClickBuyBumper()
     {
         AudioManager.audioManager.PlaySFX("Button");
-        Upgrades.AuraBumperUpgrade();
-        bumperButton.interactable = false;
-        blackBar2.SetActive(true);
-        Doom.MoveDoom(storePrices.bumperPrice);
+        if(storePrices.canBuy(storePrices.bumperPrice))
+        {
+            Upgrades.AuraBumperUpgrade();
+            bumperButton.interactable = false;
+            blackBar2.SetActive(true);
+            Doom.MoveDoom(storePrices.bumperPrice);
+            DoomCurrencyCheck();
+        }
     }
 
     // BUTTON
     public void OnClickBuyTyreSpikes()
     {
         AudioManager.audioManager.PlaySFX("Button");
-        Upgrades.SpikesUpgrade();
-        spikesButton.interactable = false;
-        blackBar3.SetActive(true);
-        Doom.MoveDoom(storePrices.spikesPrice);
+        if(storePrices.canBuy(storePrices.spikesPrice))
+        {
+            Upgrades.SpikesUpgrade();
+            spikesButton.interactable = false;
+            blackBar3.SetActive(true);
+            Doom.MoveDoom(storePrices.spikesPrice);
+            DoomCurrencyCheck();
+        }
     }
 
     // BUTTON
