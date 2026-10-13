@@ -100,7 +100,7 @@ public class Prices : MonoBehaviour
     public void healthCheckForRepairPrice()
     {
         currentHealth = player_movement.HealthPercentCheck();
-        repairPrice = 100 - currentHealth * 10;
+        repairPrice = 100 - currentHealth * 2;
     }
     public void UsableTimeCheck(float timeToSpend)
     {

@@ -341,6 +341,13 @@ public class UIManager : MonoBehaviour
     public void OnClickOpenTutorial()
     {
         TutorialMenu.SetActive(true);
+        HUD.SetActive(false);
+    }
+
+    public void OnClickCloseTutorial()
+    {
+        TutorialMenu.SetActive(false);
+        HUD.SetActive(true);
     }
 
     // Music Slider Value
