@@ -11,6 +11,7 @@ public class MainMenuScript : MonoBehaviour
     public GameObject CarSelection;
     public GameObject Settings;
     public GameObject Credits;
+    public GameObject TutorialMenu;
 
     public GameObject Car_1onScreen;
     public GameObject Car_2onScreen;
@@ -25,6 +26,7 @@ public class MainMenuScript : MonoBehaviour
     public Button SettingsButton;
     public Button CreditsButton;
     public Button QuitButton;
+    public Button TutorialButton;
 
 
     // Settings Menu
@@ -40,6 +42,7 @@ public class MainMenuScript : MonoBehaviour
     {
         MainMenu.SetActive(true);
         CarSelection.SetActive(false);
+        TutorialMenu.SetActive(false);
 
         Physics.gravity = new Vector3(0, 0f, 0);
     }
@@ -93,6 +96,7 @@ public class MainMenuScript : MonoBehaviour
         SettingsButton.interactable = false;
         CreditsButton.interactable = false;
         QuitButton.interactable = false;
+        TutorialButton.interactable = false;
 
         _musicSlider.value = AudioManager.audioManager.musicSource.volume;
         _sfxSlider.value = AudioManager.audioManager.sfxSource.volume;
@@ -168,6 +172,7 @@ public class MainMenuScript : MonoBehaviour
         SettingsButton.interactable = true;
         CreditsButton.interactable = true;
         QuitButton.interactable = true;
+        TutorialButton.interactable = true;
     }
 
     // BUTTON
@@ -179,6 +184,7 @@ public class MainMenuScript : MonoBehaviour
         SettingsButton.interactable = false;
         CreditsButton.interactable = false;
         QuitButton.interactable = false;
+        TutorialButton.interactable = false;
     }
 
     // BUTTON
@@ -190,6 +196,7 @@ public class MainMenuScript : MonoBehaviour
         SettingsButton.interactable = true;
         CreditsButton.interactable = true;
         QuitButton.interactable = true;
+        TutorialButton.interactable = true;
     }
 
     // BUTTON
@@ -229,6 +236,17 @@ public class MainMenuScript : MonoBehaviour
         Car_2.SetActive(false);
         Car_3.SetActive(true);
         FallingCar.SetActive(false);
+    }
+
+    public void OnClickOpenTutorial()
+    {
+        TutorialMenu.SetActive(true);
+        AudioManager.audioManager.PlaySFX("Button");
+        StartButton.interactable = false;
+        SettingsButton.interactable = false;
+        CreditsButton.interactable = false;
+        QuitButton.interactable = false;
+        TutorialButton.interactable = false;
     }
 
 

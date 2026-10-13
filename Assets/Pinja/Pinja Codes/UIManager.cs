@@ -20,6 +20,7 @@ public class UIManager : MonoBehaviour
     public GameObject PauseMenu;
     public GameObject SettingsMenu;
     public GameObject HUD;
+    public GameObject TutorialMenu;
 
     // Doom HUD stuff
     public Slider _DoomDistanceSlider;
@@ -86,7 +87,8 @@ public class UIManager : MonoBehaviour
         GasStationMenu.SetActive(false);
         Upgrades.UsingNormalTyres = true;
         BoostBar.SetActive(false);
-        
+        TutorialMenu.SetActive(false);
+
 
     }
 
@@ -95,7 +97,7 @@ public class UIManager : MonoBehaviour
     {
         HUDupdates();
 
-            if (Input.GetKey(KeyCode.P))
+            if (Input.GetKey(KeyCode.P) || Input.GetKey(KeyCode.Escape))
             {
                 PauseMenu.SetActive(true);
                 PauseManager.PauseGame();
@@ -306,6 +308,11 @@ public class UIManager : MonoBehaviour
         {
             sfxButton.image.sprite = sfxSprite;
         }
+    }
+
+    public void OnClickOpenTutorial()
+    {
+        TutorialMenu.SetActive(true);
     }
 
     // Music Slider Value
