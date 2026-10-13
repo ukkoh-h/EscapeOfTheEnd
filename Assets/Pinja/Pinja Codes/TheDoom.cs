@@ -115,7 +115,8 @@ public class TheDoom : MonoBehaviour
     {
         float saveTime = currentTime;
         currentTime += move;
-        if (evaluatedTime>= player.position.z-10)
+        StoppedUpdate();
+        if (transform.position.z>= player.position.z-10)
         {
             currentTime = saveTime;
             return true;
@@ -126,4 +127,76 @@ public class TheDoom : MonoBehaviour
             return false;
         }
     }
+    public float GetSpendableTime()
+    {
+        float time = 0f;
+        bool hundreds = true;
+        bool tens = true;
+        bool ones = true;
+
+        while (hundreds)
+        {
+            if(player.position.z - transform.position.z > 10)
+            {
+                currentTime += 100;
+                time += 100;
+                StoppedUpdate();
+            } 
+            else
+            {
+                currentTime -= 100;
+                time -= 100;
+                hundreds = false;
+            }
+        }
+        while (tens)
+        {
+            if(player.position.z - transform.position.z > 10)
+            {
+                currentTime += 10;
+                time += 10;
+                StoppedUpdate();
+            } 
+            else
+            {
+                currentTime -= 10;
+                time -= 10;
+                tens = false;
+            }
+        }
+        while (ones)
+        {
+            if(player.position.z - transform.position.z > 10)
+            {
+                currentTime += 1;
+                time += 1;
+                StoppedUpdate();
+            } 
+            else
+            {
+                currentTime -= 1;
+                time -= 1;
+                ones = false;
+            }
+        }
+        return time;
+    }
+    private void StoppedUpdate()
+    {
+        if (currentTime <= 1f)
+		{
+			evaluatedTime = curve.Evaluate(currentTime);
+		}
+		else
+		{
+			LinearExtrapolate();
+		}
+
+		OptionalAcceleration();
+
+		UpdateVisualization();
+
+		currentTime += Time.deltaTime * timeMultiplier;
+    }
+
 }
