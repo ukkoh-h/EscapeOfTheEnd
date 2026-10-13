@@ -8,6 +8,7 @@ using UnityEngine.UI;
 
 public class UIManager : MonoBehaviour
 {
+    public TheDoom Doom;
     public Upgrade Upgrades;
     public Prices storePrices;
     public Player_movement playerMovement;
@@ -19,7 +20,7 @@ public class UIManager : MonoBehaviour
     public GameObject PauseMenu;
     public GameObject SettingsMenu;
     public GameObject HUD;
-    public GameObject BullshitMenu;
+  //  public GameObject BullshitMenu;
 
     // Doom HUD stuff
     public Slider _DoomDistanceSlider;
@@ -49,14 +50,15 @@ public class UIManager : MonoBehaviour
     public GameObject blackBar1;
     public GameObject blackBar2;
     public GameObject blackBar3;
-    public GameObject blackBar4;
+    public GameObject tyreBar;
+    public GameObject tyreBar2;
+
 
     // Buttons
     public Button repairButton;
     public Button boostButton;
     public Button bumperButton;
     public Button spikesButton;
-    public Button armorButton;
     public Button normalTyresButton;
     public Button offRoadTyresButton;
 
@@ -101,10 +103,10 @@ public class UIManager : MonoBehaviour
         MaxSpeed.text = "Max Speed = " + player.maxSpeed.ToString(format: "F0");
         Accelaration.text = "Accelaration = " + player.acceleration.ToString(format: "F0");
         ArmorAmount.text = "Armor = " + player.health.ToString(format: "F0");
-       // DistanceDrivenText.text = "Distance driven: " + PinjaLogicScript.LogicScript.distanceDriven.ToString(format: "F0");
+
         _DoomDistanceSlider.value = PinjaLogicScript.LogicScript.distance;
 
-        doomDistance.text = "Amount: " + PinjaLogicScript.LogicScript.distance.ToString(format: "F0");
+        doomDistance.text = " " + Doom.GetSpendableTime().ToString(format: "F0");
     
     }
 
@@ -118,10 +120,10 @@ public class UIManager : MonoBehaviour
         {
             storePrices = GameObject.FindGameObjectWithTag("Prices").GetComponent<Prices>();
         }
-        if (!BullshitMenu && GameObject.FindGameObjectWithTag("Bullshit"))
+      /*  if (!BullshitMenu && GameObject.FindGameObjectWithTag("Bullshit"))
         {
             BullshitMenu = GameObject.FindGameObjectWithTag("Bullshit").GetComponent<GameObject>();
-        }
+        } */
     }
 
     // BUTTON
@@ -154,7 +156,9 @@ public class UIManager : MonoBehaviour
         GasStationMenu.SetActive(false);
         TyreUpgrades1.SetActive(false);
         TyreUpgrades2.SetActive(false);
-        BullshitMenu.SetActive(false);
+       // BullshitMenu.SetActive(false);
+        tyreBar.SetActive(false);
+        tyreBar2.SetActive(false);
 
     }
 
@@ -164,7 +168,7 @@ public class UIManager : MonoBehaviour
         AudioManager.audioManager.PlaySFX("Button");
         Debug.Log("Car Repaired");
         playerMovement.Repair();
-
+        repairButton.interactable = false;
     }
 
     // BUTTON
@@ -186,6 +190,13 @@ public class UIManager : MonoBehaviour
     }
 
     // BUTTON
+    public void OnClickBuyArmor()
+    {
+        AudioManager.audioManager.PlaySFX("Button");
+        Upgrades.ArmorUpgrade();
+    }
+
+    // BUTTON
     public void OnClickChangeToNormalTyres()
     {
         AudioManager.audioManager.PlaySFX("Button");
@@ -193,6 +204,7 @@ public class UIManager : MonoBehaviour
         Debug.Log("Changed To Normal Tyres");
         normalTyresButton.interactable = false;
         offRoadTyresButton.interactable = false;
+        tyreBar2.SetActive(true);
     }
 
     // BUTTON
@@ -203,6 +215,7 @@ public class UIManager : MonoBehaviour
         Debug.Log("Changed To Off-Road Tyres");
         normalTyresButton.interactable = false;
         offRoadTyresButton.interactable = false;
+        tyreBar.SetActive(true);
     }
 
     // BUTTON
@@ -231,15 +244,6 @@ public class UIManager : MonoBehaviour
         Upgrades.SpikesUpgrade();
         spikesButton.interactable = false;
         blackBar3.SetActive(true);
-    }
-
-    // BUTTON
-    public void OnClickBuyArmor()
-    {
-        AudioManager.audioManager.PlaySFX("Button");
-        Upgrades.ArmorUpgrade();
-        armorButton.interactable = false;
-        blackBar4.SetActive(true);
     }
 
     // BUTTON

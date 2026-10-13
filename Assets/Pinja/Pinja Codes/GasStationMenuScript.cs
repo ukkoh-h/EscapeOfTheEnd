@@ -17,7 +17,7 @@ public class GasStationMenuScript : MonoBehaviour
         {
             PauseManager.PauseGame();
             UIManager.GasStationMenu.SetActive(true);
-            UIManager.BullshitMenu.SetActive(true);
+         //   UIManager.BullshitMenu.SetActive(true);
             storePrices.priceToText();
 
             lastEntranceTime = Time.time;

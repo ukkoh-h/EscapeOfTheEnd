@@ -1263,6 +1263,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 73e22208bd922bc49a813c2303666093, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  Doom: {fileID: 0}
   Upgrades: {fileID: 0}
   storePrices: {fileID: 0}
   playerMovement: {fileID: 0}
@@ -1288,12 +1289,12 @@ MonoBehaviour:
   blackBar1: {fileID: 0}
   blackBar2: {fileID: 0}
   blackBar3: {fileID: 0}
-  blackBar4: {fileID: 0}
+  tyreBar: {fileID: 0}
+  tyreBar2: {fileID: 0}
   repairButton: {fileID: 0}
   boostButton: {fileID: 0}
   bumperButton: {fileID: 0}
   spikesButton: {fileID: 0}
-  armorButton: {fileID: 0}
   normalTyresButton: {fileID: 0}
   offRoadTyresButton: {fileID: 0}
   _musicSlider: {fileID: 0}
@@ -1844,6 +1845,10 @@ PrefabInstance:
       propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5632276175136257084, guid: 889e1f2f00407cb49b5c59b1ea7efa39, type: 3}
+      propertyPath: Doom
+      value: 
+      objectReference: {fileID: 383193824}
     - target: {fileID: 5632276175136257084, guid: 889e1f2f00407cb49b5c59b1ea7efa39, type: 3}
       propertyPath: player
       value: 
