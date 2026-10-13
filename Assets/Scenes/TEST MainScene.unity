@@ -676,6 +676,10 @@ PrefabInstance:
       propertyPath: maxSpeed
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4777890376996566196, guid: 288a333a49080e54a854525c2c62d8a2, type: 3}
+      propertyPath: nitroAutoRegen
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5963267990128298744, guid: 288a333a49080e54a854525c2c62d8a2, type: 3}
       propertyPath: field of view
       value: 60

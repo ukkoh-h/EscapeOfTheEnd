@@ -28,7 +28,7 @@ public class Player_movement : MonoBehaviour
     private float nitroAccelerationMultiplayer = 2f;
     private float nitroFuelCapacity = 100;
     private float nitroFuelBurnout = 25f;
-    private float nitroFuelRegenrate = 10f;
+    private float nitroFuelRegenrate = 1f;
     public float currentNitrofuel;
     private float healthPercent;
     private bool isNitroActive = false;
