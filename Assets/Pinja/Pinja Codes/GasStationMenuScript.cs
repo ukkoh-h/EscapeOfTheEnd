@@ -19,6 +19,7 @@ public class GasStationMenuScript : MonoBehaviour
             UIManager.GasStationMenu.SetActive(true);
          //   UIManager.BullshitMenu.SetActive(true);
             storePrices.priceToText();
+            UIManager.DoomCurrencyCheck();
 
             lastEntranceTime = Time.time;
             

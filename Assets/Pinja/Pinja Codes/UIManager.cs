@@ -106,8 +106,13 @@ public class UIManager : MonoBehaviour
 
         _DoomDistanceSlider.value = PinjaLogicScript.LogicScript.distance;
 
-        doomDistance.text = " " + Doom.GetSpendableTime().ToString(format: "F0");
+        
     
+    }
+
+    public void DoomCurrencyCheck()
+    {
+        doomDistance.text = " " + Doom.GetSpendableTime().ToString(format: "F0");
     }
 
     public void checkIfExists()
