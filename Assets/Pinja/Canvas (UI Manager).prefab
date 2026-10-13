@@ -307,7 +307,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: 
+  m_Text: Increses the Max Speed of the car
 --- !u!1 &251801274374210895
 GameObject:
   m_ObjectHideFlags: 0
@@ -5531,7 +5531,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &3367333715049547519
 RectTransform:
   m_ObjectHideFlags: 0
@@ -11162,7 +11162,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: 
+  m_Text: Increases the Accelaration of the car
 --- !u!1 &6721460428768780588
 GameObject:
   m_ObjectHideFlags: 0
@@ -11241,7 +11241,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: 
+  m_Text: Increases the HP of the car
 --- !u!1 &6792819737645125282
 GameObject:
   m_ObjectHideFlags: 0
