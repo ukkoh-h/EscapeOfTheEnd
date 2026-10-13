@@ -338,6 +338,7 @@ public class UIManager : MonoBehaviour
     {
         AudioManager.audioManager.PlaySFX("Button");
         SceneManager.LoadScene("MainMenu");
+        PauseManager.ResumeGame();
     }
 
 }
