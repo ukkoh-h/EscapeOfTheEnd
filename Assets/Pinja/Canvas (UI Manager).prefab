@@ -8517,7 +8517,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &8285203568191854274
 RectTransform:
   m_ObjectHideFlags: 0
@@ -15020,7 +15020,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: 500
+  m_Text: 300
 --- !u!1 &8688055875003548402
 GameObject:
   m_ObjectHideFlags: 0

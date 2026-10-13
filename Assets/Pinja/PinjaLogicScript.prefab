@@ -45,8 +45,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   player_movement: {fileID: 0}
-  SpeedPriceMultp: 1.1
-  AccelarationPriceMultp: 1.1
+  SpeedPriceMultp: 1.2
+  AccelarationPriceMultp: 1.2
+  ArmorPriceMult: 1.2
   maxSpeedPrice: 200
   accelarationPrice: 200
   repairPrice: 0

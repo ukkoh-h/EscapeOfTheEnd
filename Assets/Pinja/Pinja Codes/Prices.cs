@@ -17,7 +17,7 @@ public class Prices : MonoBehaviour
     public float currentHealth;
 
     // always same
-    public float tyrePrice = 500;
+    public float tyrePrice = 300;
     public float bumperPrice = 500;
     public float spikesPrice = 500;
     public float armorPrice = 500;
