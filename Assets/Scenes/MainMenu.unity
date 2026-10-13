@@ -102665,11 +102665,7 @@ MonoBehaviour:
   - name: Button
     clip: {fileID: 8300000, guid: d45c96986f7f37241ae772a51795b3ff, type: 3}
   - name: Game Over Explosion
-    clip: {fileID: 8300000, guid: 9c1cbc208b2d3514ab07634cfb70c996, type: 3}
-  - name: Repair
-    clip: {fileID: 8300000, guid: 5c6b2ab7511c492408effc8fe060af9e, type: 3}
-  - name: Car Bump
-    clip: {fileID: 8300000, guid: 9343dc298f7fef047821ca051ee70559, type: 3}
+    clip: {fileID: 8300000, guid: dd1522e0eb4aa5242a4691c6a32b18f0, type: 3}
   musicSource: {fileID: 6567403868709224963}
   sfxSource: {fileID: 5248213580195536114}
 --- !u!1 &4210125154342689923

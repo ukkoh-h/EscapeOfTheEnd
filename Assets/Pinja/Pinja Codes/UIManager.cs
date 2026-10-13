@@ -182,8 +182,7 @@ public class UIManager : MonoBehaviour
     // BUTTON
     public void OnClickRepairCar()
     {
-       // AudioManager.audioManager.PlaySFX("Button");
-        AudioManager.audioManager.PlaySFX("Repair");
+        AudioManager.audioManager.PlaySFX("Button");
         Debug.Log("Car Repaired");
         if(storePrices.canBuy(storePrices.repairPrice))playerMovement.Repair();
         repairButton.interactable = false;
