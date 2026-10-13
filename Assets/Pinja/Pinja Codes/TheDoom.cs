@@ -67,7 +67,7 @@ public class TheDoom : MonoBehaviour
         //Doom checkaa nyt tagin sen sijaan, että tarkistaa nimens
         if (collision.gameObject.CompareTag("Player"))
         {
-            Debug.Log(collision.name);
+            //Debug.Log(collision.name);
             
             PinjaLogicScript.LogicScript.GameOver();
             Debug.Log("Game Over");
