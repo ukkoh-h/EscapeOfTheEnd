@@ -179,7 +179,7 @@ public class TheDoom : MonoBehaviour
         }*/
         while (ones)
         {
-            if(player.position.z - transform.position.z > 10f)
+            if(player.position.z - transform.position.z > 50f)
             {
                 currentTime += 1*timeMultiplier;
                 time += 1;
