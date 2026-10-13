@@ -133,6 +133,7 @@ public class TheDoom : MonoBehaviour
         bool hundreds = true;
         bool tens = true;
         bool ones = true;
+        bool added = false;
 
         while (hundreds)
         {
@@ -140,12 +141,17 @@ public class TheDoom : MonoBehaviour
             {
                 currentTime += 100;
                 time += 100;
+                added = true;
                 StoppedUpdate();
             } 
             else
             {
-                currentTime -= 100;
-                time -= 100;
+                if(added)
+                {
+                    currentTime -= 100;
+                    time -= 100;
+                }
+                added = false;
                 hundreds = false;
             }
         }
@@ -155,12 +161,17 @@ public class TheDoom : MonoBehaviour
             {
                 currentTime += 10;
                 time += 10;
+                added = true;
                 StoppedUpdate();
             } 
             else
             {
-                currentTime -= 10;
-                time -= 10;
+                if(added)
+                {
+                    currentTime -= 10;
+                    time -= 10;
+                }
+                added = false;
                 tens = false;
             }
         }
@@ -170,12 +181,17 @@ public class TheDoom : MonoBehaviour
             {
                 currentTime += 1;
                 time += 1;
+                added = true;
                 StoppedUpdate();
             } 
             else
             {
-                currentTime -= 1;
-                time -= 1;
+                if(added)
+                {
+                    currentTime -= 1;
+                    time -= 1;
+                }
+                added = false;
                 ones = false;
             }
         }
