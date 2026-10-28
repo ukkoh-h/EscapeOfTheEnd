@@ -2761,7 +2761,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &5973479294404411062
 RectTransform:
   m_ObjectHideFlags: 0
@@ -3345,7 +3345,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: WASD or ARROWKEYS to move
+  m_Text: WASD to move
 --- !u!1 &1807795423921269917
 GameObject:
   m_ObjectHideFlags: 0
@@ -13491,7 +13491,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: Press SPACE to boost after you have bought the upgrade
+  m_Text: Press SPACE or SHIFT to boost after you have bought the upgrade
 --- !u!1 &7246624234321918638
 GameObject:
   m_ObjectHideFlags: 0
