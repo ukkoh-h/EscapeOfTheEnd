@@ -176,6 +176,7 @@ public class UIManager : MonoBehaviour
         BumperInfo.SetActive(false);
         SpikesInfo.SetActive(false);
         TyresInfo.SetActive(false);
+        repairButton.interactable = true;
 
     }
 
